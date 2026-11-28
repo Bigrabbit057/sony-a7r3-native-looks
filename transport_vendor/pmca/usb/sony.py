@@ -1041,6 +1041,11 @@ class SonySenserCamera(object):
   return self._sendAdjustControlPacket(*self.SONY_ADJUST_BACKUP_READ, dump32le(id))
 
  def writeBackup(self, id, data):
+  # ILCE-7RM3 large Backup writes require an additional staged handshake.
+  # This short-request transport does not implement it. Refuse before sending
+  # anything instead of stalling USB with a full color configuration payload.
+  if len(data) > 0x120:
+   raise ValueError('Backup payload exceeds the supported 288-byte short-request path')
   self._sendAdjustControlPacket(*self.SONY_ADJUST_BACKUP_WRITE, dump32le(id) + data)
 
  def saveBackup(self, subsystem):

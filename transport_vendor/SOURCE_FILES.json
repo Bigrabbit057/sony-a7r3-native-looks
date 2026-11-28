@@ -11,7 +11,6 @@
     "pmca/platform/backend/__init__.py": "f8b5b055976db11df9206305f4d1846a26f6f2b87c993c73823b282c2a15912f",
     "pmca/platform/backend/senser.py": "a3d08a73871d2a1f268b84685b98efedaccc8d85d68cb8d6bb3cb3c38b6fc27d",
     "pmca/usb/__init__.py": "f4c856b505a6c62bf841bb6f662990ba1ea12b46e7984430463bea4dca60eae6",
-    "pmca/usb/sony.py": "f341bdd95ea940ee3026a40b0adde5f1686874bccf6c34bee2c292de930b4c56",
     "pmca/usb/constants.py": "345f0184fe0127b61cd8ef6f861c513e43468b6f8f926304eda960450870a912",
     "pmca/usb/crypto.py": "4cae5195d85d20142f674c7073c7c5ae34c10b39fb834a6851f0b77fc55236b5",
     "pmca/usb/driver/__init__.py": "bd855bc35a812e56e2ce9810390e75d5444890a47825d11ae6a51090b97bdbec",
@@ -21,12 +20,17 @@
   "local_changes": {
     "pmca/platform/__init__.py": "Replace shell umbrella imports with empty package initializer.",
     "read_session.py": "New bounded MSC/Senser session based on upstream commands/usb.py, no shell/API command dispatcher.",
-    "pmca/usb/driver/generic/libusb.py": "Use explicitly checked libusb0 backend during enumeration; no automatic fallback."
+    "pmca/usb/driver/generic/libusb.py": "Use explicitly checked libusb0 backend during enumeration; no automatic fallback.",
+    "pmca/usb/sony.py": "Reject Backup payloads above 288 bytes before USB; large staged Backup handshake is not implemented."
   },
   "locally_modified_files": {
     "pmca/usb/driver/generic/libusb.py": {
       "original_sha256": "ed9dc95d5ae76e579f74e44d3ee29c77f822a890a21dfff4533dd47545a88ea3",
       "modified_sha256": "654c7af4a4bf47245202a875cddacbc93d048d4d19ddc1b2e66bc420aee47afc"
+    },
+    "pmca/usb/sony.py": {
+      "original_sha256": "f341bdd95ea940ee3026a40b0adde5f1686874bccf6c34bee2c292de930b4c56",
+      "modified_sha256": "c023923d727c23180795ecdebe3bd6bb37489fbca1114ee53ea6efe13136a04e"
     }
   }
 }
