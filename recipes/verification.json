@@ -1,0 +1,39 @@
+{
+  "schema": "native-look-color-export-verification/1",
+  "passed": true,
+  "camera_accessed": false,
+  "current_live_state_claimed": false,
+  "comparison": "Byte-exact comparison against existing independent-slot data and frozen selected candidate components; no camera read in this export.",
+  "raw_color_bytes_per_recipe": 1233,
+  "files": [
+    {
+      "recipe": "CC",
+      "file": "CC.json",
+      "json_sha256": "98311ef5775568664434d7857fcd8b8d7f47f10f4ed9a5aebd51b2f4e851f3f2",
+      "matrix_sha256": "8f599b9f976bd5bff20d9c3cb1b2877417586a96dd8ce938f714e7054995029a",
+      "grid_sha256": "18972fb496dba656df85555a6ed4be8d73699d21b6f501686a8d690a4dcd9e27",
+      "matrix_matches_existing_independent_slot": true,
+      "grid_matches_existing_independent_slot": true,
+      "numeric_roundtrip": true
+    },
+    {
+      "recipe": "RVP",
+      "file": "RVP.json",
+      "json_sha256": "c3488a6f53685512c07b97032fe43194428d96fd7e501fdd4bd28268c2595138",
+      "matrix_sha256": "978aaea960a96c5e1b8e0a310970eaacd154f468c4f7cc84893d5f0cb2f9c49b",
+      "grid_sha256": "036bffdf3bc64a224d3da6a9d3bd271b44924234929b4fec3ab4db9b046142ed",
+      "matrix_matches_existing_independent_slot": true,
+      "grid_matches_existing_independent_slot": true,
+      "numeric_roundtrip": true
+    }
+  ],
+  "upstream_license_files_sha256": {
+    "credits.json": "50ac12bc71f57e1a4f67f844378f32e99bfadf73425aa1443bbddbd73e1abb82",
+    "LICENSE": "67b2a106afe80c39c22cd14f7556eb7e19b34cac14280966783e8dc761d7ac5b",
+    "NOTICE.txt": "1d521ce2fb43a2aef611d7b9c56c168b891152876f65e975f4a52a356b15ff06",
+    "README.txt": "c38e25e3620ad11d4ad4794a2234397a99123e5d1a266a23ac56cb534ac43c2b"
+  },
+  "excluded": "Original firmware/configuration containers, user snapshots/photos/identifiers, original full curves, upstream simulator and calibration files.",
+  "stock_chroma_content_not_exported": true,
+  "stock_chroma_reference_sha256": "aecaac85bb4fb1959167055da3078db2e505a0b588385cbd21127ba80312d891"
+}

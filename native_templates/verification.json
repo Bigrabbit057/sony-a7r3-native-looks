@@ -1,0 +1,34 @@
+{
+  "scope": "Offline reconstruction using internally verified reference inputs. Reference input bytes are intentionally not distributed.",
+  "camera_accessed": false,
+  "firmware_written": false,
+  "full_installer": false,
+  "passed": true,
+  "helpers": [
+    {
+      "kind": "apply",
+      "filled_elf_sha256": "605c5165071c16edec2fbba0e16a51e1aa2e5983de6ea07d6b830af5c1b0f83b",
+      "exact_original_elf_match": true,
+      "sanitized_source_assembles_to_template": true,
+      "negative_controls_rejected": [
+        "guard-bit",
+        "patch-bit",
+        "patch-truncated",
+        "patch-mutable"
+      ]
+    },
+    {
+      "kind": "restore",
+      "filled_elf_sha256": "da9a50da300882d4faa97a7bc1912b56e68c4118e2ec86a576aef666af4a0ec1",
+      "exact_original_elf_match": true,
+      "sanitized_source_assembles_to_template": true,
+      "negative_controls_rejected": [
+        "guard-bit",
+        "patch-bit",
+        "patch-truncated",
+        "patch-mutable"
+      ]
+    }
+  ],
+  "remaining": "Five UI apply helpers still need their own preimage/desired template review; this package only covers the two native helpers."
+}

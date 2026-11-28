@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+local-data/
+backups/
+*.log
+*.ARW
+*.arw
+*.exe
+*.zip
+*.spec

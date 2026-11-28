@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sony A7R III Native Looks</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">N<span>L</span></span><span>NATIVE LOOKS<small>SONY A7R III</small></span></div>
+    <div class="header-right"><span id="demo-badge" class="badge badge-demo" hidden>演示模式 · 不访问相机</span><span class="badge">开发预览</span></div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">TWO LOOKS. IN CAMERA.</p><h1 id="page-title">两种色彩，留在相机里。</h1><p class="lede">把 CC 与 RVP 装进创意风格自定义槽位，直接拍出你喜欢的色彩。</p></div>
+      <div class="scope"><span class="scope-label">当前支持</span><strong>ILCE-7RM3 · 3.10</strong><span>CX62001_CN2 · Windows</span></div>
+    </section>
+
+    <div class="notice development" role="note"><strong>Windows 安装功能尚未交付</strong><span>当前界面用于演示操作流程，不能安装到真实相机。参考机已验证双槽与冷启动重建；公开版首次安装、旧版迁移和卸载仍待验收。</span></div>
+    <div id="error" class="notice error" role="alert" hidden></div>
+    <div id="result" class="notice success" role="status" hidden></div>
+
+    <section class="workspace" aria-label="配方与相机管理">
+      <div class="looks-column">
+        <div class="section-heading"><h2>内建配方</h2><span>自定义槽 1 / 2</span></div>
+        <div class="looks">
+          <article class="look-card cc">
+            <div class="look-top"><span class="slot">SLOT <b>01</b></span><span class="look-type">柔和 · 克制</span></div>
+            <div class="look-name"><h3>CC</h3><span>Classic Chrome 方向</span></div>
+            <div class="color-study" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <p>收敛的色彩、偏青的蓝绿，适合街头与日常记录。</p>
+            <div class="look-footer"><span>机内颜色与影调</span><span>固定配方</span></div>
+          </article>
+          <article class="look-card rvp">
+            <div class="look-top"><span class="slot">SLOT <b>02</b></span><span class="look-type">鲜明 · 浓郁</span></div>
+            <div class="look-name"><h3>RVP</h3><span>Velvia 方向</span></div>
+            <div class="color-study" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <p>更饱满的色彩与鲜明反差，适合自然、风景与色彩细节。</p>
+            <div class="look-footer"><span>机内颜色与影调</span><span>固定配方</span></div>
+          </article>
+        </div>
+        <p class="palette-note">色条仅作风格示意，并非实拍预览。效果会随曝光、白平衡和光线变化；不保证等同于富士原机或胶片。</p>
+
+        <section class="usage" aria-labelledby="usage-title">
+          <div class="usage-icon" aria-hidden="true">♪</div>
+          <div><h2 id="usage-title">换电池后，听到三声再切换</h2><p>冷启动后先不操作，等三连提示音，再切一次<strong>原厂标准 → CC 或 RVP</strong>，然后拍摄。保持“音频信号”为开；无需重建的热启动不会响。</p></div>
+        </section>
+        <details class="limits"><summary>首版支持范围</summary><p>本版仅内建 CC、RVP，不提供任意 LUT 导入或机内更换配方。仅在一台上述型号、固件和区域的机身验证；其他机型与未知状态不支持。当前验证范围为照片、sRGB、PP 关闭、风格调整三项为 0。</p><p>首次安装涉及启动组件，存在相机无法正常启动的风险。写入前会显示本次操作及备份安排，请保留工具生成的记录。</p></details>
+      </div>
+
+      <section class="camera-panel" aria-labelledby="camera-title">
+        <div class="section-heading"><h2 id="camera-title">相机连接</h2><span id="connection-label">尚未读取</span></div>
+        <div class="camera-visual" aria-hidden="true"><div class="camera-body"><div class="viewfinder"></div><div class="camera-grip"></div><div class="lens"><div></div></div><span>α</span></div></div>
+        <div id="camera-empty" class="camera-empty"><h3>先准备好相机</h3><p>开机，使用数据线连接电脑。</p></div>
+        <div id="camera-info" class="camera-info" hidden><h3 id="camera-model"></h3><dl><div><dt>固件</dt><dd id="camera-firmware"></dd></div><div><dt>区域</dt><dd id="camera-region"></dd></div><div><dt>安装状态</dt><dd id="camera-installation"></dd></div></dl><p id="camera-reason" class="camera-reason" hidden></p><div id="camera-slots" class="camera-slots"></div></div>
+        <div class="prepare"><span>USB：海量存储</span><span>照片 M 挡</span><span>原厂标准 · 三项为 0</span><span>sRGB · PP 关闭</span></div>
+        <button id="read-button" class="button primary" type="button">连接并检查</button>
+        <p class="read-note">检查不会安装或修改配方。</p>
+        <div class="camera-actions"><button id="install-button" class="button secondary" type="button" disabled>安装 / 修复</button><button id="uninstall-button" class="button subtle" type="button" disabled>卸载</button></div>
+        <div class="session-status" role="status" aria-live="polite"><span id="status-dot" class="status-dot" aria-hidden="true"></span><span id="status-message">正在连接本机工具…</span></div>
+        <p class="usb-help">未识别到相机时，请检查数据线、海量存储模式和说明书中的 USB 驱动要求。</p>
+      </section>
+    </section>
+
+    <section class="activity" aria-labelledby="activity-title"><div class="section-heading"><h2 id="activity-title">操作记录</h2><button id="logs-button" class="text-button" type="button">打开本机记录文件夹 ↗</button></div><ol id="events"><li class="empty-event">尚无操作。相机仅在你点击操作后访问。</li></ol></section>
+    <footer><p>独立社区项目 · 非 Sony 或 Fujifilm 官方产品<br><span>在电脑端安装，在相机里选择。首版只做两套配方。</span></p><button id="exit-button" class="text-button" type="button">退出工具</button></footer>
+  </main>
+
+  <dialog id="preview-dialog" aria-labelledby="preview-title">
+    <form id="preview-form">
+      <div class="dialog-header"><p class="eyebrow">REVIEW BEFORE WRITE</p><h2 id="preview-title">核对本次操作</h2><p id="preview-description">下面是将对相机进行的更改。</p></div>
+      <ul id="preview-changes" class="change-list"></ul>
+      <div id="preview-warnings" class="preview-warnings" hidden></div>
+      <label class="acknowledge"><input id="preview-ack" type="checkbox"><span id="preview-ack-label">我已核对本次操作，理解上述影响，并会保持相机连接和供电直到完成。</span></label>
+      <div id="phrase-field" class="phrase-field" hidden><label for="preview-phrase">输入下方短语以确认写入</label><code id="phrase-label"></code><input id="preview-phrase" type="text" autocomplete="off" spellcheck="false"></div>
+      <p id="preview-error" class="inline-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button id="cancel-preview" class="button subtle" type="button">暂不操作</button><button id="execute-button" class="button primary" type="submit" disabled>确认并开始</button></div>
+    </form>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

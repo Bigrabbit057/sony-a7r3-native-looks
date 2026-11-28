@@ -1,0 +1,79 @@
+{
+  "schema": "native-looks-runtime/1",
+  "standalone_installer": false,
+  "device_inputs_required": true,
+  "files": {
+    "native-apply.elf": {
+      "size": 12916,
+      "sha256": "605c5165071c16edec2fbba0e16a51e1aa2e5983de6ea07d6b830af5c1b0f83b"
+    },
+    "native-restore.elf": {
+      "size": 12916,
+      "sha256": "da9a50da300882d4faa97a7bc1912b56e68c4118e2ec86a576aef666af4a0ec1"
+    },
+    "read-31.elf": {
+      "size": 702,
+      "sha256": "2fabbf306aa103fb4e7a11753627feb174552af3ad1da4929848c9b6ae051a23"
+    },
+    "apply-31.elf": {
+      "size": 870,
+      "sha256": "14307dc5a536645e22d75ec78fe1c81324fede2da006b7f389e51a1eba812fde"
+    },
+    "read-32.elf": {
+      "size": 514,
+      "sha256": "69081c42dadb3bc5f96fe4de808bc21c981d8882ad5221c5dd06505fff3f1d9b"
+    },
+    "apply-32.elf": {
+      "size": 680,
+      "sha256": "a75b7a47c6204f87fa1bd96004b9cbf7b9261a10ee5794386659fd7dcff3130e"
+    },
+    "read-33.elf": {
+      "size": 514,
+      "sha256": "ec38c0741848a86dd35e647c171c72dafbd9f1718a9fdffb71f182b1f80bbd0e"
+    },
+    "apply-33.elf": {
+      "size": 680,
+      "sha256": "0c59d448029ddbf4a70a573520debb9946be83984ed857e88867de53f9165983"
+    },
+    "read-34.elf": {
+      "size": 896,
+      "sha256": "ef7eded0116862b9d69e554b0539beb522d0bb9b5b75f50716587dcfaf3f4bf2"
+    },
+    "apply-34.elf": {
+      "size": 1064,
+      "sha256": "52c7c70b6a34844e900ec5e1fbe21bbca8d4693433a485a7fa5c994a0d3bdd30"
+    },
+    "read-35.elf": {
+      "size": 504,
+      "sha256": "ba998fe03748ff99741d8ba8411e56f61674fe94d0ef9b6c8547c222825c28e7"
+    },
+    "apply-35.elf": {
+      "size": 672,
+      "sha256": "0305a8479fd2e008215ea254104f87e768b96d988393e0d20a3c84d1b2ee3e60"
+    },
+    "settings.expected": {
+      "size": 406,
+      "sha256": "af1171c29c2493e09a219b0404190901eddfd1887472256b67cabaa337fc0950"
+    },
+    "runner.sh": {
+      "size": 14125,
+      "sha256": "da47c9ee36901fd57f6350e3449fa7b88344b5a969ada975f8c257146f8ba1bf"
+    },
+    "worker.sh": {
+      "size": 11058,
+      "sha256": "0581303456b16b5d0b2432627825b71cfed0549c0f0073854e18a741acf95fec"
+    },
+    "enabled.template": {
+      "size": 32,
+      "sha256": "d385419006e75d026191794a9488fe72068bcf275042c9ea5e63c49e558382c4"
+    },
+    "bridge.sh": {
+      "size": 702,
+      "sha256": "08e30e4459b72e6c2878b9787e9874f10b36351981c42d6a38aa4af4e0d83edb"
+    },
+    "launch.elf": {
+      "size": 764,
+      "sha256": "1b1944d485463be54f13a9dc69b9ed6df8eaa2ca6bf1dc2a66bb6e91bd136f10"
+    }
+  }
+}

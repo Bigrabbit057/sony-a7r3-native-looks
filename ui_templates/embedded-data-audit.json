@@ -1,0 +1,68 @@
+{
+  "scope": "Inventory of the reviewed PASM helper package, not arbitrary future additions. No camera accessed.",
+  "native_helpers": {
+    "files": [
+      "native-apply.elf",
+      "native-restore.elf"
+    ],
+    "embedded_expected_bytes_each": 10516,
+    "embedded_step_before_after_bytes_each": 248,
+    "resolution": "Removed in native_templates; locally verified inputs required."
+  },
+  "ui_writers": {
+    "apply-31.elf": {
+      "before_bytes": 102,
+      "after_bytes": 102
+    },
+    "apply-32.elf": {
+      "before_bytes": 8,
+      "after_bytes": 8
+    },
+    "apply-33.elf": {
+      "before_bytes": 8,
+      "after_bytes": 8
+    },
+    "apply-34.elf": {
+      "before_bytes": 200,
+      "after_bytes": 200
+    },
+    "apply-35.elf": {
+      "before_bytes": 4,
+      "after_bytes": 4
+    },
+    "resolution": "Both arrays removed for every apply/restore UI template."
+  },
+  "ui_readers": {
+    "read-31.elf": {
+      "old_nonzero_data_copies": 2,
+      "old_data_bytes_total": 204,
+      "resolution": "Both placeholders cleared"
+    },
+    "read-32.elf": {
+      "old_nonzero_data_copies": 2,
+      "old_data_bytes_total": 16,
+      "resolution": "Both placeholders cleared"
+    },
+    "read-33.elf": {
+      "old_nonzero_data_copies": 2,
+      "old_data_bytes_total": 16,
+      "resolution": "Both placeholders cleared"
+    },
+    "read-34.elf": {
+      "old_nonzero_data_copies": 0,
+      "resolution": "Already zero; fixed zero inputs retained"
+    },
+    "read-35.elf": {
+      "old_nonzero_data_copies": 0,
+      "resolution": "Already zero; fixed zero inputs retained"
+    }
+  },
+  "other_reviewed_package_files": [
+    "settings.expected",
+    "runner.sh",
+    "worker.sh",
+    "enabled.template"
+  ],
+  "other_files_note": "The PASM manifest lists no additional binary helper containing a separate 9054-byte guard. The listed text files still require release privacy/license review; hashes and property settings are not the captured guard bytes. Any future added ELF must be inventoried separately.",
+  "source_and_templates_note": "All native/UI comparison arrays and UI desired arrays were removed. Fixed code, addresses and hashes remain; templates are not standalone install programs."
+}

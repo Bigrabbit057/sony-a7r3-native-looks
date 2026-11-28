@@ -1,0 +1,19 @@
+# Third-party notices
+
+The application source is licensed GPL-3.0-only. File-level provenance and third-party licenses remain applicable.
+
+## Look targets
+
+The fixed CC/RVP fits use selected targets from `A7C2-Looks-and-DCP-3.0.3.zip`. Its MIT statements, original license and attribution are retained in `THIRD_PARTY_LICENSES/look-package-3.0.3/`. The fitted values and source hashes are recorded in `recipes/`.
+
+The newer A7C II simulator used during research is separately licensed PolyForm Noncommercial 1.0.0 and is **not bundled**. See [acknowledgements](ACKNOWLEDGEMENTS.md) for the pinned version. No license on the simulator is silently reassigned to GPL here.
+
+## Application lineage
+
+The previous Sony A7R III Creative Studio application is GPL-3.0-only. Modules reused from it must retain source and attribution. Recipe Lab is GPLv3; its old recipe database and AWB follower are not part of this project's fixed CC/RVP product.
+
+The identity-only USB source in `transport_vendor/` uses ma1co's Sony-PMCA-RE under its MIT license. Its license and per-file provenance are included there; [DEPENDENCIES.md](DEPENDENCIES.md) records the local changes. The Windows UI preview excludes this adapter. A future real-device binary release must also include notices for its actual runtime dependencies.
+
+## Camera data excluded
+
+Sony firmware, original memory snapshots, user settings backups, calibration arrays from other projects and photographs are not relicensed by this application. They are excluded from public source and binary packages. Hashes and source locations document expected compatibility; they are not permission to redistribute original firmware.

@@ -1,0 +1,93 @@
+{
+  "schema": "sony-a7r3-look-provenance/1",
+  "recipes": {
+    "CC": {
+      "id": "CC",
+      "slot": 1,
+      "target": {
+        "model": "ILCE-7RM3",
+        "firmware": "3.10",
+        "mode": "photo-PASM",
+        "color_space": "sRGB",
+        "picture_profile": "off",
+        "creative_style_adjustments": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shared_parameters": {
+        "chroma": "Existing adapter uses the same stock chroma parameter selection for both looks; no stock parameter container is included here.",
+        "tone": "Existing independent-slot adapter selects the same validated stock tone pair for both looks; no original curve or tone-map container is included here."
+      },
+      "provenance": {
+        "source_project": "QAQLeonard/a7c2-tools (formerly a7c2-fl23-research)",
+        "source_package": "A7C2-Looks-and-DCP-3.0.3",
+        "source_package_sha256": "262adab37aef426e13bd25b3bbbb1d90e180acacb2e3ee3fa79011f2f91559a4",
+        "source_member": "Default-Six/2-Classic-Chrome.a7look",
+        "source_look_sha256": "40f15cdf278878fe0f82b8760f8602e6d64577dca3032df646537c9116dffd96",
+        "r3_fit_result_sha256": "e92eb4c91b4f91675cde3c274daca5bc1efec4daae7115e1da5cf399c1fee212",
+        "method": "Numerical fit of R3 matrix and native grid against selected published A7C II look response, using measured R3 response, synthetic RGB samples and quantized coefficients; not direct copying of the A7C II table.",
+        "upstream_look_license": "MIT, per pinned package LICENSE/README/NOTICE; see THIRD_PARTY_LICENSES/look-package-3.0.3",
+        "fitting_simulator_commit": "68a08af8e55da76714a9127fed7f18bcdf0979d4",
+        "fitting_simulator_license": "PolyForm-Noncommercial-1.0.0; simulator code and calibration assets are not included"
+      },
+      "scope": {
+        "data_only": true,
+        "general_lut_import": false,
+        "official_fujifilm_profile": false,
+        "full_firmware_or_original_configuration_included": false,
+        "standalone_camera_installer": false
+      },
+      "encoding": {
+        "matrix_s16": "9 signed int16, row-major, little-endian when serialized",
+        "grid_s7": "1215 signed int8 values in existing native table byte order, 405 nodes x 3 components"
+      },
+      "recipe_json_sha256": "98311ef5775568664434d7857fcd8b8d7f47f10f4ed9a5aebd51b2f4e851f3f2"
+    },
+    "RVP": {
+      "id": "RVP",
+      "slot": 2,
+      "target": {
+        "model": "ILCE-7RM3",
+        "firmware": "3.10",
+        "mode": "photo-PASM",
+        "color_space": "sRGB",
+        "picture_profile": "off",
+        "creative_style_adjustments": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shared_parameters": {
+        "chroma": "Existing adapter uses the same stock chroma parameter selection for both looks; no stock parameter container is included here.",
+        "tone": "Existing independent-slot adapter selects the same validated stock tone pair for both looks; no original curve or tone-map container is included here."
+      },
+      "provenance": {
+        "source_project": "QAQLeonard/a7c2-tools (formerly a7c2-fl23-research)",
+        "source_package": "A7C2-Looks-and-DCP-3.0.3",
+        "source_package_sha256": "262adab37aef426e13bd25b3bbbb1d90e180acacb2e3ee3fa79011f2f91559a4",
+        "source_member": "Profiles/Fujifilm/Sony_ILCE-7CM2_Velvia.a7look",
+        "source_look_sha256": "d65de63a1be65e4ba532ec6967bf33d17a1a04fc991079f6ebd39c62f9f0179f",
+        "r3_fit_result_sha256": "9075492afeaf7de19548c9ef42fb0d4fbb33b4f843facb42b56365431177c8c0",
+        "method": "Numerical fit of R3 matrix and native grid against selected published A7C II look response, using measured R3 response, synthetic RGB samples and quantized coefficients; not direct copying of the A7C II table.",
+        "upstream_look_license": "MIT, per pinned package LICENSE/README/NOTICE; see THIRD_PARTY_LICENSES/look-package-3.0.3",
+        "fitting_simulator_commit": "68a08af8e55da76714a9127fed7f18bcdf0979d4",
+        "fitting_simulator_license": "PolyForm-Noncommercial-1.0.0; simulator code and calibration assets are not included"
+      },
+      "scope": {
+        "data_only": true,
+        "general_lut_import": false,
+        "official_fujifilm_profile": false,
+        "full_firmware_or_original_configuration_included": false,
+        "standalone_camera_installer": false
+      },
+      "encoding": {
+        "matrix_s16": "9 signed int16, row-major, little-endian when serialized",
+        "grid_s7": "1215 signed int8 values in existing native table byte order, 405 nodes x 3 components"
+      },
+      "recipe_json_sha256": "c3488a6f53685512c07b97032fe43194428d96fd7e501fdd4bd28268c2595138"
+    }
+  }
+}

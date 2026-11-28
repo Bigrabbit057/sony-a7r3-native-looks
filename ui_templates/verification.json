@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "camera_accessed": false,
+  "helpers": [
+    {
+      "helper": "apply-31",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "restore-31",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-reviewed-inverse-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "read-31",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 0,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "apply-32",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "restore-32",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-reviewed-inverse-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "read-32",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 0,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "apply-33",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "restore-33",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-reviewed-inverse-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "read-33",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 0,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "apply-34",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "restore-34",
+      "historical_exact_output_match": false,
+      "source_evidence": "new-offline-instance-of-existing-validated-generic-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "read-34",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 0,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "apply-35",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "restore-35",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-saved-inverse-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 11,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    },
+    {
+      "helper": "read-35",
+      "historical_exact_output_match": true,
+      "source_evidence": "existing-pasm-helper",
+      "original_arm_cases": 9,
+      "extended_arm_cases": 0,
+      "roundtrip_exact": true,
+      "template_source_recompiled": true
+    }
+  ],
+  "original_arm_cases_total": 135,
+  "extended_arm_cases_total": 110,
+  "note": "restore-34 is a new exact-data instance of unchanged previously validated generic helper, not a historical real-camera inverse test.",
+  "public_fill_api_exact_output_cases": 15,
+  "public_fill_api_corruption_rejections": 30
+}

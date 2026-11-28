@@ -1,0 +1,2 @@
+# UI preview build only. The device integration dependency set is not frozen yet.
+PyInstaller==6.16.0

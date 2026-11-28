@@ -1,0 +1,32 @@
+{
+  "source": "Sony-PMCA-RE vendor snapshot from tools/creative-studio/vendor",
+  "upstream": "https://github.com/ma1co/Sony-PMCA-RE",
+  "commit": "not recorded in local vendor snapshot; not asserted",
+  "unchanged_files_sha256": {
+    "pmca/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pmca/util/__init__.py": "26b5d9bfb2155197edb949ec25f39fc62a87c6318f6a0057ad159331480ca493",
+    "pmca/backup/__init__.py": "b53359bc42b51af0ed42f2e4879554cf104df587e82730af0b4f8ebe925a6c6e",
+    "pmca/platform/backup.py": "2c52f3d9fdf3b4543ab0a43f33b7aae1d6e0a7549fb86a4d4f1a28494d816556",
+    "pmca/platform/properties.py": "cdf174243b6ba5522c9ca1cfcf9a8bb488801dc00a5f63e4137dc574483c37d5",
+    "pmca/platform/backend/__init__.py": "f8b5b055976db11df9206305f4d1846a26f6f2b87c993c73823b282c2a15912f",
+    "pmca/platform/backend/senser.py": "a3d08a73871d2a1f268b84685b98efedaccc8d85d68cb8d6bb3cb3c38b6fc27d",
+    "pmca/usb/__init__.py": "f4c856b505a6c62bf841bb6f662990ba1ea12b46e7984430463bea4dca60eae6",
+    "pmca/usb/sony.py": "f341bdd95ea940ee3026a40b0adde5f1686874bccf6c34bee2c292de930b4c56",
+    "pmca/usb/constants.py": "345f0184fe0127b61cd8ef6f861c513e43468b6f8f926304eda960450870a912",
+    "pmca/usb/crypto.py": "4cae5195d85d20142f674c7073c7c5ae34c10b39fb834a6851f0b77fc55236b5",
+    "pmca/usb/driver/__init__.py": "bd855bc35a812e56e2ce9810390e75d5444890a47825d11ae6a51090b97bdbec",
+    "pmca/usb/driver/generic/__init__.py": "4a521b34a320e2dc062977e81811b5f277faf87f5f4a928532ecc370a1ba167a",
+    "LICENSE.txt": "f40fa84ebd3c1329fc6f4b75c11af9df6b19ae9a0485a02e85a5eeb476fcd94e"
+  },
+  "local_changes": {
+    "pmca/platform/__init__.py": "Replace shell umbrella imports with empty package initializer.",
+    "read_session.py": "New bounded MSC/Senser session based on upstream commands/usb.py, no shell/API command dispatcher.",
+    "pmca/usb/driver/generic/libusb.py": "Use explicitly checked libusb0 backend during enumeration; no automatic fallback."
+  },
+  "locally_modified_files": {
+    "pmca/usb/driver/generic/libusb.py": {
+      "original_sha256": "ed9dc95d5ae76e579f74e44d3ee29c77f822a890a21dfff4533dd47545a88ea3",
+      "modified_sha256": "654c7af4a4bf47245202a875cddacbc93d048d4d19ddc1b2e66bc420aee47afc"
+    }
+  }
+}

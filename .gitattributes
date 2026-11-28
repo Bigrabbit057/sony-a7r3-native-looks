@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Version-pinned resources must retain their exact byte representation.
+native_templates/** -text
+ui_templates/** -text
+runtime/** -text
+recipes/** -text
+transport_vendor/** -text
+THIRD_PARTY_LICENSES/** -text
+*.template binary
+*.elf binary

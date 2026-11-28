@@ -1,0 +1,427 @@
+{
+  "schema": "sony-a7r3-ui-template/1",
+  "scope": "Fixed UI helper templates only; all expected and desired bytes removed. No camera connection or complete installer.",
+  "required_ui_pid": 158,
+  "templates": {
+    "apply-31": {
+      "template_file": "apply-31.elf.template",
+      "source_file": "apply-31.s",
+      "size": 870,
+      "template_sha256": "fb24bf9cb685ef2b72d5b074c0566cd5de25023cbcaebfc0f52db4c5de8d25db",
+      "source_sha256": "27f2503ac7868fead35d7c48e590c799d29043d11d8855c959d33255f0921542",
+      "output_sha256": "14307dc5a536645e22d75ec78fe1c81324fede2da006b7f389e51a1eba812fde",
+      "mode": "apply",
+      "step": 31,
+      "name": "current-style-display",
+      "address": 358520680,
+      "target_bytes": 102,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 102,
+          "sha256": "2a97cce49cdfb96bf17829e4a3285ad8115fd62bd543e172235741fb7b671b9f"
+        },
+        "after": {
+          "offset": 768,
+          "size": 102,
+          "sha256": "2f91625573589b4c55ba7673cb39751a62b88656a28e269c1145209cc98a254e"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "restore-31": {
+      "template_file": "restore-31.elf.template",
+      "source_file": "restore-31.s",
+      "size": 870,
+      "template_sha256": "fb24bf9cb685ef2b72d5b074c0566cd5de25023cbcaebfc0f52db4c5de8d25db",
+      "source_sha256": "27f2503ac7868fead35d7c48e590c799d29043d11d8855c959d33255f0921542",
+      "output_sha256": "a877289bf3d5b0f5095bd1e5935dad307968d6e1b2ca82e41338780362ff3961",
+      "mode": "restore",
+      "step": 31,
+      "name": "current-style-display",
+      "address": 358520680,
+      "target_bytes": 102,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 102,
+          "sha256": "2f91625573589b4c55ba7673cb39751a62b88656a28e269c1145209cc98a254e"
+        },
+        "after": {
+          "offset": 768,
+          "size": 102,
+          "sha256": "2a97cce49cdfb96bf17829e4a3285ad8115fd62bd543e172235741fb7b671b9f"
+        }
+      },
+      "source_evidence": "existing-reviewed-inverse-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "read-31": {
+      "template_file": "read-31.elf.template",
+      "source_file": "read-31.s",
+      "size": 702,
+      "template_sha256": "c58ab9422a6cba90853b30bca806bc15097611df55d882b6d301b336beaf93c6",
+      "source_sha256": "2b9581ede1db0b8ff60a13897286f7d182b0766d88f448a7adf856a724b8c2b2",
+      "output_sha256": "2fabbf306aa103fb4e7a11753627feb174552af3ad1da4929848c9b6ae051a23",
+      "mode": "read",
+      "step": 31,
+      "name": "current-style-display",
+      "address": 358520680,
+      "target_bytes": 102,
+      "inputs": {
+        "before": {
+          "offset": 496,
+          "size": 102,
+          "sha256": "2a97cce49cdfb96bf17829e4a3285ad8115fd62bd543e172235741fb7b671b9f"
+        },
+        "after": {
+          "offset": 600,
+          "size": 102,
+          "sha256": "2a97cce49cdfb96bf17829e4a3285ad8115fd62bd543e172235741fb7b671b9f"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "apply-32": {
+      "template_file": "apply-32.elf.template",
+      "source_file": "apply-32.s",
+      "size": 680,
+      "template_sha256": "7f031393cebba979a7f36e0ba31313faa4d99afff5892c7f1216340b07bb72a5",
+      "source_sha256": "c2313ffe460576b0c9d8fbe56bff24a99043f3fa1234d9b2334cbd6cbf59f613",
+      "output_sha256": "a75b7a47c6204f87fa1bd96004b9cbf7b9261a10ee5794386659fd7dcff3130e",
+      "mode": "apply",
+      "step": 32,
+      "name": "multi-request",
+      "address": 358511416,
+      "target_bytes": 8,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 8,
+          "sha256": "ee4d3e315d13189944effe24b187c32308008f86a3e3243b1bd9a66f2dc29522"
+        },
+        "after": {
+          "offset": 672,
+          "size": 8,
+          "sha256": "11817dcabe6f62bd59b329dcb88ba08c4646ddc55d5ed7af9a99dd52fdb88b9f"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "restore-32": {
+      "template_file": "restore-32.elf.template",
+      "source_file": "restore-32.s",
+      "size": 680,
+      "template_sha256": "7f031393cebba979a7f36e0ba31313faa4d99afff5892c7f1216340b07bb72a5",
+      "source_sha256": "c2313ffe460576b0c9d8fbe56bff24a99043f3fa1234d9b2334cbd6cbf59f613",
+      "output_sha256": "3815f19b0b571a3a2c8beb7bb6eac6a6a4a78b418a6dfa9d826ef8ae8d0b12fc",
+      "mode": "restore",
+      "step": 32,
+      "name": "multi-request",
+      "address": 358511416,
+      "target_bytes": 8,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 8,
+          "sha256": "11817dcabe6f62bd59b329dcb88ba08c4646ddc55d5ed7af9a99dd52fdb88b9f"
+        },
+        "after": {
+          "offset": 672,
+          "size": 8,
+          "sha256": "ee4d3e315d13189944effe24b187c32308008f86a3e3243b1bd9a66f2dc29522"
+        }
+      },
+      "source_evidence": "existing-reviewed-inverse-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "read-32": {
+      "template_file": "read-32.elf.template",
+      "source_file": "read-32.s",
+      "size": 514,
+      "template_sha256": "b2c98338733c62f7a05430ac065d0205a6aed3365cca73246c62dc0468b84bc4",
+      "source_sha256": "91146d195d0fbb7d3e5b58895ac5e1d9c6d6b8b962ddb1a37b7066d020551985",
+      "output_sha256": "69081c42dadb3bc5f96fe4de808bc21c981d8882ad5221c5dd06505fff3f1d9b",
+      "mode": "read",
+      "step": 32,
+      "name": "multi-request",
+      "address": 358511416,
+      "target_bytes": 8,
+      "inputs": {
+        "before": {
+          "offset": 496,
+          "size": 8,
+          "sha256": "ee4d3e315d13189944effe24b187c32308008f86a3e3243b1bd9a66f2dc29522"
+        },
+        "after": {
+          "offset": 504,
+          "size": 8,
+          "sha256": "ee4d3e315d13189944effe24b187c32308008f86a3e3243b1bd9a66f2dc29522"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "apply-33": {
+      "template_file": "apply-33.elf.template",
+      "source_file": "apply-33.s",
+      "size": 680,
+      "template_sha256": "d74c3fc962d1eda848889a78baf2e34be8a8f6b4ab5b73779c25d2263842180b",
+      "source_sha256": "c0a3d8f4bf0e8521b190f7b917528463aaa52c393dabc15be499abfab073102a",
+      "output_sha256": "0c59d448029ddbf4a70a573520debb9946be83984ed857e88867de53f9165983",
+      "mode": "apply",
+      "step": 33,
+      "name": "single-request",
+      "address": 358520010,
+      "target_bytes": 8,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 8,
+          "sha256": "a69c8f8b3001618b01f99e61419be70fde6e87a7877a98355e16066e00deee15"
+        },
+        "after": {
+          "offset": 672,
+          "size": 8,
+          "sha256": "08d380fa780e3ea038e6dcee09ea63f8f75bd59ef5b7713a353d0a6bc3155dbc"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "restore-33": {
+      "template_file": "restore-33.elf.template",
+      "source_file": "restore-33.s",
+      "size": 680,
+      "template_sha256": "d74c3fc962d1eda848889a78baf2e34be8a8f6b4ab5b73779c25d2263842180b",
+      "source_sha256": "c0a3d8f4bf0e8521b190f7b917528463aaa52c393dabc15be499abfab073102a",
+      "output_sha256": "07548bf27cc2ac6387485f514b593999b2df3062ce67d9641177851f4e8094d4",
+      "mode": "restore",
+      "step": 33,
+      "name": "single-request",
+      "address": 358520010,
+      "target_bytes": 8,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 8,
+          "sha256": "08d380fa780e3ea038e6dcee09ea63f8f75bd59ef5b7713a353d0a6bc3155dbc"
+        },
+        "after": {
+          "offset": 672,
+          "size": 8,
+          "sha256": "a69c8f8b3001618b01f99e61419be70fde6e87a7877a98355e16066e00deee15"
+        }
+      },
+      "source_evidence": "existing-reviewed-inverse-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "read-33": {
+      "template_file": "read-33.elf.template",
+      "source_file": "read-33.s",
+      "size": 514,
+      "template_sha256": "f3ea448faa61779cb1c36258c56d0b3a968ae5c844d9f60298c9684b05c83524",
+      "source_sha256": "8d79803c2afacd2bba6769e2bae124f34e907dbeaf9503daa3d0b8773b956968",
+      "output_sha256": "ec38c0741848a86dd35e647c171c72dafbd9f1718a9fdffb71f182b1f80bbd0e",
+      "mode": "read",
+      "step": 33,
+      "name": "single-request",
+      "address": 358520010,
+      "target_bytes": 8,
+      "inputs": {
+        "before": {
+          "offset": 496,
+          "size": 8,
+          "sha256": "a69c8f8b3001618b01f99e61419be70fde6e87a7877a98355e16066e00deee15"
+        },
+        "after": {
+          "offset": 504,
+          "size": 8,
+          "sha256": "a69c8f8b3001618b01f99e61419be70fde6e87a7877a98355e16066e00deee15"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "apply-34": {
+      "template_file": "apply-34.elf.template",
+      "source_file": "apply-34.s",
+      "size": 1064,
+      "template_sha256": "1d4bf2df56ad0d7c211f3308f2fb949e5b4e1b3795084032862561aae8e2ecb5",
+      "source_sha256": "7059dc693f01d7a8747ecdf5d2302f6d2b0182e868b7202c87dd0d35d4e2dfeb",
+      "output_sha256": "52c7c70b6a34844e900ec5e1fbe21bbca8d4693433a485a7fa5c994a0d3bdd30",
+      "mode": "apply",
+      "step": 34,
+      "name": "name-hook",
+      "address": 362841600,
+      "target_bytes": 200,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 200,
+          "sha256": "2e2e01c0b628a1cc83532acf04923ce997802893f40cf1336f2cd87b9d0c7f0f"
+        },
+        "after": {
+          "offset": 864,
+          "size": 200,
+          "sha256": "187edefeb8fbd12353723f59e0cfc069eb87db30cf7be54bbaffc4fa8c2426eb"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "restore-34": {
+      "template_file": "restore-34.elf.template",
+      "source_file": "restore-34.s",
+      "size": 1064,
+      "template_sha256": "1d4bf2df56ad0d7c211f3308f2fb949e5b4e1b3795084032862561aae8e2ecb5",
+      "source_sha256": "7059dc693f01d7a8747ecdf5d2302f6d2b0182e868b7202c87dd0d35d4e2dfeb",
+      "output_sha256": "3b557b8ab2ae7e22c9ba86daec05296b8121aa75e4ffbeebdb666f7774aa8918",
+      "mode": "restore",
+      "step": 34,
+      "name": "name-hook",
+      "address": 362841600,
+      "target_bytes": 200,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 200,
+          "sha256": "187edefeb8fbd12353723f59e0cfc069eb87db30cf7be54bbaffc4fa8c2426eb"
+        },
+        "after": {
+          "offset": 864,
+          "size": 200,
+          "sha256": "2e2e01c0b628a1cc83532acf04923ce997802893f40cf1336f2cd87b9d0c7f0f"
+        }
+      },
+      "source_evidence": "new-offline-instance-of-existing-validated-generic-helper",
+      "previous_exact_helper_found": false,
+      "this_export_camera_tested": false
+    },
+    "read-34": {
+      "template_file": "read-34.elf.template",
+      "source_file": "read-34.s",
+      "size": 896,
+      "template_sha256": "ef7eded0116862b9d69e554b0539beb522d0bb9b5b75f50716587dcfaf3f4bf2",
+      "source_sha256": "17f2afdbe806a68f7b6b649c48134f699ea2e083a227c0b24406299633517158",
+      "output_sha256": "ef7eded0116862b9d69e554b0539beb522d0bb9b5b75f50716587dcfaf3f4bf2",
+      "mode": "read",
+      "step": 34,
+      "name": "name-hook",
+      "address": 362841600,
+      "target_bytes": 200,
+      "inputs": {
+        "before": {
+          "offset": 496,
+          "size": 200,
+          "sha256": "6d9c54dee5660c46886f32d80e57e9dd0ffa57ee0cd2a762b036d9c8e0c3a33a"
+        },
+        "after": {
+          "offset": 696,
+          "size": 200,
+          "sha256": "6d9c54dee5660c46886f32d80e57e9dd0ffa57ee0cd2a762b036d9c8e0c3a33a"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "apply-35": {
+      "template_file": "apply-35.elf.template",
+      "source_file": "apply-35.s",
+      "size": 672,
+      "template_sha256": "f829f37c07e0184cac55fb06a1212fdb5e94a9585d2bf0e053b9d650c9194e6a",
+      "source_sha256": "673ae03cf415cd87eea462c72e4ec0e81baa43a501e1b580bb74d2ec6a8c3b5d",
+      "output_sha256": "0305a8479fd2e008215ea254104f87e768b96d988393e0d20a3c84d1b2ee3e60",
+      "mode": "apply",
+      "step": 35,
+      "name": "name-entry",
+      "address": 360158336,
+      "target_bytes": 4,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 4,
+          "sha256": "f1231a43486723ba9f8f321e7c7721e9cf5fab829d4319788572fe84e4bb067c"
+        },
+        "after": {
+          "offset": 668,
+          "size": 4,
+          "sha256": "f616505dcb87539e16b37af7e99c54905c4ff7a21bc551252008177ebfbd6aa8"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "restore-35": {
+      "template_file": "restore-35.elf.template",
+      "source_file": "restore-35.s",
+      "size": 672,
+      "template_sha256": "f829f37c07e0184cac55fb06a1212fdb5e94a9585d2bf0e053b9d650c9194e6a",
+      "source_sha256": "673ae03cf415cd87eea462c72e4ec0e81baa43a501e1b580bb74d2ec6a8c3b5d",
+      "output_sha256": "07a86c8aefad441ed6b08c360c1a5ac4adc5505eefd701701109e02f1aa4ee6d",
+      "mode": "restore",
+      "step": 35,
+      "name": "name-entry",
+      "address": 360158336,
+      "target_bytes": 4,
+      "inputs": {
+        "before": {
+          "offset": 664,
+          "size": 4,
+          "sha256": "f616505dcb87539e16b37af7e99c54905c4ff7a21bc551252008177ebfbd6aa8"
+        },
+        "after": {
+          "offset": 668,
+          "size": 4,
+          "sha256": "f1231a43486723ba9f8f321e7c7721e9cf5fab829d4319788572fe84e4bb067c"
+        }
+      },
+      "source_evidence": "existing-saved-inverse-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    },
+    "read-35": {
+      "template_file": "read-35.elf.template",
+      "source_file": "read-35.s",
+      "size": 504,
+      "template_sha256": "ba998fe03748ff99741d8ba8411e56f61674fe94d0ef9b6c8547c222825c28e7",
+      "source_sha256": "fb6d0a206e77321c3ce5e9f3ca3f4ca80965d610ce0f38c70dd469ca6bce0dee",
+      "output_sha256": "ba998fe03748ff99741d8ba8411e56f61674fe94d0ef9b6c8547c222825c28e7",
+      "mode": "read",
+      "step": 35,
+      "name": "name-entry",
+      "address": 360158336,
+      "target_bytes": 4,
+      "inputs": {
+        "before": {
+          "offset": 496,
+          "size": 4,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        "after": {
+          "offset": 500,
+          "size": 4,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        }
+      },
+      "source_evidence": "existing-pasm-helper",
+      "previous_exact_helper_found": true,
+      "this_export_camera_tested": false
+    }
+  }
+}

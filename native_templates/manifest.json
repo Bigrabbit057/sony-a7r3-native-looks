@@ -1,0 +1,861 @@
+{
+  "schema": "sony-a7r3-native-template/1",
+  "scope": "Two fixed native cold-rebuild helpers only; not a complete installation package. Templates must never be sent to or executed on a camera unfilled.",
+  "input_contract": "Caller supplies independently verified exact expected guard plus ordered before/after step words. This module never reads a camera. Digests are version pins, not authentication.",
+  "templates": {
+    "apply": {
+      "template_file": "apply.elf.template",
+      "source_file": "apply.s",
+      "size": 12916,
+      "template_sha256": "446a2ece626b712c9a6f077c8e2e5c0765f11ce7bf70c255a3771479d29fd1d1",
+      "source_sha256": "ec0325014db4f79d4d79cb38a16d57399033d302c7014cd43fee4f81400248c3",
+      "output_sha256": "605c5165071c16edec2fbba0e16a51e1aa2e5983de6ea07d6b830af5c1b0f83b",
+      "expected": {
+        "offset": 2400,
+        "size": 10516,
+        "sha256": "dbf72a908ad84679319bb3671254a6bbb6465108b0ff2e532c619df79588b336"
+      },
+      "patch_words": {
+        "size": 248,
+        "sha256": "8c14bcc7659e6203526616de179bcbe8f9b0cd0c4137f2ed340d9ab43f6da1cd",
+        "slots": [
+          {
+            "offset": 1788,
+            "size": 4
+          },
+          {
+            "offset": 1792,
+            "size": 4
+          },
+          {
+            "offset": 1808,
+            "size": 4
+          },
+          {
+            "offset": 1812,
+            "size": 4
+          },
+          {
+            "offset": 1828,
+            "size": 4
+          },
+          {
+            "offset": 1832,
+            "size": 4
+          },
+          {
+            "offset": 1848,
+            "size": 4
+          },
+          {
+            "offset": 1852,
+            "size": 4
+          },
+          {
+            "offset": 1868,
+            "size": 4
+          },
+          {
+            "offset": 1872,
+            "size": 4
+          },
+          {
+            "offset": 1888,
+            "size": 4
+          },
+          {
+            "offset": 1892,
+            "size": 4
+          },
+          {
+            "offset": 1908,
+            "size": 4
+          },
+          {
+            "offset": 1912,
+            "size": 4
+          },
+          {
+            "offset": 1928,
+            "size": 4
+          },
+          {
+            "offset": 1932,
+            "size": 4
+          },
+          {
+            "offset": 1948,
+            "size": 4
+          },
+          {
+            "offset": 1952,
+            "size": 4
+          },
+          {
+            "offset": 1968,
+            "size": 4
+          },
+          {
+            "offset": 1972,
+            "size": 4
+          },
+          {
+            "offset": 1988,
+            "size": 4
+          },
+          {
+            "offset": 1992,
+            "size": 4
+          },
+          {
+            "offset": 2008,
+            "size": 4
+          },
+          {
+            "offset": 2012,
+            "size": 4
+          },
+          {
+            "offset": 2028,
+            "size": 4
+          },
+          {
+            "offset": 2032,
+            "size": 4
+          },
+          {
+            "offset": 2048,
+            "size": 4
+          },
+          {
+            "offset": 2052,
+            "size": 4
+          },
+          {
+            "offset": 2068,
+            "size": 4
+          },
+          {
+            "offset": 2072,
+            "size": 4
+          },
+          {
+            "offset": 2088,
+            "size": 4
+          },
+          {
+            "offset": 2092,
+            "size": 4
+          },
+          {
+            "offset": 2108,
+            "size": 4
+          },
+          {
+            "offset": 2112,
+            "size": 4
+          },
+          {
+            "offset": 2128,
+            "size": 4
+          },
+          {
+            "offset": 2132,
+            "size": 4
+          },
+          {
+            "offset": 2148,
+            "size": 4
+          },
+          {
+            "offset": 2152,
+            "size": 4
+          },
+          {
+            "offset": 2168,
+            "size": 4
+          },
+          {
+            "offset": 2172,
+            "size": 4
+          },
+          {
+            "offset": 2188,
+            "size": 4
+          },
+          {
+            "offset": 2192,
+            "size": 4
+          },
+          {
+            "offset": 2208,
+            "size": 4
+          },
+          {
+            "offset": 2212,
+            "size": 4
+          },
+          {
+            "offset": 2228,
+            "size": 4
+          },
+          {
+            "offset": 2232,
+            "size": 4
+          },
+          {
+            "offset": 2248,
+            "size": 4
+          },
+          {
+            "offset": 2252,
+            "size": 4
+          },
+          {
+            "offset": 2268,
+            "size": 4
+          },
+          {
+            "offset": 2272,
+            "size": 4
+          },
+          {
+            "offset": 2288,
+            "size": 4
+          },
+          {
+            "offset": 2292,
+            "size": 4
+          },
+          {
+            "offset": 2308,
+            "size": 4
+          },
+          {
+            "offset": 2312,
+            "size": 4
+          },
+          {
+            "offset": 2328,
+            "size": 4
+          },
+          {
+            "offset": 2332,
+            "size": 4
+          },
+          {
+            "offset": 2348,
+            "size": 4
+          },
+          {
+            "offset": 2352,
+            "size": 4
+          },
+          {
+            "offset": 2368,
+            "size": 4
+          },
+          {
+            "offset": 2372,
+            "size": 4
+          },
+          {
+            "offset": 2388,
+            "size": 4
+          },
+          {
+            "offset": 2392,
+            "size": 4
+          }
+        ],
+        "order": "31 execution-order steps, each little-endian before uint32 then after uint32"
+      },
+      "steps_layout": [
+        {
+          "address": 61650220,
+          "flat": 8436,
+          "index": 75
+        },
+        {
+          "address": 61650224,
+          "flat": 8440,
+          "index": 76
+        },
+        {
+          "address": 61650232,
+          "flat": 8448,
+          "index": 77
+        },
+        {
+          "address": 61650228,
+          "flat": 8444,
+          "index": 78
+        },
+        {
+          "address": 61652516,
+          "flat": 8584,
+          "index": 79
+        },
+        {
+          "address": 61652520,
+          "flat": 8588,
+          "index": 80
+        },
+        {
+          "address": 61652524,
+          "flat": 8592,
+          "index": 81
+        },
+        {
+          "address": 61652528,
+          "flat": 8596,
+          "index": 82
+        },
+        {
+          "address": 61652532,
+          "flat": 8600,
+          "index": 83
+        },
+        {
+          "address": 61652536,
+          "flat": 8604,
+          "index": 84
+        },
+        {
+          "address": 61652540,
+          "flat": 8608,
+          "index": 85
+        },
+        {
+          "address": 61652544,
+          "flat": 8612,
+          "index": 86
+        },
+        {
+          "address": 61652548,
+          "flat": 8616,
+          "index": 87
+        },
+        {
+          "address": 61652552,
+          "flat": 8620,
+          "index": 88
+        },
+        {
+          "address": 61652556,
+          "flat": 8624,
+          "index": 89
+        },
+        {
+          "address": 61652560,
+          "flat": 8628,
+          "index": 90
+        },
+        {
+          "address": 61652564,
+          "flat": 8632,
+          "index": 91
+        },
+        {
+          "address": 61652568,
+          "flat": 8636,
+          "index": 92
+        },
+        {
+          "address": 61652572,
+          "flat": 8640,
+          "index": 93
+        },
+        {
+          "address": 61652576,
+          "flat": 8644,
+          "index": 94
+        },
+        {
+          "address": 61652580,
+          "flat": 8648,
+          "index": 95
+        },
+        {
+          "address": 61652584,
+          "flat": 8652,
+          "index": 96
+        },
+        {
+          "address": 61652588,
+          "flat": 8656,
+          "index": 97
+        },
+        {
+          "address": 61652592,
+          "flat": 8660,
+          "index": 98
+        },
+        {
+          "address": 61652596,
+          "flat": 8664,
+          "index": 99
+        },
+        {
+          "address": 61652600,
+          "flat": 8668,
+          "index": 100
+        },
+        {
+          "address": 61652604,
+          "flat": 8672,
+          "index": 101
+        },
+        {
+          "address": 61652404,
+          "flat": 8684,
+          "index": 102
+        },
+        {
+          "address": 61652408,
+          "flat": 8688,
+          "index": 103
+        },
+        {
+          "address": 61652416,
+          "flat": 8696,
+          "index": 104
+        },
+        {
+          "address": 61652420,
+          "flat": 8700,
+          "index": 105
+        }
+      ],
+      "assembly_entry": 65792,
+      "elf_code_offset": 256
+    },
+    "restore": {
+      "template_file": "restore.elf.template",
+      "source_file": "restore.s",
+      "size": 12916,
+      "template_sha256": "4f43fb3726781b7004728af2e1fccfad104b3498b7be7323f169ebd239792dad",
+      "source_sha256": "9bf18469b836904b594adf60a1fc884d17d13408349ddcf680dbf3d8b4d36d1d",
+      "output_sha256": "da9a50da300882d4faa97a7bc1912b56e68c4118e2ec86a576aef666af4a0ec1",
+      "expected": {
+        "offset": 2400,
+        "size": 10516,
+        "sha256": "00612c49a428934b798bbdb8181a48424da876cabc98ee8785317682171c634b"
+      },
+      "patch_words": {
+        "size": 248,
+        "sha256": "3cb6a950b7f09c6f0d9b7fa7e896b9b971d47dbf767c2fb090dbf623b41b2887",
+        "slots": [
+          {
+            "offset": 1788,
+            "size": 4
+          },
+          {
+            "offset": 1792,
+            "size": 4
+          },
+          {
+            "offset": 1808,
+            "size": 4
+          },
+          {
+            "offset": 1812,
+            "size": 4
+          },
+          {
+            "offset": 1828,
+            "size": 4
+          },
+          {
+            "offset": 1832,
+            "size": 4
+          },
+          {
+            "offset": 1848,
+            "size": 4
+          },
+          {
+            "offset": 1852,
+            "size": 4
+          },
+          {
+            "offset": 1868,
+            "size": 4
+          },
+          {
+            "offset": 1872,
+            "size": 4
+          },
+          {
+            "offset": 1888,
+            "size": 4
+          },
+          {
+            "offset": 1892,
+            "size": 4
+          },
+          {
+            "offset": 1908,
+            "size": 4
+          },
+          {
+            "offset": 1912,
+            "size": 4
+          },
+          {
+            "offset": 1928,
+            "size": 4
+          },
+          {
+            "offset": 1932,
+            "size": 4
+          },
+          {
+            "offset": 1948,
+            "size": 4
+          },
+          {
+            "offset": 1952,
+            "size": 4
+          },
+          {
+            "offset": 1968,
+            "size": 4
+          },
+          {
+            "offset": 1972,
+            "size": 4
+          },
+          {
+            "offset": 1988,
+            "size": 4
+          },
+          {
+            "offset": 1992,
+            "size": 4
+          },
+          {
+            "offset": 2008,
+            "size": 4
+          },
+          {
+            "offset": 2012,
+            "size": 4
+          },
+          {
+            "offset": 2028,
+            "size": 4
+          },
+          {
+            "offset": 2032,
+            "size": 4
+          },
+          {
+            "offset": 2048,
+            "size": 4
+          },
+          {
+            "offset": 2052,
+            "size": 4
+          },
+          {
+            "offset": 2068,
+            "size": 4
+          },
+          {
+            "offset": 2072,
+            "size": 4
+          },
+          {
+            "offset": 2088,
+            "size": 4
+          },
+          {
+            "offset": 2092,
+            "size": 4
+          },
+          {
+            "offset": 2108,
+            "size": 4
+          },
+          {
+            "offset": 2112,
+            "size": 4
+          },
+          {
+            "offset": 2128,
+            "size": 4
+          },
+          {
+            "offset": 2132,
+            "size": 4
+          },
+          {
+            "offset": 2148,
+            "size": 4
+          },
+          {
+            "offset": 2152,
+            "size": 4
+          },
+          {
+            "offset": 2168,
+            "size": 4
+          },
+          {
+            "offset": 2172,
+            "size": 4
+          },
+          {
+            "offset": 2188,
+            "size": 4
+          },
+          {
+            "offset": 2192,
+            "size": 4
+          },
+          {
+            "offset": 2208,
+            "size": 4
+          },
+          {
+            "offset": 2212,
+            "size": 4
+          },
+          {
+            "offset": 2228,
+            "size": 4
+          },
+          {
+            "offset": 2232,
+            "size": 4
+          },
+          {
+            "offset": 2248,
+            "size": 4
+          },
+          {
+            "offset": 2252,
+            "size": 4
+          },
+          {
+            "offset": 2268,
+            "size": 4
+          },
+          {
+            "offset": 2272,
+            "size": 4
+          },
+          {
+            "offset": 2288,
+            "size": 4
+          },
+          {
+            "offset": 2292,
+            "size": 4
+          },
+          {
+            "offset": 2308,
+            "size": 4
+          },
+          {
+            "offset": 2312,
+            "size": 4
+          },
+          {
+            "offset": 2328,
+            "size": 4
+          },
+          {
+            "offset": 2332,
+            "size": 4
+          },
+          {
+            "offset": 2348,
+            "size": 4
+          },
+          {
+            "offset": 2352,
+            "size": 4
+          },
+          {
+            "offset": 2368,
+            "size": 4
+          },
+          {
+            "offset": 2372,
+            "size": 4
+          },
+          {
+            "offset": 2388,
+            "size": 4
+          },
+          {
+            "offset": 2392,
+            "size": 4
+          }
+        ],
+        "order": "31 execution-order steps, each little-endian before uint32 then after uint32"
+      },
+      "steps_layout": [
+        {
+          "address": 61652420,
+          "flat": 8700,
+          "index": 105
+        },
+        {
+          "address": 61652416,
+          "flat": 8696,
+          "index": 104
+        },
+        {
+          "address": 61652408,
+          "flat": 8688,
+          "index": 103
+        },
+        {
+          "address": 61652404,
+          "flat": 8684,
+          "index": 102
+        },
+        {
+          "address": 61652604,
+          "flat": 8672,
+          "index": 101
+        },
+        {
+          "address": 61652600,
+          "flat": 8668,
+          "index": 100
+        },
+        {
+          "address": 61652596,
+          "flat": 8664,
+          "index": 99
+        },
+        {
+          "address": 61652592,
+          "flat": 8660,
+          "index": 98
+        },
+        {
+          "address": 61652588,
+          "flat": 8656,
+          "index": 97
+        },
+        {
+          "address": 61652584,
+          "flat": 8652,
+          "index": 96
+        },
+        {
+          "address": 61652580,
+          "flat": 8648,
+          "index": 95
+        },
+        {
+          "address": 61652576,
+          "flat": 8644,
+          "index": 94
+        },
+        {
+          "address": 61652572,
+          "flat": 8640,
+          "index": 93
+        },
+        {
+          "address": 61652568,
+          "flat": 8636,
+          "index": 92
+        },
+        {
+          "address": 61652564,
+          "flat": 8632,
+          "index": 91
+        },
+        {
+          "address": 61652560,
+          "flat": 8628,
+          "index": 90
+        },
+        {
+          "address": 61652556,
+          "flat": 8624,
+          "index": 89
+        },
+        {
+          "address": 61652552,
+          "flat": 8620,
+          "index": 88
+        },
+        {
+          "address": 61652548,
+          "flat": 8616,
+          "index": 87
+        },
+        {
+          "address": 61652544,
+          "flat": 8612,
+          "index": 86
+        },
+        {
+          "address": 61652540,
+          "flat": 8608,
+          "index": 85
+        },
+        {
+          "address": 61652536,
+          "flat": 8604,
+          "index": 84
+        },
+        {
+          "address": 61652532,
+          "flat": 8600,
+          "index": 83
+        },
+        {
+          "address": 61652528,
+          "flat": 8596,
+          "index": 82
+        },
+        {
+          "address": 61652524,
+          "flat": 8592,
+          "index": 81
+        },
+        {
+          "address": 61652520,
+          "flat": 8588,
+          "index": 80
+        },
+        {
+          "address": 61652516,
+          "flat": 8584,
+          "index": 79
+        },
+        {
+          "address": 61650228,
+          "flat": 8444,
+          "index": 78
+        },
+        {
+          "address": 61650232,
+          "flat": 8448,
+          "index": 77
+        },
+        {
+          "address": 61650224,
+          "flat": 8440,
+          "index": 76
+        },
+        {
+          "address": 61650220,
+          "flat": 8436,
+          "index": 75
+        }
+      ],
+      "assembly_entry": 65792,
+      "elf_code_offset": 256
+    }
+  }
+}
