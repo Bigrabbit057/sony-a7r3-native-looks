@@ -81,10 +81,10 @@ def install_first(io, t, camera, path, progress, record):
         record('installation_startup_intent', {})
         startup_attempted = True
         persistence.edit_startup(t, bundle)
-        require(plan.classify(io.capture()) == len(plan.steps), 'Complete installation readback changed')
+        transaction.check_snapshot(plan, io.capture(), len(plan.steps), record, 'Complete installation readback changed')
         require(_certain(io), 'Adapter uncertain before runtime activation')
         runtime_deployment.activate(t, package, record)
-        require(plan.classify(io.capture()) == len(plan.steps), 'Final RAM/settings readback changed after activation')
+        transaction.check_snapshot(plan, io.capture(), len(plan.steps), record, 'Final RAM/settings readback changed after activation')
         require(t.read(persistence.SCRIPT) == bundle['states'][-1]
                 and t.read(persistence.BRIDGE) == package['bridge.sh'], 'Final startup readback changed')
         require(_certain(io), 'Adapter uncertain after final readback')
@@ -116,7 +116,7 @@ def install_first(io, t, camera, path, progress, record):
                 restored = transaction.restore(plan, io)
                 require(restored['ok'], 'RAM restore not established: ' + str(restored))
             else:
-                require(plan.classify(io.capture()) == 0, 'RAM/settings origin not established')
+                transaction.check_snapshot(plan, io.capture(), 0, record, 'RAM/settings origin not established')
             require(t.read(persistence.SCRIPT) == startup, 'Startup origin not restored')
             result.update(status='failed-original-restored', needs_recovery=False,
                           retained_disabled_files=True)
@@ -156,14 +156,14 @@ def uninstall(io, t, backup_path, record):
         require(result['ok'] and result.get('restored') and _certain(io, result),
                 'RAM restore or durable receipt not established: ' + str(result))
         ram_restored = True
-        require(plan.classify(io.capture()) == 0, 'Restored complete RAM/settings state changed')
+        transaction.check_snapshot(plan, io.capture(), 0, record, 'Restored complete RAM/settings state changed')
         record('uninstall_startup_intent', {})
         persistence.edit_startup(t, bundle, reverse=True)
         t.delete(persistence.BRIDGE, package['bridge.sh'])
         runtime_deployment.cleanup(t, package, record)
         require(t.read(persistence.SCRIPT) == startup, 'Uninstall startup readback differs')
         require(not t.exists(persistence.BRIDGE), 'Uninstall bridge still exists')
-        require(plan.classify(io.capture()) == 0, 'Final uninstall RAM/settings readback changed')
+        transaction.check_snapshot(plan, io.capture(), 0, record, 'Final uninstall RAM/settings readback changed')
     except Exception as exc:
         result = dict(ok=False, status='uninstall-needs-recovery', needs_recovery=True,
                       runtime_disabled=disabled, ram_restored=ram_restored, error=str(exc))

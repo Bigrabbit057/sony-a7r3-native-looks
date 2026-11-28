@@ -51,8 +51,19 @@ def _guard(io):
 def _checkpoint(plan, io, index):
     _guard(io)
     snapshot = io.capture()
+    check_snapshot(plan, snapshot, index, io.record)
+    _guard(io)
+    return snapshot
+
+
+def check_snapshot(plan, snapshot, index, record, message='complete phase state differs from expected prefix'):
+    """Validate the supplied capture and journal its differences, without I/O.
+
+    Workflow final checks must use the same evidence path as phase checks.
+    In particular, never re-read a failed capture to diagnose an earlier state.
+    """
     try:
-        _require(plan.classify(snapshot) == index, 'complete phase state differs from expected prefix')
+        _require(plan.classify(snapshot) == index, message)
     except BaseException:
         # Diagnose the rejected capture itself, never a later re-read that may
         # already have changed. A failed private journal must not mask the
@@ -81,11 +92,10 @@ def _checkpoint(plan, io, index):
                     {k: v for k, v in snapshot.items() if k not in ('regions', 'settings')}, 'fields')
             compare(expected['regions'], snapshot['regions'], 'regions')
             compare(expected['settings'], snapshot['settings'], 'settings')
-            _event(io, 'checkpoint_mismatch', index=index, differences=differences)
+            record('checkpoint_mismatch', dict(index=index, message=message, differences=differences))
         except BaseException:
             pass
         raise
-    _guard(io)
     return snapshot
 
 

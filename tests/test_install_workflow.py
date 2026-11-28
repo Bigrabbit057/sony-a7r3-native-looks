@@ -133,5 +133,31 @@ class WorkflowTests(unittest.TestCase):
         self.assertTrue(result['needs_recovery']);self.assertFalse(result['ram_restored'])
         self.mocks['edit_startup'].assert_not_called();self.mocks['cleanup'].assert_not_called()
 
+    def test_final_uninstall_mismatch_records_actual_capture_without_retry(self):
+        self.target()
+        snapshots = []
+        capture = self.io.capture
+        def observed():
+            value = capture()
+            snapshots.append(copy.deepcopy(value))
+            return value
+        self.io.capture = observed
+        def changed_after_cleanup(*args):
+            name = next(iter(self.io.snapshot['regions']))
+            raw = self.io.snapshot['regions'][name]
+            self.io.snapshot['regions'][name] = bytes([raw[0] ^ 1]) + raw[1:]
+        self.mocks['cleanup'].side_effect = changed_after_cleanup
+        with patch.object(w.private_backup,'load',return_value=(self.plan,b'stock',None)):
+            result = w.uninstall(self.io,self.t,self.path/'receipt.json',self.record)
+        self.assertFalse(result['ok'])
+        self.assertTrue(result['needs_recovery'])
+        failures = [c.args[1] for c in self.record.call_args_list if c.args[0]=='checkpoint_mismatch']
+        self.assertEqual(len(failures),1)
+        self.assertEqual(failures[0]['message'],'Final uninstall RAM/settings readback changed')
+        self.assertEqual([d['group'] for d in failures[0]['differences']],['regions'])
+        self.assertNotIn('hex',str(failures[0]))
+        self.assertEqual(snapshots[-1],self.io.snapshot)
+        self.mocks['cleanup'].assert_called_once()
+
 
 if __name__=='__main__':unittest.main()
