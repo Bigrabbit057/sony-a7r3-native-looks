@@ -176,12 +176,16 @@ def full_backup(t, camera, path, progress, read_staged_file):
     d = '/tmp_bt/csboot-full-' + uuid.uuid4().hex
     t.mkdir(d)
     chunk, image, hashes = d + '/chunk.bin', path / 'usr-original.bin', []
+    last_chunk, primary_error = None, None
     try:
         for pass_no in (1, 2):
             h = hashlib.sha256()
             with (image.open('xb') if pass_no == 1 else image.open('rb')) as file:
                 for offset in range(0, PARTITION_SIZE, 262144):
                     size = min(262144, PARTITION_SIZE - offset)
+                    # A failed replacement must not inherit deletion authority
+                    # from the preceding successfully received chunk.
+                    last_chunk = None
                     if offset or pass_no == 2:
                         t.command('chunk-delete', f'/bin/busybox rm {chunk} && echo CS_CHUNK_REMOVED', 'CS_CHUNK_REMOVED')
                     raw = t.command('backup-chunk',
@@ -190,6 +194,7 @@ def full_backup(t, camera, path, progress, read_staged_file):
                     body, _ = read_staged_file(camera, chunk, size + 2)
                     require(len(body) == size + 2 and len(matches) == 1 and body.endswith(b'X\n')
                             and hashlib.md5(body).hexdigest().encode() == matches[0], 'Partition chunk integrity failed')
+                    last_chunk = body
                     block = body[:-2]
                     h.update(block)
                     if pass_no == 1:
@@ -220,11 +225,34 @@ def full_backup(t, camera, path, progress, read_staged_file):
                     'bytes':PARTITION_SIZE, 'filesystem':fs, 'startup_armed':armed}
         (path / 'partition-backup.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf8')
         return original, fs
+    except BaseException as exc:
+        primary_error = exc
+        raise
     finally:
-        if t.exists(chunk):
-            # Exact owned temporary file, not a recursively computed target.
-            t.delete(chunk, t.read(chunk))
-        t.command('backup-clean', f'/bin/busybox rmdir {d} && echo CS_BACKUP_CLEAN', 'CS_BACKUP_CLEAN')
+        try:
+            if t.exists(chunk):
+                require(last_chunk is not None, 'Unverified partition chunk retained for inspection')
+                t.regular(chunk)
+                current, _ = read_staged_file(camera, chunk, len(last_chunk))
+                require(current == last_chunk, 'Partition chunk changed; retained for inspection')
+                # Terminal.delete performs another ordinary whole-file read.
+                # The bounded reader above already checked the exact preimage.
+                camera.deleteFile(chunk)
+                require(not t.exists(chunk), 'Partition chunk deletion not confirmed')
+            t.command('backup-clean', f'/bin/busybox rmdir {d} && echo CS_BACKUP_CLEAN', 'CS_BACKUP_CLEAN')
+        except BaseException as cleanup_error:
+            details = {'cleanup_complete':False, 'remote_directory':d,
+                       'remote_chunk':chunk, 'error':repr(cleanup_error),
+                       'primary_error':repr(primary_error) if primary_error else None}
+            try:
+                (path / 'partition-backup-cleanup.json').write_text(
+                    json.dumps(details, indent=2) + '\n', encoding='utf8')
+            except BaseException as report_error:
+                cleanup_error.add_note('Could not save cleanup report: ' + repr(report_error))
+            if primary_error is not None:
+                primary_error.add_note('Partition backup cleanup failed: ' + repr(cleanup_error))
+            else:
+                raise
 
 
 def inspect_legacy(t):
