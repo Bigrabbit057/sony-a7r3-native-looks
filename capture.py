@@ -15,6 +15,7 @@ import memory_io
 import runtime_inputs
 import settings_transaction
 import ui_templates
+from color_sources import ColorSources
 
 SO = '/usr/lib/viewUnified2.so'
 SO_MD5 = '642ec1fe93e49f02fe19f4455bd429b8'
@@ -52,10 +53,12 @@ class CaptureIO:
         self._settings = self._original_slots = None
         self._source = None
         self._closed = False
+        self.color_sources = ColorSources(self)
 
     @property
     def uncertain(self):
-        return self._uncertain or bool(self.native and self.native.uncertain) or bool(self.ui and self.ui.uncertain)
+        return (self._uncertain or self.color_sources.uncertain
+                or bool(self.native and self.native.uncertain) or bool(self.ui and self.ui.uncertain))
 
     def initialize(self):
         require(self.native is None and not self._closed, 'Capture adapter already initialized/closed')

@@ -28,6 +28,9 @@ class WorkflowTests(unittest.TestCase):
         self.fixture=fixtures.FirstInstallTests();self.fixture.setUp();self.addCleanup(self.fixture.doCleanups)
         self.plan=self.fixture.build()
         self.io=FakeIO(self.fixture.snapshot,self.fixture.manifest['regions'])
+        self.sources = {name: w.color_sources.prefix(self.fixture.snapshot['regions'], name)
+                        + (bytes([87]) * 65 if name != 'config' else b'') for name in w.color_sources.BLOCKS}
+        self.io.color_sources=SimpleNamespace(uncertain=False, read=Mock(return_value=self.sources), restore=Mock())
         self.io.kernel_capture=Mock(return_value={});self.io.set_ui_inputs=Mock()
         self.io.set_restore_plan=Mock()
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
@@ -36,6 +39,7 @@ class WorkflowTests(unittest.TestCase):
         self.mocks={}
         pairs=[(w.private_backup,'recipes',dict(return_value=self.fixture.recipes)),
                (w.private_backup,'save',dict(return_value=self.plan)),
+               (w.private_backup,'load_color_sources',dict(return_value=self.sources)),
                (w.runtime_inputs,'derive',dict(return_value=({},{}))),
                (w.runtime_package,'assemble',dict(return_value=self.package)),
                (w.persistence,'original_script',dict(side_effect=lambda raw:(b'stock',raw==b'hook'))),
@@ -121,6 +125,10 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.io.snapshot['boot_id'],'later-boot')
         self.assertEqual(self.io.snapshot['regions'],self.fixture.snapshot['regions'])
         self.mocks['cleanup'].assert_called_once()
+        self.io.color_sources.restore.assert_called_once_with(self.sources,
+            self.plan.states[0].as_dict()['regions'], self.plan.states[-1].as_dict()['regions'])
+        self.assertTrue(result['color_sources_restored'])
+        self.assertFalse(result['cold_boot_verified'])
     def test_uninstall_without_receipt_stops_before_mutation(self):
         self.target()
         with self.assertRaises(FileNotFoundError):w.uninstall(self.io,self.t,self.path/'absent.json',self.record)
@@ -132,6 +140,38 @@ class WorkflowTests(unittest.TestCase):
             result=w.uninstall(self.io,self.t,self.path/'receipt.json',self.record)
         self.assertTrue(result['needs_recovery']);self.assertFalse(result['ram_restored'])
         self.mocks['edit_startup'].assert_not_called();self.mocks['cleanup'].assert_not_called()
+
+    def test_missing_source_backup_stops_before_disabling_runtime(self):
+        self.target()
+        self.mocks['load_color_sources'].side_effect=ValueError('missing source backup')
+        with patch.object(w.private_backup,'load',return_value=(self.plan,b'stock',None)):
+            with self.assertRaisesRegex(ValueError,'missing source'):
+                w.uninstall(self.io,self.t,self.path/'receipt.json',self.record)
+        self.mocks['disable'].assert_not_called()
+        self.assertEqual(self.io.writes,[])
+
+    def test_failed_source_restore_cannot_report_uninstalled_or_remove_startup(self):
+        self.target()
+        self.io.color_sources.restore.side_effect=RuntimeError('source readback failed')
+        with patch.object(w.private_backup,'load',return_value=(self.plan,b'stock',None)):
+            result=w.uninstall(self.io,self.t,self.path/'receipt.json',self.record)
+        self.assertFalse(result['ok']);self.assertTrue(result['ram_restored'])
+        self.assertFalse(result['color_sources_restored']);self.assertTrue(result['needs_recovery'])
+        self.mocks['edit_startup'].assert_not_called();self.mocks['cleanup'].assert_not_called()
+
+    def test_install_saves_sources_and_rechecks_before_staging(self):
+        self.install()
+        self.assertEqual(self.mocks['save'].call_args.args[-1],self.sources)
+        self.assertGreaterEqual(self.io.color_sources.read.call_count,3)
+
+    def test_unknown_source_before_uninstall_causes_no_writes(self):
+        self.target()
+        bad=dict(self.sources);bad['table1']=bad['table1'][:-1]+b'x'
+        self.io.color_sources.read.return_value=bad
+        with patch.object(w.private_backup,'load',return_value=(self.plan,b'stock',None)):
+            with self.assertRaisesRegex(RuntimeError,'Unknown color source'):
+                w.uninstall(self.io,self.t,self.path/'receipt.json',self.record)
+        self.mocks['disable'].assert_not_called();self.assertEqual(self.io.writes,[])
 
     def test_final_uninstall_mismatch_records_actual_capture_without_retry(self):
         self.target()

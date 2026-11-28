@@ -13,6 +13,7 @@ import private_backup
 import runtime_inputs
 import runtime_package
 import runtime_deployment
+import color_sources
 from support.packet import read_staged_file
 
 
@@ -23,7 +24,7 @@ def require(ok, message):
 
 def _certain(io, receipt=None):
     """A failed child adapter must stop persistent writes too, not only RAM."""
-    for adapter in (io, getattr(io, 'native', None), getattr(io, 'ui', None)):
+    for adapter in (io, getattr(io, 'native', None), getattr(io, 'ui', None), getattr(io, 'color_sources', None)):
         if adapter is None:
             continue
         if getattr(adapter, 'uncertain', False):
@@ -56,11 +57,14 @@ def install_first(io, t, camera, path, progress, record):
     package = runtime_package.assemble(native, ui)
     io.set_ui_inputs(ui)
     bundle = persistence.startup_bundle(original)
-    private_backup.save(path / 'installation-original.json', initial, startup, None)
+    source_original = io.color_sources.read()
+    color_sources.validate_original(source_original, initial['regions'])
+    private_backup.save(path / 'installation-original.json', initial, startup, None, source_original)
     progress('正在保存并复核这台相机的完整系统分区备份…')
     backed_original, _ = persistence.full_backup(t, camera, path, progress, read_staged_file)
     require(backed_original == original, 'Startup changed during full backup')
     require(io.capture() == initial, 'Camera state changed during backup; installation not started')
+    require(io.color_sources.read() == source_original, 'Color sources changed during backup; installation not started')
     record('installation_prepared', dict(steps=len(plan.steps),
            backup='installation-original.json', startup_sha256=hashlib.sha256(startup).hexdigest()))
 
@@ -85,6 +89,7 @@ def install_first(io, t, camera, path, progress, record):
         require(_certain(io), 'Adapter uncertain before runtime activation')
         runtime_deployment.activate(t, package, record)
         transaction.check_snapshot(plan, io.capture(), len(plan.steps), record, 'Final RAM/settings readback changed after activation')
+        color_sources.classify(io.color_sources.read(), source_original, plan.states[-1].as_dict()['regions'])
         require(t.read(persistence.SCRIPT) == bundle['states'][-1]
                 and t.read(persistence.BRIDGE) == package['bridge.sh'], 'Final startup readback changed')
         require(_certain(io), 'Adapter uncertain after final readback')
@@ -117,6 +122,8 @@ def install_first(io, t, camera, path, progress, record):
                 require(restored['ok'], 'RAM restore not established: ' + str(restored))
             else:
                 transaction.check_snapshot(plan, io.capture(), 0, record, 'RAM/settings origin not established')
+            io.color_sources.restore(source_original, initial['regions'], plan.states[-1].as_dict()['regions'])
+            transaction.check_snapshot(plan, io.capture(), 0, record, 'Rollback RAM/settings changed after source restore')
             require(t.read(persistence.SCRIPT) == startup, 'Startup origin not restored')
             result.update(status='failed-original-restored', needs_recovery=False,
                           retained_disabled_files=True)
@@ -134,6 +141,10 @@ def uninstall(io, t, backup_path, record):
     """
     current, repeat = io.capture(), io.capture()
     saved, startup, bridge = private_backup.load(backup_path, current['fingerprint'])
+    source_original = private_backup.load_color_sources(backup_path, current['fingerprint'])
+    original_regions = saved.states[0].as_dict()['regions']
+    target_regions = saved.states[-1].as_dict()['regions']
+    color_sources.classify(io.color_sources.read(), source_original, target_regions)
     require(bridge is None, 'This first-install receipt unexpectedly replaces another bridge')
     original, armed = persistence.original_script(startup)
     require(not armed, 'Uninstall receipt is not a factory first installation')
@@ -147,7 +158,7 @@ def uninstall(io, t, backup_path, record):
     require(t.read(persistence.SCRIPT) == bundle['states'][-1], 'Startup no longer belongs to this installation')
     require(t.read(persistence.BRIDGE) == package['bridge.sh'], 'Bridge no longer belongs to this installation')
     record('uninstall_prepared', dict(backup=str(backup_path)))
-    disabled = ram_restored = False
+    disabled = ram_restored = sources_restored = False
     try:
         require(_certain(io), 'Adapter uncertain before uninstall')
         runtime_deployment.disable(t, package, record)
@@ -157,6 +168,9 @@ def uninstall(io, t, backup_path, record):
                 'RAM restore or durable receipt not established: ' + str(result))
         ram_restored = True
         transaction.check_snapshot(plan, io.capture(), 0, record, 'Restored complete RAM/settings state changed')
+        io.color_sources.restore(source_original, original_regions, target_regions)
+        sources_restored = True
+        transaction.check_snapshot(plan, io.capture(), 0, record, 'Restored RAM/settings changed after source save')
         record('uninstall_startup_intent', {})
         persistence.edit_startup(t, bundle, reverse=True)
         t.delete(persistence.BRIDGE, package['bridge.sh'])
@@ -164,12 +178,15 @@ def uninstall(io, t, backup_path, record):
         require(t.read(persistence.SCRIPT) == startup, 'Uninstall startup readback differs')
         require(not t.exists(persistence.BRIDGE), 'Uninstall bridge still exists')
         transaction.check_snapshot(plan, io.capture(), 0, record, 'Final uninstall RAM/settings readback changed')
+        require(io.color_sources.read() == source_original, 'Final uninstall color sources changed')
     except Exception as exc:
         result = dict(ok=False, status='uninstall-needs-recovery', needs_recovery=True,
-                      runtime_disabled=disabled, ram_restored=ram_restored, error=str(exc))
+                      runtime_disabled=disabled, ram_restored=ram_restored,
+                      color_sources_restored=sources_restored, error=str(exc))
         record('uninstall_needs_recovery', result)
         return result
     result = dict(ok=True, status='uninstalled-readback-verified', needs_recovery=False,
-                  ram_restored=True, startup_restored=True, non_slot_settings_preserved=True)
+                  ram_restored=True, startup_restored=True, color_sources_restored=True,
+                  cold_boot_verified=False, non_slot_settings_preserved=True)
     record('uninstall_complete', result)
     return result

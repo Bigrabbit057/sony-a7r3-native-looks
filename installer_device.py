@@ -45,10 +45,11 @@ class Device:
         if self._snapshot is None:
             raise RuntimeError('请先读取相机。')
         if operation == 'uninstall':
-            from private_backup import load
+            from private_backup import load, load_color_sources
             from installer_transaction import rebind_for_restore
             self._backup = self._find_backup(self._snapshot['fingerprint'])
             saved, _, _ = load(self._backup, self._snapshot['fingerprint'])
+            load_color_sources(self._backup, self._snapshot['fingerprint'])
             try:
                 rebind_for_restore(saved, self._snapshot, self._snapshot)
             except first_install_plan.InstallPlanError as exc:
@@ -66,7 +67,7 @@ class Device:
                     '先点“重新检查”，再点“卸载”。'
                 ) from exc
             return dict(title='卸载 CC 与 RVP', changes=[
-                '停用本版本自动重建', '按本机备份恢复原厂颜色数据、路由和槽 1/2 设置',
+                '停用本版本自动重建', '按本机备份恢复颜色配置源、内存颜色数据、路由和槽 1/2 设置',
                 '恢复安装前启动文件，保留当前曝光、白平衡等其他设置'],
                 warnings=['卸载期间请保持连接与供电；未知状态会停止并保留备份。'], confirm_phrase='')
         if operation != 'install':

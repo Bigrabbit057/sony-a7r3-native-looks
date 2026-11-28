@@ -24,7 +24,7 @@ DEPENDENCIES = {'PyInstaller': '6.16.0', 'pyusb': '1.3.1', 'pycryptodomex': '3.2
                 'altgraph': '0.17.5', 'packaging': '26.3', 'pefile': '2023.2.7',
                 'pywin32-ctypes': '0.2.3', 'pyinstaller-hooks-contrib': '2026.9',
                 'setuptools': '84.2.1'}
-MODULES = tuple('app camera_io capture first_install_plan frozen_smoke hardware_lock hardware '
+MODULES = tuple('app camera_io capture color_sources first_install_plan frozen_smoke hardware_lock hardware '
                 'inspect_app installer_acceptance_app install_workflow installer_device installer_transaction '
                 'memory_io native_templates persistence planning private_backup '
                 'runtime_deployment runtime_inputs runtime_package settings_transaction '
