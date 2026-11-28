@@ -1,5 +1,6 @@
 """Injected in-memory transport only; never connects to a camera."""
 import copy
+import hashlib
 from pathlib import Path
 import sys
 import unittest
@@ -98,6 +99,58 @@ class InstallerTransactionTests(unittest.TestCase):
         self.assertEqual(self.io.snapshot, self.fixture.snapshot)
         self.assertEqual(self.io.syncs, 4)
         self.assertEqual(self.io.writes[len(forward):], [(d, a, after, before) for d, a, before, after in reversed(forward)])
+
+    def test_restore_checkpoint_records_rejected_capture_and_stops(self):
+        io = FakeIO(self.plan.states[-1].as_dict(), self.fixture.manifest['regions'])
+        rebound = tx.rebind_for_restore(self.plan, io.snapshot, copy.deepcopy(io.snapshot))
+        capture = io.capture
+        rejected = {}
+
+        def mismatch():
+            snapshot = capture()
+            if io.captures == 4:  # First reverse phase has just finished.
+                snapshot['boot_id'] = 'unexpected-boot'
+                snapshot['regions']['config'] = bytes([snapshot['regions']['config'][0] ^ 1]) + snapshot['regions']['config'][1:]
+                snapshot['settings'][0x999] = b'XY'
+                rejected.update(copy.deepcopy(snapshot))
+            return snapshot
+
+        io.capture = mismatch
+        result = tx.restore(rebound, io)
+        self.assertTrue(result['needs_recovery'])
+        self.assertEqual(io.captures, 4)  # No diagnostic re-read or retry.
+        phase_writes = sum(s.phase == self.plan.steps[-1].phase for s in self.plan.steps)
+        self.assertEqual(len(io.writes), phase_writes)
+        events = [d for name, d in io.events if name == 'checkpoint_mismatch']
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]['index'], len(self.plan.steps) - phase_writes)
+        changes = {(d['group'], d['key']): d for d in events[0]['differences']}
+        self.assertEqual(set(changes), {('fields', 'boot_id'), ('regions', 'config'), ('settings', '0x00000999')})
+        self.assertEqual(changes['regions', 'config']['actual']['sha256'],
+                         hashlib.sha256(rejected['regions']['config']).hexdigest())
+        expected = rebound.states[events[0]['index']].as_dict()
+        self.assertEqual(changes['regions', 'config']['expected']['sha256'],
+                         hashlib.sha256(expected['regions']['config']).hexdigest())
+        self.assertEqual(changes['settings', '0x00000999']['actual']['sha256'], hashlib.sha256(b'XY').hexdigest())
+        self.assertNotIn('raw', str(events[0]))
+
+    def test_checkpoint_diagnostic_failure_preserves_original_error(self):
+        self.io.snapshot['boot_id'] = 'unexpected-boot'
+        try:
+            self.plan.classify(self.io.snapshot)
+        except BaseException as exc:
+            expected_error = (type(exc), str(exc))
+
+        def broken_journal(event, details):
+            self.assertEqual(event, 'checkpoint_mismatch')
+            raise OSError('diagnostic journal unavailable')
+
+        self.io.record = broken_journal
+        with self.assertRaises(expected_error[0]) as caught:
+            tx._checkpoint(self.plan, self.io, 0)
+        self.assertEqual(str(caught.exception), expected_error[1])
+        self.assertEqual(self.io.captures, 1)
+        self.assertEqual(self.io.writes, [])
 
     def test_fail_before_and_after_known_word_rolls_back(self):
         for kind in ('before', 'after'):

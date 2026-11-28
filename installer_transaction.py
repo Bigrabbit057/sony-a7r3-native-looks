@@ -13,6 +13,8 @@ Journal record() must durably save intent before returning; an unavailable
 journal stops writes, including rollback writes.
 """
 from dataclasses import dataclass
+import hashlib
+import json
 
 import first_install_plan as first
 
@@ -49,7 +51,40 @@ def _guard(io):
 def _checkpoint(plan, io, index):
     _guard(io)
     snapshot = io.capture()
-    _require(plan.classify(snapshot) == index, 'complete phase state differs from expected prefix')
+    try:
+        _require(plan.classify(snapshot) == index, 'complete phase state differs from expected prefix')
+    except BaseException:
+        # Diagnose the rejected capture itself, never a later re-read that may
+        # already have changed. A failed private journal must not mask the
+        # original classification error or authorize another write.
+        try:
+            expected = plan.states[index].as_dict()
+            differences = []
+
+            def describe(value, present):
+                if not present:
+                    return {'present': False}
+                raw = value if isinstance(value, bytes) else json.dumps(
+                    value, sort_keys=True, separators=(',', ':')).encode('utf-8')
+                return dict(present=True, type=type(value).__name__,
+                            bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+
+            def compare(want, got, group):
+                for key in sorted(set(want) | set(got)):
+                    if key not in want or key not in got or want[key] != got[key]:
+                        differences.append(dict(group=group,
+                            key=f'0x{key:08x}' if group == 'settings' else key,
+                            expected=describe(want.get(key), key in want),
+                            actual=describe(got.get(key), key in got)))
+
+            compare({k: v for k, v in expected.items() if k not in ('regions', 'settings')},
+                    {k: v for k, v in snapshot.items() if k not in ('regions', 'settings')}, 'fields')
+            compare(expected['regions'], snapshot['regions'], 'regions')
+            compare(expected['settings'], snapshot['settings'], 'settings')
+            _event(io, 'checkpoint_mismatch', index=index, differences=differences)
+        except BaseException:
+            pass
+        raise
     _guard(io)
     return snapshot
 
