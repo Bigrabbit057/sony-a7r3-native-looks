@@ -66,9 +66,9 @@ class AppTests(unittest.TestCase):
 
     def test_no_real_adapter_and_no_arbitrary_paths(self):
         actual = Studio(Path(self.tmp.name) / 'real', demo=False)
-        with self.assertRaisesRegex(ValueError, '不能安装或卸载'):
+        with self.assertRaises(ValueError):
             actual.action('preview', {'operation': 'install'})
-        with self.assertRaisesRegex(ValueError, '不能安装或卸载'):
+        with self.assertRaises(ValueError):
             actual.action('execute', {'ack': True})
         self.assertEqual(self.request('/../app.py')[0], 404)
         self.assertEqual(self.request('/api/action', dict(action='shell', payload={}))[0], 400)

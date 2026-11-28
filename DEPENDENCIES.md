@@ -17,3 +17,5 @@ Windows 冻结构建必须使用 `--additional-hooks-dir hooks`，并设置 `PYI
 USB 互斥沿用 `Local\\A7R3CreativeStudioUSB-v1`，避免旧 Creative Studio 与新工具同时打开相机。fingerprint 仅保存在进程私有成员，不返回前端、不写公开文件；当前适配器不保存原始日志或设置快照。
 
 这是只读连接准备模块，不是完整首装器。其他型号/固件/地区拒绝继续；即使身份匹配，也不提供安装按钮可用性的确认。
+
+新增安装流程使用独立的 `camera_io.Session`、`capture.CaptureIO` 和 `install_workflow`，与上述身份读取接口不同：配置采集会暂存并运行固定的只读 helper，私有日志和完整设置保存在本机；显式安装流程还包含固定范围写入。它们不会在 import/构造时访问相机，尚未接通发布版界面的写入按钮。不得把这一路径描述成“只读型号”或“完全不上传程序”。

@@ -50,7 +50,7 @@ file_ok "$P/apply-32.elf" 680 87ba99f34ea44ebe4bdb410ac1ffb9be || fail package
 file_ok "$P/read-33.elf" 514 d3a1c29095d883f8d529be9f4f4b566e || fail package
 file_ok "$P/apply-33.elf" 680 0ef0f2e6d88dfaa3236b2855e9f5af3e || fail package
 file_ok "$P/read-34.elf" 896 ad8f1dbc26a4c79f6179eda7961cfb8c || fail package
-file_ok "$P/apply-34.elf" 1064 78d366d37265ab6a5fce32b07049bbd2 || fail package
+file_ok "$P/apply-34.elf" 1064 dcff6ce0e19efd74bb3f7837f47542df || fail package
 file_ok "$P/read-35.elf" 504 57dba8c037fd2e7e1fbef93338fefb59 || fail package
 file_ok "$P/apply-35.elf" 672 2b9cadb9a0ea9158bbf6a1dbc1be234e || fail package
 file_ok "$P/settings.expected" 406 ebabc28eb19a06f3f6653e690353cd67 || fail package
@@ -189,7 +189,7 @@ capture_ui() {
  "$P/read-33.elf" >"$R/ui.bin" || return 1
  ui_frame 358520010 8 "$wanted" 7dea362b3fac8e00956a4952a3d4f474 read || return 1
  "$BB" dd if="$R/ui.bin" bs=1 skip=32 count=8 2>/dev/null >>"$R/complete.bin" || return 1
- if [ "$index" -gt 34 ]; then wanted=f7233e3419c41a3dda28ace0cfa86226; else wanted=306846c640765d94af0618920e87793e; fi
+ if [ "$index" -gt 34 ]; then wanted=41feff0bb335e7214b5139b56918cc2b; else wanted=306846c640765d94af0618920e87793e; fi
  "$P/read-34.elf" >"$R/ui.bin" || return 1
  ui_frame 362841600 200 "$wanted" fbaf48ec981a5eecdb57b929fdd426e8 read || return 1
  "$BB" dd if="$R/ui.bin" bs=1 skip=32 count=200 2>/dev/null >>"$R/complete.bin" || return 1
@@ -209,8 +209,8 @@ whole() {
  32) file_ok "$R/complete.bin" 9054 9bd89d8fc875ddc3c23d43384808609e ;;
  33) file_ok "$R/complete.bin" 9054 853f0f543976ad17b5a4136be15fc79a ;;
  34) file_ok "$R/complete.bin" 9054 28963bde24436001da305cb588d37122 ;;
- 35) file_ok "$R/complete.bin" 9054 3ee30734dd91287210c65a9e9c13be3e ;;
- 36) file_ok "$R/complete.bin" 9054 42d400832f34fd16798de25ce748127c ;;
+ 35) file_ok "$R/complete.bin" 9054 b581182c5ed581f0ff39f85ba670d232 ;;
+ 36) file_ok "$R/complete.bin" 9054 c38bce5c285625576f4e6da6bfcf5814 ;;
  *) return 1 ;;
  esac
 }
@@ -264,7 +264,7 @@ status verified-ui-33
 whole 34 || fail before-ui-34
 status pending-ui-34
 "$P/apply-34.elf" >"$R/ui.bin" || fail ui-34-execution
-ui_frame 362841600 200 306846c640765d94af0618920e87793e f7233e3419c41a3dda28ace0cfa86226 write || fail ui-34-frame
+ui_frame 362841600 200 306846c640765d94af0618920e87793e 41feff0bb335e7214b5139b56918cc2b write || fail ui-34-frame
 status verified-ui-34
 whole 35 || fail before-ui-35
 status pending-ui-35

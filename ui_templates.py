@@ -11,7 +11,7 @@ import json
 import struct
 
 DIRECTORY = Path(__file__).resolve().parent / "ui_templates"
-MANIFEST_SHA256 = "fb4a42c9bcf6c6f3041d73609da34a7dddd76ac6bcf554e478f4d28185bf0e31"
+MANIFEST_SHA256 = "85d8c6fc7045be3af7f3db678d3a70448868fa39a3b5ca0dc0939c9b02df4174"
 NAMES = frozenset(f"{mode}-{step}" for mode in ("apply", "restore", "read") for step in range(31, 36))
 
 

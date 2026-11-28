@@ -23,7 +23,7 @@ import webbrowser
 
 VERSION = '0.1.0-dev'
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
-UNAVAILABLE = '公开版安装事务尚未完成，目前只能读取机身身份，不能安装或卸载。'
+UNAVAILABLE = '当前开发版可读取相机，安装和卸载尚未开放。'
 
 
 class DemoDevice:
@@ -46,12 +46,15 @@ class DemoDevice:
 
 
 class Studio:
-    def __init__(self, data, demo=False):
+    def __init__(self, data, demo=False, inspect=False):
         self.data = Path(data).resolve()
         self.data.mkdir(parents=True, exist_ok=True)
         self.demo = demo
         self.device = DemoDevice() if demo else None
-        if not demo:
+        if not demo and inspect:
+            from installer_device import Device
+            self.device = Device(self.data, self.event)  # Explicit read only; no access here.
+        elif not demo:
             from hardware import Device
             self.device = Device()  # No USB access until the user clicks read.
         self.lock = threading.RLock()
@@ -124,9 +127,10 @@ class Studio:
                 self.preview = None
                 self.camera = None
                 def read():
+                    self.event('开始演示检查。' if self.demo else '正在读取相机，请保持连接；本次不修改配方。')
                     camera = self.device.read()
                     if not self.demo:
-                        camera = dict(camera, identity={k: camera[k] for k in ('model', 'firmware', 'region')})
+                        camera = dict(camera, identity={k: camera[k] for k in ('model', 'firmware', 'region')}, compatible=False)
                     with self.lock:
                         self.camera = camera
                     self.event('演示：读取完成，没有访问 USB。' if self.demo else camera['message'])
@@ -253,12 +257,15 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     p = argparse.ArgumentParser(description='Sony A7R III Native Looks — development preview')
     p.add_argument('--demo', action='store_true', help='Synthetic UI only; never connects USB')
+    p.add_argument('--inspect', action='store_true', help='Development: fixed configuration inspection, writes disabled')
     p.add_argument('--no-browser', action='store_true')
     p.add_argument('--port', type=int, default=0)
     p.add_argument('--data-dir', type=Path)
     args = p.parse_args()
     base = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'SonyA7R3NativeLooks'
-    studio = Studio(args.data_dir or base / ('demo' if args.demo else 'development'), args.demo)
+    if args.demo and args.inspect:
+        p.error('--demo and --inspect cannot be combined')
+    studio = Studio(args.data_dir or base / ('demo' if args.demo else 'development'), args.demo, args.inspect)
     server = Server(studio, args.port)
     url = server.origin + '/#token=' + server.token
     print(url, flush=True)

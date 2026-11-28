@@ -14,6 +14,10 @@ The previous Sony A7R III Creative Studio application is GPL-3.0-only. Modules r
 
 The identity-only USB source in `transport_vendor/` uses ma1co's Sony-PMCA-RE under its MIT license. Its license and per-file provenance are included there; [DEPENDENCIES.md](DEPENDENCIES.md) records the local changes. The Windows UI preview excludes this adapter. A future real-device binary release must also include notices for its actual runtime dependencies.
 
+The SHA-1 implementation in `transport_vendor/pmca/usb/crypto.py` also identifies AJ Alt's python-sha1 as its source. Its complete MIT license and upstream attribution are retained in `THIRD_PARTY_LICENSES/python-sha1/`.
+
+The separate development device-check build includes Python, PyUSB and pycryptodomex, with their complete installed-distribution licenses. It additionally retains the build-tool licenses for PyInstaller, its hooks and dependencies in `licenses/`. Its exact versions and bundled-source hashes are recorded in `BUILD_PROVENANCE.json`. This build does not include a USB driver DLL, install drivers, or enable camera installation controls.
+
 ## Camera data excluded
 
 Sony firmware, original memory snapshots, user settings backups, calibration arrays from other projects and photographs are not relicensed by this application. They are excluded from public source and binary packages. Hashes and source locations document expected compatibility; they are not permission to redistribute original firmware.

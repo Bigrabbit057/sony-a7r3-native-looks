@@ -1,0 +1,413 @@
+{
+  "schema": "sony-a7r3-runtime-inputs/1",
+  "regions": [
+    {
+      "name": "config",
+      "domain": "native",
+      "address": 73550236,
+      "size": 4612,
+      "captured_address": 73550238,
+      "captured_size": 4608,
+      "factory_sha256": "4fe967bef8ecbc2b3471866ecc80b4906faeca3f67ca9f56b5e641c5c453da24",
+      "target_sha256": "1442d495ec7344d5085bd48de23ac8e748e6bcfdbf1d7d2e8205a24194c258d3",
+      "flat": 0,
+      "cold_sha256": "c22346cb2110916d6ba5937504a13a0a90b4a197fd3e980b45d719ef04fe4c7d"
+    },
+    {
+      "name": "table0",
+      "domain": "native",
+      "address": 73783980,
+      "size": 1220,
+      "captured_address": 73783983,
+      "captured_size": 1215,
+      "factory_sha256": "0c4fe4b018e3c406b9647adbb4f4d5e53f76cde1de55876382f94095a8211127",
+      "target_sha256": "0c4fe4b018e3c406b9647adbb4f4d5e53f76cde1de55876382f94095a8211127",
+      "flat": 4612,
+      "cold_sha256": "3b0176cd4da12e227cf9b79f48104af2f683272abedb575af03abcdb907d58e0"
+    },
+    {
+      "name": "table1",
+      "domain": "native",
+      "address": 73785312,
+      "size": 1220,
+      "captured_address": 73785315,
+      "captured_size": 1215,
+      "factory_sha256": "17bb87c2c35e7605d7fa5ec20c49e37cd09fead71542701f6da020be3b45d832",
+      "target_sha256": "036bffdf3bc64a224d3da6a9d3bd271b44924234929b4fec3ab4db9b046142ed",
+      "flat": 5832,
+      "cold_sha256": "91db91fb45d0ac94deac6f3968959f7cfe04e39055bae7aae900f794a72b9816"
+    },
+    {
+      "name": "table2",
+      "domain": "native",
+      "address": 73787008,
+      "size": 1220,
+      "captured_address": 73787011,
+      "captured_size": 1215,
+      "factory_sha256": "e27e5eb93a24a2d866e30bf027e4f0c3da9fae8968cf5eb69446e7f668356164",
+      "target_sha256": "18972fb496dba656df85555a6ed4be8d73699d21b6f501686a8d690a4dcd9e27",
+      "flat": 7052,
+      "cold_sha256": "59a3c7228ef7ba4af3b43ae71fa6f8a52e0922ab1ae24e8829e0a044891acf09"
+    },
+    {
+      "name": "gamma-normal-map-pointer",
+      "domain": "native",
+      "address": 74639816,
+      "size": 4,
+      "captured_address": 74639816,
+      "captured_size": 4,
+      "factory_sha256": "fa6d6802b5ed07ee9430ab293be39c4a507c9c495dce96bbcfaee600511ddb1a",
+      "target_sha256": "fa6d6802b5ed07ee9430ab293be39c4a507c9c495dce96bbcfaee600511ddb1a",
+      "flat": 8272,
+      "cold_sha256": "fa6d6802b5ed07ee9430ab293be39c4a507c9c495dce96bbcfaee600511ddb1a"
+    },
+    {
+      "name": "gamma-normal-map",
+      "domain": "native",
+      "address": 66514624,
+      "size": 8,
+      "captured_address": 66514624,
+      "captured_size": 6,
+      "factory_sha256": "9c72cf23f21f5e78952ce21c73af24b88202c52334e3cf92e28dae090675609f",
+      "target_sha256": "9c72cf23f21f5e78952ce21c73af24b88202c52334e3cf92e28dae090675609f",
+      "flat": 8276,
+      "cold_sha256": "76390ed8d9647e731f574e1856cdc8f062dccb0ba39ac1a5f32b72c5eaced56f"
+    },
+    {
+      "name": "gamma-creative-map-pointer",
+      "domain": "native",
+      "address": 74645700,
+      "size": 4,
+      "captured_address": 74645700,
+      "captured_size": 4,
+      "factory_sha256": "f0f59b69d72d8b27e55fbe6ddecfc6ed25188fd605ff987c3471b5531364996e",
+      "target_sha256": "f0f59b69d72d8b27e55fbe6ddecfc6ed25188fd605ff987c3471b5531364996e",
+      "flat": 8284,
+      "cold_sha256": "f0f59b69d72d8b27e55fbe6ddecfc6ed25188fd605ff987c3471b5531364996e"
+    },
+    {
+      "name": "gamma-creative-map",
+      "domain": "native",
+      "address": 66514576,
+      "size": 32,
+      "captured_address": 66514578,
+      "captured_size": 30,
+      "factory_sha256": "16bc4c3812c6b4833f83b38fb53bf5a12a4d92e710d1928b7daaea9371aee85b",
+      "target_sha256": "16bc4c3812c6b4833f83b38fb53bf5a12a4d92e710d1928b7daaea9371aee85b",
+      "flat": 8288,
+      "cold_sha256": "47b1b32e9b336722769928ce757e38bd5d438abbbd71164d39010d7b2c9c78cd"
+    },
+    {
+      "name": "restore-fixed-selector-helper",
+      "domain": "native",
+      "address": 61647160,
+      "size": 76,
+      "captured_address": 61647160,
+      "captured_size": 76,
+      "factory_sha256": "a699ae1a90e716f0ba3dff1cf5d5967aa76f1c9efe4299580b7680419e2c34e4",
+      "target_sha256": "a699ae1a90e716f0ba3dff1cf5d5967aa76f1c9efe4299580b7680419e2c34e4",
+      "flat": 8320,
+      "cold_sha256": "a699ae1a90e716f0ba3dff1cf5d5967aa76f1c9efe4299580b7680419e2c34e4"
+    },
+    {
+      "name": "land-auxiliary-helper",
+      "domain": "native",
+      "address": 61650180,
+      "size": 188,
+      "captured_address": 61650180,
+      "captured_size": 188,
+      "factory_sha256": "171a7ebdff5ed18077fe617e520995ffc8fd2c4947caec8678428adc3cfc6657",
+      "target_sha256": "a5cfb211b09ea3981934115a647cd2c52bef0656bd20f2c0a7656aea0349a544",
+      "flat": 8396,
+      "cold_sha256": "171a7ebdff5ed18077fe617e520995ffc8fd2c4947caec8678428adc3cfc6657"
+    },
+    {
+      "name": "selector-branches",
+      "domain": "native",
+      "address": 61652516,
+      "size": 92,
+      "captured_address": 61652518,
+      "captured_size": 90,
+      "factory_sha256": "1e7a82b18c5b3ab6511360641b6eebc99eeda1f7e7007c19237a462ffb00ade5",
+      "target_sha256": "53788f1659342cd516d7a1693481d193353d7889b11a5789d80765c6a7e3adc3",
+      "flat": 8584,
+      "cold_sha256": "6912b0bba28a36ec27f220a083b9dda9ca075512d110f9197e9e0a968da67a76"
+    },
+    {
+      "name": "style-dispatch-table",
+      "domain": "native",
+      "address": 61652396,
+      "size": 56,
+      "captured_address": 61652396,
+      "captured_size": 54,
+      "factory_sha256": "3dc3b12c35fb264eb925cf2e9759d1f70645d286359378b4b2f5d28fef77acfc",
+      "target_sha256": "02a4c42b2b3f8412a0c01af8ba5fb2bd5cb46e14b80bcf9531a7eabf86ef434b",
+      "flat": 8676,
+      "cold_sha256": "59d04884ef9ba8c3bc1d8470cc7bbf25db8c2f992e1ac647e594bfc3613260f3"
+    },
+    {
+      "name": "current-style-display",
+      "domain": "ui",
+      "address": 358520680,
+      "size": 102,
+      "captured_address": 358520680,
+      "captured_size": 102,
+      "factory_sha256": "2a97cce49cdfb96bf17829e4a3285ad8115fd62bd543e172235741fb7b671b9f",
+      "target_sha256": "2f91625573589b4c55ba7673cb39751a62b88656a28e269c1145209cc98a254e",
+      "flat": 8732,
+      "cold_sha256": "2a97cce49cdfb96bf17829e4a3285ad8115fd62bd543e172235741fb7b671b9f"
+    },
+    {
+      "name": "multi-request",
+      "domain": "ui",
+      "address": 358511416,
+      "size": 8,
+      "captured_address": 358511416,
+      "captured_size": 8,
+      "factory_sha256": "ee4d3e315d13189944effe24b187c32308008f86a3e3243b1bd9a66f2dc29522",
+      "target_sha256": "11817dcabe6f62bd59b329dcb88ba08c4646ddc55d5ed7af9a99dd52fdb88b9f",
+      "flat": 8834,
+      "cold_sha256": "ee4d3e315d13189944effe24b187c32308008f86a3e3243b1bd9a66f2dc29522"
+    },
+    {
+      "name": "single-request",
+      "domain": "ui",
+      "address": 358520010,
+      "size": 8,
+      "captured_address": 358520010,
+      "captured_size": 8,
+      "factory_sha256": "a69c8f8b3001618b01f99e61419be70fde6e87a7877a98355e16066e00deee15",
+      "target_sha256": "08d380fa780e3ea038e6dcee09ea63f8f75bd59ef5b7713a353d0a6bc3155dbc",
+      "flat": 8842,
+      "cold_sha256": "a69c8f8b3001618b01f99e61419be70fde6e87a7877a98355e16066e00deee15"
+    },
+    {
+      "name": "names",
+      "domain": "ui",
+      "address": 362841600,
+      "size": 200,
+      "captured_address": 362841600,
+      "captured_size": 200,
+      "factory_sha256": "2e2e01c0b628a1cc83532acf04923ce997802893f40cf1336f2cd87b9d0c7f0f",
+      "accepted_zero_preimage": true,
+      "target_sha256": "157b7ca1e3e6e8c6ea6744cc22d5759d7438a796059bce01a4a23a7dbe333a4a",
+      "flat": 8850,
+      "cold_sha256": "2e2e01c0b628a1cc83532acf04923ce997802893f40cf1336f2cd87b9d0c7f0f"
+    },
+    {
+      "name": "names-entry",
+      "domain": "ui",
+      "address": 360158336,
+      "size": 4,
+      "captured_address": 360158336,
+      "captured_size": 4,
+      "factory_sha256": "f1231a43486723ba9f8f321e7c7721e9cf5fab829d4319788572fe84e4bb067c",
+      "accepted_zero_preimage": false,
+      "target_sha256": "f616505dcb87539e16b37af7e99c54905c4ff7a21bc551252008177ebfbd6aa8",
+      "flat": 9050,
+      "cold_sha256": "f1231a43486723ba9f8f321e7c7721e9cf5fab829d4319788572fe84e4bb067c"
+    }
+  ],
+  "kernel_regions": [
+    {
+      "name": "kernel-write_mem",
+      "address": 2709928,
+      "size": 300,
+      "sha256": "c3acd518f65a1ca1afa3cb39da8f461cab0b18a0778bde93716781062dad442c"
+    },
+    {
+      "name": "kernel-read_mem",
+      "address": 2710228,
+      "size": 272,
+      "sha256": "385402789c9511c7548027371dc2656d96ffac4e3ab27a2d0ab231ebab436e30"
+    },
+    {
+      "name": "kernel-unxlate_dev_mem_ptr",
+      "address": 2709912,
+      "size": 16,
+      "sha256": "60cf0e8b51daf6a0ce5a5eea619d9a3e219bccf7fa26c553983e5baf3012cfad"
+    },
+    {
+      "name": "kernel-valid_phys_addr_range",
+      "address": 1146912,
+      "size": 60,
+      "sha256": "e680d4ed74e172c3fd91b43e9212d27201e1038038a7bcd84e4851dc2ea2540f"
+    },
+    {
+      "name": "kernel-arch_phys_to_va",
+      "address": 1175892,
+      "size": 172,
+      "sha256": "50affa12e65bdb43fe4ae945eff0b909e3994341abf7c03dcc882411f30a9489"
+    },
+    {
+      "name": "kernel-copy_from_user",
+      "address": 2451524,
+      "size": 924,
+      "sha256": "49c8ae03cda515dde148168eb4f115ca31109e1593f2158cf886ee8fb3f3c825"
+    },
+    {
+      "name": "kernel-copy-fault-fixup",
+      "address": 3899804,
+      "size": 40,
+      "sha256": "099bcf2dba1e6dc72631c31e664e3b3f3a027e8d2fa4334936431bf7eb509a51"
+    }
+  ],
+  "native_steps": [
+    {
+      "flat": 8436,
+      "size": 4,
+      "address": 61650220
+    },
+    {
+      "flat": 8440,
+      "size": 4,
+      "address": 61650224
+    },
+    {
+      "flat": 8448,
+      "size": 4,
+      "address": 61650232
+    },
+    {
+      "flat": 8444,
+      "size": 4,
+      "address": 61650228
+    },
+    {
+      "flat": 8584,
+      "size": 4,
+      "address": 61652516
+    },
+    {
+      "flat": 8588,
+      "size": 4,
+      "address": 61652520
+    },
+    {
+      "flat": 8592,
+      "size": 4,
+      "address": 61652524
+    },
+    {
+      "flat": 8596,
+      "size": 4,
+      "address": 61652528
+    },
+    {
+      "flat": 8600,
+      "size": 4,
+      "address": 61652532
+    },
+    {
+      "flat": 8604,
+      "size": 4,
+      "address": 61652536
+    },
+    {
+      "flat": 8608,
+      "size": 4,
+      "address": 61652540
+    },
+    {
+      "flat": 8612,
+      "size": 4,
+      "address": 61652544
+    },
+    {
+      "flat": 8616,
+      "size": 4,
+      "address": 61652548
+    },
+    {
+      "flat": 8620,
+      "size": 4,
+      "address": 61652552
+    },
+    {
+      "flat": 8624,
+      "size": 4,
+      "address": 61652556
+    },
+    {
+      "flat": 8628,
+      "size": 4,
+      "address": 61652560
+    },
+    {
+      "flat": 8632,
+      "size": 4,
+      "address": 61652564
+    },
+    {
+      "flat": 8636,
+      "size": 4,
+      "address": 61652568
+    },
+    {
+      "flat": 8640,
+      "size": 4,
+      "address": 61652572
+    },
+    {
+      "flat": 8644,
+      "size": 4,
+      "address": 61652576
+    },
+    {
+      "flat": 8648,
+      "size": 4,
+      "address": 61652580
+    },
+    {
+      "flat": 8652,
+      "size": 4,
+      "address": 61652584
+    },
+    {
+      "flat": 8656,
+      "size": 4,
+      "address": 61652588
+    },
+    {
+      "flat": 8660,
+      "size": 4,
+      "address": 61652592
+    },
+    {
+      "flat": 8664,
+      "size": 4,
+      "address": 61652596
+    },
+    {
+      "flat": 8668,
+      "size": 4,
+      "address": 61652600
+    },
+    {
+      "flat": 8672,
+      "size": 4,
+      "address": 61652604
+    },
+    {
+      "flat": 8684,
+      "size": 4,
+      "address": 61652404
+    },
+    {
+      "flat": 8688,
+      "size": 4,
+      "address": 61652408
+    },
+    {
+      "flat": 8696,
+      "size": 4,
+      "address": 61652416
+    },
+    {
+      "flat": 8700,
+      "size": 4,
+      "address": 61652420
+    }
+  ],
+  "scope": "Offline fixed reconstruction from this body verified factory-code regions and factory or retained recipe data; no target snapshot required. Not hardware readiness or installation."
+}

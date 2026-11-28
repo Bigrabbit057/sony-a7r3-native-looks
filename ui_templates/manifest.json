@@ -261,7 +261,7 @@
       "size": 1064,
       "template_sha256": "1d4bf2df56ad0d7c211f3308f2fb949e5b4e1b3795084032862561aae8e2ecb5",
       "source_sha256": "7059dc693f01d7a8747ecdf5d2302f6d2b0182e868b7202c87dd0d35d4e2dfeb",
-      "output_sha256": "52c7c70b6a34844e900ec5e1fbe21bbca8d4693433a485a7fa5c994a0d3bdd30",
+      "output_sha256": "b9dad0260381186348c14a7e38305caf345befbb91ab752c74f1e120661294c1",
       "mode": "apply",
       "step": 34,
       "name": "name-hook",
@@ -276,11 +276,11 @@
         "after": {
           "offset": 864,
           "size": 200,
-          "sha256": "187edefeb8fbd12353723f59e0cfc069eb87db30cf7be54bbaffc4fa8c2426eb"
+          "sha256": "157b7ca1e3e6e8c6ea6744cc22d5759d7438a796059bce01a4a23a7dbe333a4a"
         }
       },
-      "source_evidence": "existing-pasm-helper",
-      "previous_exact_helper_found": true,
+      "source_evidence": "public-two-slot-only-name-scope-offline",
+      "previous_exact_helper_found": false,
       "this_export_camera_tested": false
     },
     "restore-34": {
@@ -289,7 +289,7 @@
       "size": 1064,
       "template_sha256": "1d4bf2df56ad0d7c211f3308f2fb949e5b4e1b3795084032862561aae8e2ecb5",
       "source_sha256": "7059dc693f01d7a8747ecdf5d2302f6d2b0182e868b7202c87dd0d35d4e2dfeb",
-      "output_sha256": "3b557b8ab2ae7e22c9ba86daec05296b8121aa75e4ffbeebdb666f7774aa8918",
+      "output_sha256": "a81b4d12eb4bac37354f6f3c01644ce673545420aa561ddbe8f25afbdd71b7fe",
       "mode": "restore",
       "step": 34,
       "name": "name-hook",
@@ -299,7 +299,7 @@
         "before": {
           "offset": 664,
           "size": 200,
-          "sha256": "187edefeb8fbd12353723f59e0cfc069eb87db30cf7be54bbaffc4fa8c2426eb"
+          "sha256": "157b7ca1e3e6e8c6ea6744cc22d5759d7438a796059bce01a4a23a7dbe333a4a"
         },
         "after": {
           "offset": 864,
@@ -307,7 +307,7 @@
           "sha256": "2e2e01c0b628a1cc83532acf04923ce997802893f40cf1336f2cd87b9d0c7f0f"
         }
       },
-      "source_evidence": "new-offline-instance-of-existing-validated-generic-helper",
+      "source_evidence": "public-two-slot-only-name-scope-offline",
       "previous_exact_helper_found": false,
       "this_export_camera_tested": false
     },

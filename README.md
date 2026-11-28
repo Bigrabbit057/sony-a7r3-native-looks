@@ -39,6 +39,8 @@ python app.py --demo
 
 源码模式不带 `--demo` 时可以显式点击读取机身身份；这一路径尚待实机验证，也不代表配方状态核对通过。构建出的 Preview.exe 仍固定为纯演示。
 
+开发用 `NativeLooksDeviceCheck.exe` 已通过参考机完整只读检查（[说明](docs/WINDOWS_DEVICE_CHECK.md)），但写入仍禁用；它不是对外发布的安装器。安装与卸载代码正在独立验收。
+
 ## 许可
 
 应用代码采用 GPL-3.0-only。配方与第三方组件分别保留各自许可证；详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。相机固件、个人备份和第三方模型不因为被本项目引用就变成本项目的开源代码。

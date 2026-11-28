@@ -6,5 +6,9 @@ runtime/** -text
 recipes/** -text
 transport_vendor/** -text
 THIRD_PARTY_LICENSES/** -text
+persistence_templates/** -text
+first_install_patches.json -text
+runtime_inputs_manifest.json -text
+support/property-sizes.json -text
 *.template binary
 *.elf binary

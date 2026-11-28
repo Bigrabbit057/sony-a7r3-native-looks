@@ -29,11 +29,11 @@ file_ok "$P/apply-32.elf" 680 87ba99f34ea44ebe4bdb410ac1ffb9be || exit 24
 file_ok "$P/read-33.elf" 514 d3a1c29095d883f8d529be9f4f4b566e || exit 24
 file_ok "$P/apply-33.elf" 680 0ef0f2e6d88dfaa3236b2855e9f5af3e || exit 24
 file_ok "$P/read-34.elf" 896 ad8f1dbc26a4c79f6179eda7961cfb8c || exit 24
-file_ok "$P/apply-34.elf" 1064 78d366d37265ab6a5fce32b07049bbd2 || exit 24
+file_ok "$P/apply-34.elf" 1064 dcff6ce0e19efd74bb3f7837f47542df || exit 24
 file_ok "$P/read-35.elf" 504 57dba8c037fd2e7e1fbef93338fefb59 || exit 24
 file_ok "$P/apply-35.elf" 672 2b9cadb9a0ea9158bbf6a1dbc1be234e || exit 24
 file_ok "$P/settings.expected" 406 ebabc28eb19a06f3f6653e690353cd67 || exit 24
-file_ok "$P/runner.sh" 14125 ec6c7a80cedaa2b747680e38a4f99a2d || exit 24
+file_ok "$P/runner.sh" 14125 b698fc6cd7ab058f3643a5c72fc6f97a || exit 24
 if [ ! -e "$W" ] && [ ! -L "$W" ]; then
  "$BB" mkdir -m 700 "$W" || exit 23
  echo "$TOKEN" >"$W/owner" || exit 23
@@ -119,10 +119,10 @@ else
 fi
 "$BB" chmod 700 "$W/pkg/read-34.elf" || exit 25
 if [ -e "$W/pkg/apply-34.elf" ] || [ -L "$W/pkg/apply-34.elf" ]; then
- file_ok "$W/pkg/apply-34.elf" 1064 78d366d37265ab6a5fce32b07049bbd2 || exit 25
+ file_ok "$W/pkg/apply-34.elf" 1064 dcff6ce0e19efd74bb3f7837f47542df || exit 25
 else
  "$BB" cp "$P/apply-34.elf" "$W/pkg/apply-34.elf" || exit 25
- file_ok "$W/pkg/apply-34.elf" 1064 78d366d37265ab6a5fce32b07049bbd2 || exit 25
+ file_ok "$W/pkg/apply-34.elf" 1064 dcff6ce0e19efd74bb3f7837f47542df || exit 25
 fi
 "$BB" chmod 700 "$W/pkg/apply-34.elf" || exit 25
 if [ -e "$W/pkg/read-35.elf" ] || [ -L "$W/pkg/read-35.elf" ]; then
@@ -147,10 +147,10 @@ else
 fi
 "$BB" chmod 700 "$W/pkg/settings.expected" || exit 25
 if [ -e "$W/pkg/runner.sh" ] || [ -L "$W/pkg/runner.sh" ]; then
- file_ok "$W/pkg/runner.sh" 14125 ec6c7a80cedaa2b747680e38a4f99a2d || exit 25
+ file_ok "$W/pkg/runner.sh" 14125 b698fc6cd7ab058f3643a5c72fc6f97a || exit 25
 else
  "$BB" cp "$P/runner.sh" "$W/pkg/runner.sh" || exit 25
- file_ok "$W/pkg/runner.sh" 14125 ec6c7a80cedaa2b747680e38a4f99a2d || exit 25
+ file_ok "$W/pkg/runner.sh" 14125 b698fc6cd7ab058f3643a5c72fc6f97a || exit 25
 fi
 "$BB" chmod 700 "$W/pkg/runner.sh" || exit 25
 # Two bounded output generations. Never recurse or delete unknown files.

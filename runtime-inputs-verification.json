@@ -1,0 +1,883 @@
+{
+  "passed": true,
+  "camera_accessed": false,
+  "factory_and_retained_produce_identical_package": true,
+  "output_files": 18,
+  "unchanged_from_historical_package": [
+    "settings.expected",
+    "enabled.template",
+    "native-apply.elf",
+    "native-restore.elf",
+    "apply-31.elf",
+    "apply-32.elf",
+    "apply-33.elf",
+    "apply-35.elf",
+    "read-31.elf",
+    "read-32.elf",
+    "read-33.elf",
+    "read-34.elf",
+    "read-35.elf"
+  ],
+  "intentional_public_revision": [
+    "apply-34.elf",
+    "runner.sh",
+    "worker.sh",
+    "bridge.sh"
+  ],
+  "public_tests_run": 5,
+  "modified_local_regions_rejected": 24,
+  "new_apply_restore34_arm_cases": [
+    [
+      {
+        "scenario": "ok",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          1,
+          200,
+          200,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "open_denied",
+        "syscalls": [
+          5,
+          4,
+          1
+        ],
+        "results": [
+          -13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "seek_failed",
+        "syscalls": [
+          5,
+          19,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          -22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "read_denied",
+        "syscalls": [
+          5,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          -5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "short_read",
+        "syscalls": [
+          5,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          199,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "changed_bytes",
+        "syscalls": [
+          5,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "write_failed",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          1,
+          -5,
+          200,
+          0,
+          -5
+        ]
+      },
+      {
+        "scenario": "short_write",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          1,
+          199,
+          200,
+          0,
+          200
+        ]
+      },
+      {
+        "scenario": "reread_failed",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          1,
+          200,
+          -5,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "scenario": "ok",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          1,
+          200,
+          200,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "open_denied",
+        "syscalls": [
+          5,
+          4,
+          1
+        ],
+        "results": [
+          -13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "seek_failed",
+        "syscalls": [
+          5,
+          19,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          -22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "read_denied",
+        "syscalls": [
+          5,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          -5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "short_read",
+        "syscalls": [
+          5,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          199,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "changed_bytes",
+        "syscalls": [
+          5,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scenario": "write_failed",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          1,
+          -5,
+          200,
+          0,
+          -5
+        ]
+      },
+      {
+        "scenario": "short_write",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          1,
+          199,
+          200,
+          0,
+          200
+        ]
+      },
+      {
+        "scenario": "reread_failed",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "results": [
+          3,
+          362841600,
+          200,
+          1,
+          200,
+          -5,
+          0,
+          0
+        ]
+      }
+    ]
+  ],
+  "kernel_bytes_required": 1784,
+  "aligned_local_regions_required": 17,
+  "prebuilt_target_snapshot_required": false,
+  "missing_factory_inputs": "No offline reference inputs missing. Collect all 17 aligned factory-code/data regions and seven exact kernel guards. Recipe data may be retained; code/UI input must be original.",
+  "hardware_test_required": true,
+  "new_apply_restore34_extended_arm_cases": {
+    "apply": [
+      {
+        "scenario": "ok",
+        "accepted": true,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": false
+      },
+      {
+        "scenario": "zero_read",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 0,
+        "final_memory": "before",
+        "syscalls": [
+          5,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": false
+      },
+      {
+        "scenario": "write_seek_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 0,
+        "final_memory": "before",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": false
+      },
+      {
+        "scenario": "reread_seek_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "reread_short",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "reread_mismatch",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "short_write_rollback_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 2,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "rollback_seek_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "close_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "stdout_short",
+        "accepted": false,
+        "exit": 1,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "stdout_denied",
+        "accepted": false,
+        "exit": 1,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      }
+    ],
+    "restore": [
+      {
+        "scenario": "ok",
+        "accepted": true,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": false
+      },
+      {
+        "scenario": "zero_read",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 0,
+        "final_memory": "before",
+        "syscalls": [
+          5,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": false
+      },
+      {
+        "scenario": "write_seek_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 0,
+        "final_memory": "before",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": false
+      },
+      {
+        "scenario": "reread_seek_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "reread_short",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "reread_mismatch",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "short_write_rollback_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 2,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "rollback_seek_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "close_failed",
+        "accepted": false,
+        "exit": 0,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "stdout_short",
+        "accepted": false,
+        "exit": 1,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      },
+      {
+        "scenario": "stdout_denied",
+        "accepted": false,
+        "exit": 1,
+        "target_write_attempts": 1,
+        "final_memory": "after",
+        "syscalls": [
+          5,
+          19,
+          3,
+          19,
+          4,
+          19,
+          3,
+          6,
+          4,
+          1
+        ],
+        "recovery_needed_or_uncertain": true
+      }
+    ]
+  },
+  "runtime_embedded_file_checks_passed": 31
+}

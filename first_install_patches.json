@@ -1,0 +1,428 @@
+{
+  "schema": "sony-a7r3-first-install-patches/1",
+  "target": {
+    "model": "ILCE-7RM3",
+    "firmware": "3.10",
+    "region": "CX62001_CN2"
+  },
+  "regions": [
+    {
+      "name": "config",
+      "domain": "native",
+      "address": 73550236,
+      "size": 4612,
+      "captured_address": 73550238,
+      "captured_size": 4608,
+      "factory_sha256": "4fe967bef8ecbc2b3471866ecc80b4906faeca3f67ca9f56b5e641c5c453da24",
+      "target_sha256": "1442d495ec7344d5085bd48de23ac8e748e6bcfdbf1d7d2e8205a24194c258d3"
+    },
+    {
+      "name": "table0",
+      "domain": "native",
+      "address": 73783980,
+      "size": 1220,
+      "captured_address": 73783983,
+      "captured_size": 1215,
+      "factory_sha256": "0c4fe4b018e3c406b9647adbb4f4d5e53f76cde1de55876382f94095a8211127",
+      "target_sha256": "0c4fe4b018e3c406b9647adbb4f4d5e53f76cde1de55876382f94095a8211127"
+    },
+    {
+      "name": "table1",
+      "domain": "native",
+      "address": 73785312,
+      "size": 1220,
+      "captured_address": 73785315,
+      "captured_size": 1215,
+      "factory_sha256": "17bb87c2c35e7605d7fa5ec20c49e37cd09fead71542701f6da020be3b45d832",
+      "target_sha256": "036bffdf3bc64a224d3da6a9d3bd271b44924234929b4fec3ab4db9b046142ed"
+    },
+    {
+      "name": "table2",
+      "domain": "native",
+      "address": 73787008,
+      "size": 1220,
+      "captured_address": 73787011,
+      "captured_size": 1215,
+      "factory_sha256": "e27e5eb93a24a2d866e30bf027e4f0c3da9fae8968cf5eb69446e7f668356164",
+      "target_sha256": "18972fb496dba656df85555a6ed4be8d73699d21b6f501686a8d690a4dcd9e27"
+    },
+    {
+      "name": "gamma-normal-map-pointer",
+      "domain": "native",
+      "address": 74639816,
+      "size": 4,
+      "captured_address": 74639816,
+      "captured_size": 4,
+      "factory_sha256": "fa6d6802b5ed07ee9430ab293be39c4a507c9c495dce96bbcfaee600511ddb1a",
+      "target_sha256": "fa6d6802b5ed07ee9430ab293be39c4a507c9c495dce96bbcfaee600511ddb1a"
+    },
+    {
+      "name": "gamma-normal-map",
+      "domain": "native",
+      "address": 66514624,
+      "size": 8,
+      "captured_address": 66514624,
+      "captured_size": 6,
+      "factory_sha256": "9c72cf23f21f5e78952ce21c73af24b88202c52334e3cf92e28dae090675609f",
+      "target_sha256": "9c72cf23f21f5e78952ce21c73af24b88202c52334e3cf92e28dae090675609f"
+    },
+    {
+      "name": "gamma-creative-map-pointer",
+      "domain": "native",
+      "address": 74645700,
+      "size": 4,
+      "captured_address": 74645700,
+      "captured_size": 4,
+      "factory_sha256": "f0f59b69d72d8b27e55fbe6ddecfc6ed25188fd605ff987c3471b5531364996e",
+      "target_sha256": "f0f59b69d72d8b27e55fbe6ddecfc6ed25188fd605ff987c3471b5531364996e"
+    },
+    {
+      "name": "gamma-creative-map",
+      "domain": "native",
+      "address": 66514576,
+      "size": 32,
+      "captured_address": 66514578,
+      "captured_size": 30,
+      "factory_sha256": "16bc4c3812c6b4833f83b38fb53bf5a12a4d92e710d1928b7daaea9371aee85b",
+      "target_sha256": "16bc4c3812c6b4833f83b38fb53bf5a12a4d92e710d1928b7daaea9371aee85b"
+    },
+    {
+      "name": "restore-fixed-selector-helper",
+      "domain": "native",
+      "address": 61647160,
+      "size": 76,
+      "captured_address": 61647160,
+      "captured_size": 76,
+      "factory_sha256": "a699ae1a90e716f0ba3dff1cf5d5967aa76f1c9efe4299580b7680419e2c34e4",
+      "target_sha256": "a699ae1a90e716f0ba3dff1cf5d5967aa76f1c9efe4299580b7680419e2c34e4"
+    },
+    {
+      "name": "land-auxiliary-helper",
+      "domain": "native",
+      "address": 61650180,
+      "size": 188,
+      "captured_address": 61650180,
+      "captured_size": 188,
+      "factory_sha256": "171a7ebdff5ed18077fe617e520995ffc8fd2c4947caec8678428adc3cfc6657",
+      "target_sha256": "a5cfb211b09ea3981934115a647cd2c52bef0656bd20f2c0a7656aea0349a544",
+      "word_patches": [
+        {
+          "address": 61650220,
+          "payload_offset": 40,
+          "word_offset": 0,
+          "before_hex": "34d894f8",
+          "after_hex": "34d8208d"
+        },
+        {
+          "address": 61650224,
+          "payload_offset": 44,
+          "word_offset": 0,
+          "before_hex": "28000428",
+          "after_hex": "00f0f700"
+        },
+        {
+          "address": 61650232,
+          "payload_offset": 52,
+          "word_offset": 0,
+          "before_hex": "80700020",
+          "after_hex": "58410002"
+        },
+        {
+          "address": 61650228,
+          "payload_offset": 48,
+          "word_offset": 0,
+          "before_hex": "0cbf4ff4",
+          "after_hex": "04384342"
+        }
+      ]
+    },
+    {
+      "name": "selector-branches",
+      "domain": "native",
+      "address": 61652516,
+      "size": 92,
+      "captured_address": 61652518,
+      "captured_size": 90,
+      "factory_sha256": "1e7a82b18c5b3ab6511360641b6eebc99eeda1f7e7007c19237a462ffb00ade5",
+      "target_sha256": "53788f1659342cd516d7a1693481d193353d7889b11a5789d80765c6a7e3adc3",
+      "word_patches": [
+        {
+          "address": 61652516,
+          "payload_offset": 0,
+          "word_offset": 2,
+          "before_hex": "0026",
+          "after_hex": "4ff0"
+        },
+        {
+          "address": 61652520,
+          "payload_offset": 2,
+          "word_offset": 0,
+          "before_hex": "4ff0ff0b",
+          "after_hex": "08094ff0"
+        },
+        {
+          "address": 61652524,
+          "payload_offset": 6,
+          "word_offset": 0,
+          "before_hex": "37464ff0",
+          "after_hex": "070a13e0"
+        },
+        {
+          "address": 61652528,
+          "payload_offset": 10,
+          "word_offset": 0,
+          "before_hex": "08094ff0",
+          "after_hex": "4ff00909"
+        },
+        {
+          "address": 61652532,
+          "payload_offset": 14,
+          "word_offset": 0,
+          "before_hex": "070af5e0",
+          "after_hex": "4ff0080a"
+        },
+        {
+          "address": 61652536,
+          "payload_offset": 18,
+          "word_offset": 0,
+          "before_hex": "00264ff0",
+          "after_hex": "0ee04ff0"
+        },
+        {
+          "address": 61652540,
+          "payload_offset": 22,
+          "word_offset": 0,
+          "before_hex": "ff0b3746",
+          "after_hex": "0a094ff0"
+        },
+        {
+          "address": 61652544,
+          "payload_offset": 26,
+          "word_offset": 0,
+          "before_hex": "4ff00909",
+          "after_hex": "090a09e0"
+        },
+        {
+          "address": 61652548,
+          "payload_offset": 30,
+          "word_offset": 0,
+          "before_hex": "4ff0080a",
+          "after_hex": "4ff00b09"
+        },
+        {
+          "address": 61652552,
+          "payload_offset": 34,
+          "word_offset": 0,
+          "before_hex": "ece00026",
+          "after_hex": "4ff00a0a"
+        },
+        {
+          "address": 61652556,
+          "payload_offset": 38,
+          "word_offset": 0,
+          "before_hex": "4ff0ff0b",
+          "after_hex": "04e04ff0"
+        },
+        {
+          "address": 61652560,
+          "payload_offset": 42,
+          "word_offset": 0,
+          "before_hex": "37464ff0",
+          "after_hex": "0c094ff0"
+        },
+        {
+          "address": 61652564,
+          "payload_offset": 46,
+          "word_offset": 0,
+          "before_hex": "0a094ff0",
+          "after_hex": "0b0affe7"
+        },
+        {
+          "address": 61652568,
+          "payload_offset": 50,
+          "word_offset": 0,
+          "before_hex": "090ae3e0",
+          "after_hex": "00263746"
+        },
+        {
+          "address": 61652572,
+          "payload_offset": 54,
+          "word_offset": 0,
+          "before_hex": "00264ff0",
+          "after_hex": "4ff0ff0b"
+        },
+        {
+          "address": 61652576,
+          "payload_offset": 58,
+          "word_offset": 0,
+          "before_hex": "ff0b3746",
+          "after_hex": "e0e04ff0"
+        },
+        {
+          "address": 61652580,
+          "payload_offset": 62,
+          "word_offset": 0,
+          "before_hex": "4ff00b09",
+          "after_hex": "0c0a4ff0"
+        },
+        {
+          "address": 61652584,
+          "payload_offset": 66,
+          "word_offset": 0,
+          "before_hex": "4ff00a0a",
+          "after_hex": "0d094ff0"
+        },
+        {
+          "address": 61652588,
+          "payload_offset": 70,
+          "word_offset": 0,
+          "before_hex": "dae00026",
+          "after_hex": "020cf3e7"
+        },
+        {
+          "address": 61652592,
+          "payload_offset": 74,
+          "word_offset": 0,
+          "before_hex": "4ff0ff0b",
+          "after_hex": "4ff00d0a"
+        },
+        {
+          "address": 61652596,
+          "payload_offset": 78,
+          "word_offset": 0,
+          "before_hex": "37464ff0",
+          "after_hex": "4ff00e09"
+        },
+        {
+          "address": 61652600,
+          "payload_offset": 82,
+          "word_offset": 0,
+          "before_hex": "0c094ff0",
+          "after_hex": "4ff0010c"
+        },
+        {
+          "address": 61652604,
+          "payload_offset": 86,
+          "word_offset": 0,
+          "before_hex": "0b0ad1e0",
+          "after_hex": "ece700bf"
+        }
+      ]
+    },
+    {
+      "name": "style-dispatch-table",
+      "domain": "native",
+      "address": 61652396,
+      "size": 56,
+      "captured_address": 61652396,
+      "captured_size": 54,
+      "factory_sha256": "3dc3b12c35fb264eb925cf2e9759d1f70645d286359378b4b2f5d28fef77acfc",
+      "target_sha256": "02a4c42b2b3f8412a0c01af8ba5fb2bd5cb46e14b80bcf9531a7eabf86ef434b",
+      "word_patches": [
+        {
+          "address": 61652404,
+          "payload_offset": 8,
+          "word_offset": 0,
+          "before_hex": "35004600",
+          "after_hex": "35004200"
+        },
+        {
+          "address": 61652408,
+          "payload_offset": 12,
+          "word_offset": 0,
+          "before_hex": "4f005800",
+          "after_hex": "47004c00"
+        },
+        {
+          "address": 61652416,
+          "payload_offset": 20,
+          "word_offset": 0,
+          "before_hex": "61001401",
+          "after_hex": "51005b00"
+        },
+        {
+          "address": 61652420,
+          "payload_offset": 24,
+          "word_offset": 0,
+          "before_hex": "09010b01",
+          "after_hex": "09016200"
+        }
+      ]
+    },
+    {
+      "name": "current-style-display",
+      "domain": "ui",
+      "address": 358520680,
+      "size": 102,
+      "captured_address": 358520680,
+      "captured_size": 102,
+      "factory_sha256": "2a97cce49cdfb96bf17829e4a3285ad8115fd62bd543e172235741fb7b671b9f",
+      "target_sha256": "2f91625573589b4c55ba7673cb39751a62b88656a28e269c1145209cc98a254e",
+      "after_hex": "012809d30f2807d80ff2140313f8003080421b0000f027b80e2800f053b800bfff00010206070b03040508090a070d01224697f81f3102e02a4697f827311069002b03d1052807d10d2004e0012b03d1022801d10f201061484640f27f11704700bf00bf00bf"
+    },
+    {
+      "name": "multi-request",
+      "domain": "ui",
+      "address": 358511416,
+      "size": 8,
+      "captured_address": 358511416,
+      "captured_size": 8,
+      "factory_sha256": "ee4d3e315d13189944effe24b187c32308008f86a3e3243b1bd9a66f2dc29522",
+      "target_sha256": "11817dcabe6f62bd59b329dcb88ba08c4646ddc55d5ed7af9a99dd52fdb88b9f",
+      "after_hex": "02f02efa00bf00bf"
+    },
+    {
+      "name": "single-request",
+      "domain": "ui",
+      "address": 358520010,
+      "size": 8,
+      "captured_address": 358520010,
+      "captured_size": 8,
+      "factory_sha256": "a69c8f8b3001618b01f99e61419be70fde6e87a7877a98355e16066e00deee15",
+      "target_sha256": "08d380fa780e3ea038e6dcee09ea63f8f75bd59ef5b7713a353d0a6bc3155dbc",
+      "after_hex": "00f069f900bf00bf"
+    },
+    {
+      "name": "names",
+      "domain": "ui",
+      "address": 362841600,
+      "size": 200,
+      "captured_address": 362841600,
+      "captured_size": 200,
+      "factory_sha256": "2e2e01c0b628a1cc83532acf04923ce997802893f40cf1336f2cd87b9d0c7f0f",
+      "accepted_zero_preimage": true,
+      "target_sha256": "157b7ca1e3e6e8c6ea6744cc22d5759d7438a796059bce01a4a23a7dbe333a4a",
+      "after_hex": "70b582b0044600f027f8d4f82c0127f5bae4014620466a460023009370f53efc0098012815d3022813d801380ea606eb0016d4f83821002a094900d00949204621f576e227f538e3002802d0314641f592f9002002b070bd2de9f04770f512bf3b403bb9801aab01434300000000000000000000000000005256500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "names-entry",
+      "domain": "ui",
+      "address": 360158336,
+      "size": 4,
+      "captured_address": 360158336,
+      "captured_size": 4,
+      "factory_sha256": "f1231a43486723ba9f8f321e7c7721e9cf5fab829d4319788572fe84e4bb067c",
+      "accepted_zero_preimage": false,
+      "target_sha256": "f616505dcb87539e16b37af7e99c54905c4ff7a21bc551252008177ebfbd6aa8",
+      "after_hex": "8ff2beb8"
+    }
+  ],
+  "native_order": [
+    "land-auxiliary-helper",
+    "selector-branches",
+    "style-dispatch-table"
+  ],
+  "ui_order": [
+    "names",
+    "current-style-display",
+    "multi-request",
+    "single-request",
+    "names-entry"
+  ],
+  "notes": [
+    "Original arrays are not distributed: validate hashes against freshly captured body data.",
+    "Alignment neighbours come from the same two identical current-body captures.",
+    "Names are a new first-two-slot-only hook; not the previously installed six-label hook.",
+    "Offline recipe/native plan; not a boot installer or live instruction visibility proof."
+  ]
+}

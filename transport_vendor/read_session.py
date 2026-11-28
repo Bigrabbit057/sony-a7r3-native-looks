@@ -1,8 +1,8 @@
-"""Identity-only adaptation of Sony-PMCA-RE commands/usb.py (MIT).
+"""Service lifetime adaptation of Sony-PMCA-RE commands/usb.py (MIT).
 
-No interactive shell dispatcher, arbitrary properties, terminal enable, file
-upload, settings setter or firmware installer is exposed by this entry point.
-Entering Senser mode is required for the existing property-read protocol.
+read_identity exposes only the fixed property-read result. run_session exposes
+an explicitly invoked installer callback after entering the service; its caller
+must validate identity before any mutation. Neither path enumerates at import.
 """
 import time
 
@@ -36,6 +36,7 @@ def _read_service(device, callback):
     if not isinstance(device.driver, GenericUsbDriver):
         raise RuntimeError('Senser requires libusb transport')
     auth = SonySenserAuthDevice(device.driver)
+    primary = None
     try:
         auth.start()
         auth.authenticate()
@@ -45,12 +46,25 @@ def _read_service(device, callback):
         props = PropertyInterface(backend)
         callback(dict(model=props.getProp('modelName'), firmware=props.getProp('firmwareVersion'),
                       region=props.getProp('backupRegion'), serial=props.getProp('serialNumber')))
+    except BaseException as exc:
+        primary = exc
+        raise
     finally:
         # Callback rejection, read failure and success all release the service.
+        _stop_service(auth, primary)
+
+
+def _stop_service(auth, primary):
+    try:
         auth.stop()
+    except BaseException as cleanup:
+        if primary is None:
+            raise
+        if hasattr(primary, 'add_note'):
+            primary.add_note('Service exit NOT confirmed: ' + repr(cleanup))
 
 
-def read_identity(callback):
+def read_identity(callback, *, _service=None):
     """One read-only identity callback, service exit guaranteed once acquired.
 
     At most ten re-enumeration attempts, with 0.5-second waits after MSC -> Senser;
@@ -93,4 +107,32 @@ def read_identity(callback):
             raise
     if not isinstance(device, SonySenserDevice):
         raise RuntimeError('Unsupported USB mode')
-    _read_service(device, callback)
+    return (_service or _read_service)(device, callback)
+
+
+def _context_service(device, callback):
+    if not isinstance(device.driver, GenericUsbDriver):
+        raise RuntimeError('Senser requires libusb transport')
+    auth = SonySenserAuthDevice(device.driver)
+    primary = None
+    try:
+        auth.start()
+        auth.authenticate()
+        camera = SonySenserCamera(device)
+        backend = SenserPlatformBackend(camera)
+        backend.start()
+        return callback(camera, backend, PropertyInterface(backend))
+    except BaseException as exc:
+        primary = exc
+        raise
+    finally:
+        _stop_service(auth, primary)
+
+
+def run_session(callback):
+    """Installer-only context; caller enforces identity before opening terminal.
+
+    This is not exposed as a browser endpoint. The public identity reader keeps
+    its separate fixed read callback and never enables terminal or file writes.
+    """
+    return read_identity(callback, _service=_context_service)

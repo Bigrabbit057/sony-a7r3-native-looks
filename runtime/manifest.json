@@ -41,7 +41,7 @@
     },
     "apply-34.elf": {
       "size": 1064,
-      "sha256": "52c7c70b6a34844e900ec5e1fbe21bbca8d4693433a485a7fa5c994a0d3bdd30"
+      "sha256": "b9dad0260381186348c14a7e38305caf345befbb91ab752c74f1e120661294c1"
     },
     "read-35.elf": {
       "size": 504,
@@ -57,11 +57,11 @@
     },
     "runner.sh": {
       "size": 14125,
-      "sha256": "da47c9ee36901fd57f6350e3449fa7b88344b5a969ada975f8c257146f8ba1bf"
+      "sha256": "e63cfe055c7eafd1d58fe2e6bb8d152549d728c0d4158f5250c8b276f69aa7a3"
     },
     "worker.sh": {
       "size": 11058,
-      "sha256": "0581303456b16b5d0b2432627825b71cfed0549c0f0073854e18a741acf95fec"
+      "sha256": "4d4aea5f2f849ba7da8ff0ecbe50dfa1595160f668e615ad6cfbb4714e904247"
     },
     "enabled.template": {
       "size": 32,
@@ -69,11 +69,13 @@
     },
     "bridge.sh": {
       "size": 702,
-      "sha256": "08e30e4459b72e6c2878b9787e9874f10b36351981c42d6a38aa4af4e0d83edb"
+      "sha256": "f6018709ec4687acf289896238e70b0bb02b80981d177da77ecf938a7a524597"
     },
     "launch.elf": {
       "size": 764,
       "sha256": "1b1944d485463be54f13a9dc69b9ed6df8eaa2ca6bf1dc2a66bb6e91bd136f10"
     }
-  }
+  },
+  "scope": "Public two-slot-only names; derives from reviewed runtime. New name-hook scope has not been tested on a camera.",
+  "camera_tested": false
 }

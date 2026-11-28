@@ -12,7 +12,7 @@ import native_templates
 import ui_templates
 
 ROOT = Path(__file__).resolve().parent / 'runtime'
-MANIFEST_SHA256 = 'e6e5d8316b650ad68d03d378ec2dbe19390ae8ea7adfd77344625c854a23c437'
+MANIFEST_SHA256 = '79a65134d101a8d1bd8330be17eb418bea81401c6067f683cd7a627efe6d4dc5'
 STATIC = ('worker.sh', 'runner.sh', 'bridge.sh', 'settings.expected', 'enabled.template', 'launch.elf')
 NATIVE = ('apply', 'restore')
 UI = tuple(f'{kind}-{i}' for kind in ('apply', 'read') for i in range(31, 36))
@@ -49,8 +49,8 @@ def assemble(native_inputs, ui_inputs):
     ui_inputs = {apply-31: {before: bytes, after: bytes}, ... read-35: {...}}
 
     These are exact-version local reconstruction inputs, not a generic patch API.
-    Their collection and derivation from factory data are an unfinished separate
-    installer step. A valid package alone is not permission or readiness to run.
+    runtime_inputs.derive constructs these from verified local factory regions.
+    Live collection and device readiness are separate installer steps. A valid package alone is not permission or readiness to run.
     """
     if type(native_inputs) is not dict or set(native_inputs) != set(NATIVE):
         raise ValueError('Native input set differs')
