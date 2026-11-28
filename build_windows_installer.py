@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -41,7 +42,7 @@ VENDOR = ('__init__.py', 'read_session.py', 'pmca/__init__.py', 'pmca/util/__ini
 DOCUMENTS = ('README.md', 'LICENSE', 'ACKNOWLEDGEMENTS.md', 'THIRD_PARTY_NOTICES.md',
              'DEPENDENCIES.md', 'DEVELOPMENT.md', 'docs/FITTING.md', 'docs/INSTALLER.md',
              'docs/RUNTIME_DEPLOYMENT.md', 'docs/VALIDATION.md', 'docs/WINDOWS_DEVICE_CHECK.md',
-             'docs/WINDOWS_INSTALLER_ACCEPTANCE.md')
+             'docs/WINDOWS_INSTALLER_ACCEPTANCE.md', 'docs/EARLY_PREVIEW.md')
 PROJECT_LICENSES = (
     'THIRD_PARTY_LICENSES/look-package-3.0.3/LICENSE',
     'THIRD_PARTY_LICENSES/look-package-3.0.3/NOTICE.txt',
@@ -158,11 +159,14 @@ def create_destination(path):
     return path
 
 
-def receipt(archive, count, *, acceptance=False):
-    return dict(kind='development-installer-acceptance' if acceptance else 'development-device-check',
+def receipt(archive, count, *, acceptance=False, prerelease=None):
+    if prerelease is not None and (not acceptance or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+', prerelease)):
+        raise ValueError('Early preview requires the acceptance entry and a preview version')
+    return dict(kind='early-preview' if prerelease else 'development-installer-acceptance' if acceptance else 'development-device-check',
                 mode='installer-acceptance' if acceptance else 'inspect',
                 camera_accessed_by_build=False, real_installation_enabled=acceptance,
-                device_acceptance_complete=False, public_release=False,
+                device_acceptance_complete=False, public_release=bool(prerelease),
+                release_channel='prerelease' if prerelease else 'development', version=prerelease,
                 executable=(ACCEPTANCE_NAME if acceptance else NAME) + '.exe',
                 zip_sha256=sha(archive), files=count)
 
@@ -199,7 +203,10 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--acceptance', action='store_true',
                         help='Explicit development installer acceptance build; never changes the default read-only build')
+    parser.add_argument('--prerelease', help='Explicit preview version; requires --acceptance, does not mark device acceptance complete')
     args = parser.parse_args()
+    if args.prerelease and (not args.acceptance or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+', args.prerelease)):
+        parser.error('--prerelease requires --acceptance and a version like 0.1.0-preview.1')
     app_name = ACCEPTANCE_NAME if args.acceptance else NAME
     if sys.platform != 'win32' or platform.machine().lower() not in ('amd64', 'x86_64'):
         raise RuntimeError('Build requires Windows x64 Python')
@@ -213,7 +220,8 @@ def main():
         shutil.copyfile(path, target)
     provenance = dict(schema='native-looks-device-check-build/1',
         mode='installer-acceptance' if args.acceptance else 'inspect',
-        real_installation_enabled=args.acceptance, public_release=False,
+        real_installation_enabled=args.acceptance, public_release=bool(args.prerelease),
+        release_channel='prerelease' if args.prerelease else 'development', version=args.prerelease,
         python=sys.version, dependencies=DEPENDENCIES,
         source_sha256={name: sha(source / name) for name in sorted(inputs)},
         transport_provenance=json.loads((source / 'transport_vendor/SOURCE_FILES.json').read_text('utf-8')),
@@ -238,15 +246,15 @@ def main():
         shutil.copyfile(path, target)
     for name in ('LICENSE', 'THIRD_PARTY_NOTICES.md', 'ACKNOWLEDGEMENTS.md'):
         shutil.copyfile(source / name, app / name)
-    guide = 'docs/WINDOWS_INSTALLER_ACCEPTANCE.md' if args.acceptance else 'docs/WINDOWS_DEVICE_CHECK.md'
+    guide = 'docs/EARLY_PREVIEW.md' if args.prerelease else 'docs/WINDOWS_INSTALLER_ACCEPTANCE.md' if args.acceptance else 'docs/WINDOWS_DEVICE_CHECK.md'
     shutil.copyfile(source / guide, app / 'START-HERE.md')
     shutil.copyfile(source / 'BUILD_PROVENANCE.json', app / 'BUILD_PROVENANCE.json')
     sums = {p.relative_to(app).as_posix(): sha(p) for p in sorted(app.rglob('*')) if p.is_file()}
     (app / 'SHA256SUMS.json').write_text(json.dumps(sums, indent=2) + '\n', encoding='utf-8')
-    archive = out / ('NativeLooks-Installer-Acceptance-Windows-x64.zip' if args.acceptance
+    archive = out / (f'A7R3-Native-Looks-{args.prerelease}-Windows-x64.zip' if args.prerelease else 'NativeLooks-Installer-Acceptance-Windows-x64.zip' if args.acceptance
                      else 'NativeLooks-Device-Check-Windows-x64.zip')
     write_archive(app, archive, app_name)
-    result = receipt(archive, len(sums), acceptance=args.acceptance)
+    result = receipt(archive, len(sums), acceptance=args.acceptance, prerelease=args.prerelease)
     result['frozen_startup_smoke'] = smoke
     (out / 'build-result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))

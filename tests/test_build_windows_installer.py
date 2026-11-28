@@ -17,6 +17,15 @@ import build_windows_installer as b
 
 
 class BuildTests(unittest.TestCase):
+    def test_prerelease_is_explicit_and_does_not_claim_full_acceptance(self):
+        with patch.object(b,'sha',return_value='digest'):
+            result=b.receipt(Path('preview.zip'),1,acceptance=True,prerelease='0.1.0-preview.1')
+            self.assertTrue(result['public_release'])
+            self.assertFalse(result['device_acceptance_complete'])
+            self.assertEqual(result['release_channel'],'prerelease')
+            with self.assertRaises(ValueError):b.receipt(Path('x'),1,prerelease='0.1.0-preview.1')
+            with self.assertRaises(ValueError):b.receipt(Path('x'),1,acceptance=True,prerelease='../bad')
+
     def test_fixed_inputs_exist(self):
         paths = b.checked_inputs()
         self.assertIn('capture.py', paths)

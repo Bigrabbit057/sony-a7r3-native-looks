@@ -4,22 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Sony A7R III Native Looks</title>
+  <title>A7R III 原生机内风格部署</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="masthead">
     <div class="brand"><span class="brand-mark" aria-hidden="true">N<span>L</span></span><span>NATIVE LOOKS<small>SONY A7R III</small></span></div>
-    <div class="header-right"><span id="demo-badge" class="badge badge-demo" hidden>演示模式 · 不访问相机</span><span class="badge">开发预览</span></div>
+    <div class="header-right"><span id="demo-badge" class="badge badge-demo" hidden>演示模式 · 不访问相机</span><span class="badge">抢先预览 · 0.1.0-preview.1</span></div>
   </header>
 
   <main>
     <section class="intro" aria-labelledby="page-title">
-      <div><p class="eyebrow">TWO LOOKS. IN CAMERA.</p><h1 id="page-title">两种色彩，留在相机里。</h1><p class="lede">把 CC 与 RVP 装进创意风格自定义槽位，直接拍出你喜欢的色彩。</p></div>
+      <div><p class="eyebrow">SONY ILCE-7RM3 · NATIVE COLOR DEPLOYMENT</p><h1 id="page-title">A7R III 原生机内风格部署</h1><p class="lede">不刷写整包固件，通过机内启动脚本自动重建独立直出色彩方案。当前包含 CC 与 RVP 两套富士风格模拟配方，未来计划接入更多滤镜配置。</p></div>
       <div class="scope"><span class="scope-label">当前支持</span><strong>ILCE-7RM3 · 3.10</strong><span>CX62001_CN2 · Windows</span></div>
     </section>
 
-    <div class="notice development" role="note"><strong id="development-title">Windows 安装功能尚未交付</strong><span id="development-description">当前是开发验收版，安装和卸载尚未开放。参考机已验证双槽与冷启动重建；公开版首次安装、旧版迁移和卸载仍待验收。演示模式不会连接相机。</span></div>
+    <section class="setup-required" aria-labelledby="setup-title">
+      <h2 id="setup-title">连接前必须完成以下设置</h2>
+      <p>安装、卸载及完整检查均按以下状态核对。设置不符将无法继续部署，请先在相机上调整，再连接电脑。</p>
+      <ul><li><strong>USB 连接</strong><span>海量存储</span></li><li><strong>曝光模式</strong><span>照片 M 挡</span></li><li class="style-condition"><strong>创意风格</strong><span>上方原厂 Standard / 标准<br>对比度 0 · 饱和度 0 · 锐度 0<br><small>不是编号自定义槽 CC / RVP</small></span></li><li><strong>色彩空间</strong><span>sRGB</span></li><li><strong>图片配置文件</strong><span>PP 关闭</span></li></ul>
+      <p class="setup-scope">M 挡是电脑部署时的要求；已验证的拍摄范围包含 M / A / S / P。操作期间保持供电和 USB 连接，勿转拨盘或切换菜单。</p>
+    </section>
+    <div class="notice development" role="note"><strong id="development-title">抢先预览 · 卸载与重装尚未完成实机验收</strong><span id="development-description">一台参考机的安装、槽位切换与拔电池重建已通过。新版一键卸载及随后重装仍未完成实机验收，不是稳定版。会修改机内启动文件；请完整保留本机备份，不支持旧 Recipe Lab 或研究版覆盖安装。</span></div>
     <div id="error" class="notice error" role="alert" hidden></div>
     <div id="result" class="notice success" role="status" hidden></div>
 

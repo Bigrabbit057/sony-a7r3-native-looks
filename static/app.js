@@ -91,10 +91,10 @@
 
   function render(value) {
     state = value;
-    text("development-title", value.acceptance ? "安装与恢复 · 开发验收模式" : "Windows 安装功能尚未交付");
+    text("development-title", value.acceptance ? "抢先预览 · 卸载与重装尚未完成实机验收" : "演示 / 检查模式 · 不开放安装与卸载");
     text("development-description", value.acceptance
-      ? "此入口可真实写入相机，仅用于受控验收，尚未作为公开安装器交付。首次安装仅接受原厂状态；卸载必须使用本机成功安装备份。读回通过不等于冷启动或实拍验收通过。"
-      : "当前模式不开放真实安装与卸载。参考机已验证双槽与冷启动重建；公开版首次安装、旧版迁移和卸载仍待验收。演示模式不会连接相机。");
+      ? "一台参考机的安装、槽位切换与拔电池重建已通过。新版一键卸载及随后重装仍未完成实机验收，不是稳定版。会修改机内启动文件；请完整保留本机备份，不支持旧 Recipe Lab 或研究版覆盖安装。"
+      : "当前模式不开放真实安装与卸载；演示模式不访问相机。一台参考机的安装与断电重建已通过，但新版一键卸载及随后重装仍未完成实机验收。请勿把界面演示当作实机验证。");
     $("demo-badge").hidden = !value.demo;
     notice("error", value.error);
     notice("result", value.result && value.result.message);

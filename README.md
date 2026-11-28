@@ -2,7 +2,13 @@
 
 为 Sony A7R III 的创意风格自定义槽装入固定 CC、RVP 配方，并在冷启动后重建配方运行状态。
 
-**当前是发布准备中的源码，Windows 安装器尚未完成公开交付验收。** 界面演示、只读检查和可写的开发验收入口是不同用途；请不要把启动测试通过当成安装成功。本仓库不会附带整份相机固件或研究机备份。参考机已完成 Windows 首次安装及冷启动三连提示音验证；卸载遗漏独立颜色配置源的问题已通过专用恢复和拔电池检查验证修复方法。修复已接入开发安装器，仍待用户重新完成安装与卸载验收，暂不发布可写安装器。首版不提供旧版迁移。
+**0.1.0-preview.1 是可写入相机的抢先预览版，不是稳定版。** 一台参考机已完成 v6 安装及用户拔电池重建检查，CC/RVP 名称与颜色切换可用。**新版一键卸载及随后重装尚未完成实机验收。** 卸载配置源遗漏的修复方法已通过专用工具与冷启动核对，尚不能代替新版 Windows 卸载流程的完整验证。需要可靠卸载保证的用户请等待后续版本。
+
+[下载抢先预览版](https://github.com/Bigrabbit057/sony-a7r3-native-looks/releases/tag/v0.1.0-preview.1) · [Windows 使用说明及已知限制](docs/EARLY_PREVIEW.md)
+
+首次连接前必须设置：**USB 海量存储、照片 M 挡、上方原厂 Standard / 标准、对比度/饱和度/锐度均为 0、sRGB、PP 关闭**。设置不符不能部署。解压整个 ZIP 后运行 `NativeLooksInstallerAcceptance.exe`；需要现有可用的 libusb-win32/libusb0 驱动。本包不自动安装驱动。
+
+安装涉及同机备份和逐项核对，参考机整轮约 25 分钟。请保留 `%LOCALAPPDATA%\SonyA7R3NativeLooks\installer-acceptance` 下的完整记录；不要公开上传其中的机身备份。首版不支持旧 Recipe Lab 或研究版覆盖迁移，也不附带整份相机固件或个人备份。
 
 ## 首版范围
 
@@ -39,11 +45,11 @@
 python app.py --demo
 ```
 
-演示不会导入 USB 驱动或访问相机。默认源码入口与 `--inspect` 保持只读；独立的 `--installer-acceptance` 入口明确启用开发验收写入，不是对外可用性的承诺。
+演示不会导入 USB 驱动或访问相机。默认源码入口与 `--inspect` 保持只读；预览安装器使用独立的 `--installer-acceptance` 写入入口，功能范围和未完成验证见下载说明。
 
 源码模式不带模式参数时可以显式点击读取机身身份；单纯身份读取不代表配方状态核对通过。`NativeLooksPreview.exe` 固定为纯演示。
 
-开发用 `NativeLooksDeviceCheck.exe` 已通过参考机完整只读检查，但写入仍禁用；它不是对外发布的安装器。另行构建的 `NativeLooksInstallerAcceptance.exe` 已接通严格原厂首装与同机记录卸载，v2 包通过无设备启动检查，实机安装与卸载仍待完成。版本和范围见 [验证记录](docs/VALIDATION.md)。
+开发用 `NativeLooksDeviceCheck.exe` 仍为独立的只读工具。下载页的预览安装器在 v6 的安装与重建版本基础上更新页首说明，没有改变配方和启动流程。版本和具体证据边界见 [验证记录](docs/VALIDATION.md)。
 
 ## 许可
 
