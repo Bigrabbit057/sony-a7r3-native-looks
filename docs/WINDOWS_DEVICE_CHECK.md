@@ -12,6 +12,8 @@
 
 ## 构建
 
+开发者另有明确启用写入的独立验收入口，见 [安装与恢复开发验收](WINDOWS_INSTALLER_ACCEPTANCE.md)。它不会改变本 DeviceCheck 入口的只读限制。
+
 在 Windows x64 Python 环境中准备 `requirements-device-build.txt` 的固定依赖版本，然后运行：
 
 ```powershell

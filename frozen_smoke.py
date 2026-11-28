@@ -9,9 +9,9 @@ import traceback
 import http.client
 
 
-def run(report):
+def run(report, acceptance=False):
     result = dict(ok=False, frozen=bool(getattr(sys, 'frozen', False)), usb_calls=0,
-                  camera_accessed=False, real_installation_enabled=False)
+                  camera_accessed=False, real_installation_enabled=acceptance)
     patches = []
     server = None
     thread = None
@@ -37,6 +37,8 @@ def run(report):
         replace(hardware, '_driver_check')
         replace(transport, '_devices')
         replace(installer_device.Device, 'read')
+        replace(installer_device.Device, 'install')
+        replace(installer_device.Device, 'uninstall')
         from app import Studio, Server
         import native_templates
         import ui_templates
@@ -48,7 +50,7 @@ def run(report):
                 ui_templates.template_info(f'{action}-{slot}')
         runtime_package.static_resources()
         with tempfile.TemporaryDirectory(prefix='native-looks-startup-') as data:
-            studio = Studio(data, demo=False, inspect=True)
+            studio = Studio(data, demo=False, inspect=not acceptance, acceptance=acceptance)
             server = Server(studio, 0)
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
@@ -72,12 +74,14 @@ def run(report):
             state = json.loads(raw)
             if state['demo'] or state['busy'] or state['camera'] is not None or state['job'] != 0:
                 raise AssertionError('Startup unexpectedly initiated work')
+            if state['write_enabled'] is not acceptance:
+                raise AssertionError('Incorrect entry-point mode')
             # Verify the real HTTP write endpoint refuses an install preview.
             status, raw = request('POST', '/api/action',
                 body=json.dumps(dict(action='preview', payload=dict(operation='install'))).encode(),
                 headers={'X-Token': server.token, 'Content-Type': 'application/json'})
             if status != 400:
-                raise AssertionError('Real installation preview must be disabled')
+                raise AssertionError('Installation preview without a checked camera must be rejected')
             result.update(ok=True, http_ui=True, http_state=True, templates=True,
                           install_preview_rejected=True)
     except BaseException:

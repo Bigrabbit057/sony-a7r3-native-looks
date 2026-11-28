@@ -1,7 +1,7 @@
 """Local Native Looks UI. --demo is entirely synthetic and never imports USB.
 
-The real install adapter is intentionally unavailable until its initial-install
-and rollback transaction has been implemented and verified. No endpoint accepts
+The real install adapter is enabled only by the explicit development acceptance
+entry; default and inspect modes remain read-only. No endpoint accepts
 shell commands, paths, memory addresses or arbitrary recipe data.
 SPDX-License-Identifier: GPL-3.0-only
 """
@@ -46,21 +46,25 @@ class DemoDevice:
 
 
 class Studio:
-    def __init__(self, data, demo=False, inspect=False):
+    def __init__(self, data, demo=False, inspect=False, acceptance=False):
+        if sum(bool(v) for v in (demo, inspect, acceptance)) > 1:
+            raise ValueError('演示、只读检查和安装验收模式不能同时启用。')
         self.data = Path(data).resolve()
         self.data.mkdir(parents=True, exist_ok=True)
         self.demo = demo
+        self.acceptance = acceptance
+        self.lock = threading.RLock()
         self.device = DemoDevice() if demo else None
-        if not demo and inspect:
+        if not demo and (inspect or acceptance):
             from installer_device import Device
-            self.device = Device(self.data, self.event)  # Explicit read only; no access here.
+            self.device = Device(self.data, self.event)  # No device access at construction.
         elif not demo:
             from hardware import Device
             self.device = Device()  # No USB access until the user clicks read.
-        self.lock = threading.RLock()
         self.busy = False
         self.job = 0
-        self.message = '界面演示不会连接相机。' if demo else UNAVAILABLE
+        self.message = ('安装验收模式：先读取，再预览确认。安装会修改配方和持久启动组件。' if acceptance
+                        else '界面演示不会连接相机。' if demo else UNAVAILABLE)
         self.error = ''
         self.camera = None
         self.preview = None
@@ -81,7 +85,8 @@ class Studio:
 
     def state(self):
         with self.lock:
-            return copy.deepcopy(dict(demo=self.demo, busy=self.busy, message=self.message,
+            return copy.deepcopy(dict(demo=self.demo, acceptance=self.acceptance,
+                                      write_enabled=self.acceptance, busy=self.busy, message=self.message,
                                       error=self.error, job=self.job, camera=self.camera,
                                       preview=self.preview, events=self.events, result=self.result))
 
@@ -121,7 +126,7 @@ class Studio:
                 return dict(message=str(self.data))
             if action not in ('read', 'preview', 'execute'):
                 raise ValueError('未知操作')
-            if not self.demo and action != 'read':
+            if not self.demo and not self.acceptance and action != 'read':
                 raise ValueError(UNAVAILABLE)
             if action == 'read':
                 self.preview = None
@@ -130,7 +135,10 @@ class Studio:
                     self.event('开始演示检查。' if self.demo else '正在读取相机，请保持连接；本次不修改配方。')
                     camera = self.device.read()
                     if not self.demo:
-                        camera = dict(camera, identity={k: camera[k] for k in ('model', 'firmware', 'region')}, compatible=False)
+                        camera = dict(camera, identity={k: camera[k] for k in ('model', 'firmware', 'region')},
+                                      compatible=self.acceptance and camera.get('compatible') is True)
+                        camera['can_install'] = camera['compatible'] and camera['installation'] == 'factory'
+                        camera['can_uninstall'] = camera['compatible'] and camera['installation'] == 'installed'
                     with self.lock:
                         self.camera = camera
                     self.event('演示：读取完成，没有访问 USB。' if self.demo else camera['message'])
@@ -142,6 +150,17 @@ class Studio:
                     raise ValueError('请选择安装或卸载')
                 if not self.camera or not self.camera['compatible']:
                     raise ValueError('请先连接并检查相机')
+                if self.acceptance:
+                    self.preview = None  # A rejected replacement preview invalidates the previous one.
+                    if not self.camera.get('can_' + operation):
+                        raise ValueError('当前状态不支持此操作；研究版不能作为原厂安装或本版本卸载。')
+                    try:
+                        details = self.device.preview(operation)
+                    except (RuntimeError, ValueError, OSError) as exc:
+                        raise ValueError(str(exc)) from exc
+                    self.preview = dict(details, token=secrets.token_urlsafe(24), operation=operation)
+                    self._expires = time.monotonic() + 600
+                    return dict(preview=copy.deepcopy(self.preview))
                 if operation == 'uninstall' and self.camera['installation'] == 'stock':
                     raise ValueError('当前没有本工具安装的组件')
                 install = operation == 'install'
@@ -161,6 +180,26 @@ class Studio:
             operation = p['operation']
             self.preview = None  # A preview cannot be executed twice.
             def execute():
+                if self.acceptance:
+                    # Do not reopen USB automatically after an uncertain outcome.
+                    # The workflow's fresh preimage check remains authoritative.
+                    with self.lock:
+                        self.camera = None
+                    result = (self.device.install() if operation == 'install' else self.device.uninstall())
+                    if not isinstance(result, dict) or result.get('ok') is not True:
+                        if not isinstance(result, dict):
+                            raise RuntimeError('安装器未返回有效结果；请保留记录，不要重复写入。')
+                        message = ('操作未完成，需要检查恢复记录。' if result.get('needs_recovery')
+                                   else '操作未完成；原值恢复结果请查看记录。')
+                        with self.lock:
+                            self.error = message + str(result.get('error', ''))
+                        self.event(message)
+                        return dict(result, message=message)
+                    message = ('安装数据和启动文件已读回核对；冷启动与实拍仍需单独验收。'
+                               if operation == 'install' else
+                               '卸载数据已读回核对，已恢复本次安装前原值；请再检查机内菜单。')
+                    self.event(message)
+                    return dict(result, message=message)
                 message = self.device.execute(operation)
                 with self.lock:
                     self.camera = self.device.read()
@@ -258,14 +297,17 @@ def main():
     p = argparse.ArgumentParser(description='Sony A7R III Native Looks — development preview')
     p.add_argument('--demo', action='store_true', help='Synthetic UI only; never connects USB')
     p.add_argument('--inspect', action='store_true', help='Development: fixed configuration inspection, writes disabled')
+    p.add_argument('--installer-acceptance', action='store_true',
+                   help='Explicit development acceptance: enable reviewed first-install and same-body uninstall')
     p.add_argument('--no-browser', action='store_true')
     p.add_argument('--port', type=int, default=0)
     p.add_argument('--data-dir', type=Path)
     args = p.parse_args()
     base = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'SonyA7R3NativeLooks'
-    if args.demo and args.inspect:
-        p.error('--demo and --inspect cannot be combined')
-    studio = Studio(args.data_dir or base / ('demo' if args.demo else 'development'), args.demo, args.inspect)
+    if sum((args.demo, args.inspect, args.installer_acceptance)) > 1:
+        p.error('--demo, --inspect and --installer-acceptance are mutually exclusive')
+    mode_dir = 'demo' if args.demo else 'installer-acceptance' if args.installer_acceptance else 'development'
+    studio = Studio(args.data_dir or base / mode_dir, args.demo, args.inspect, args.installer_acceptance)
     server = Server(studio, args.port)
     url = server.origin + '/#token=' + server.token
     print(url, flush=True)

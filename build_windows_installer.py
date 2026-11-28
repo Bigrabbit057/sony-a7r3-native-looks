@@ -1,7 +1,8 @@
-"""Build the Windows DEVICE CHECK acceptance package; not a released installer.
+"""Build DEVICE CHECK by default; --acceptance selects a separate dev installer.
 
-This module only reads build inputs. It never imports camera code, starts the app,
-enumerates USB, installs drivers, or downloads dependencies. Root runs the build.
+This module never imports camera code, enumerates USB, installs drivers, or
+downloads dependencies. It launches the frozen executable only in offline
+startup-check mode. Root runs the build.
 The immutable source snapshot bundled with the executable is its build input.
 """
 import argparse
@@ -18,12 +19,13 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 NAME = 'NativeLooksDeviceCheck'
+ACCEPTANCE_NAME = 'NativeLooksInstallerAcceptance'
 DEPENDENCIES = {'PyInstaller': '6.16.0', 'pyusb': '1.3.1', 'pycryptodomex': '3.24.1',
                 'altgraph': '0.17.5', 'packaging': '26.3', 'pefile': '2023.2.7',
                 'pywin32-ctypes': '0.2.3', 'pyinstaller-hooks-contrib': '2026.9',
                 'setuptools': '84.2.1'}
 MODULES = tuple('app camera_io capture first_install_plan frozen_smoke hardware_lock hardware '
-                'inspect_app install_workflow installer_device installer_transaction '
+                'inspect_app installer_acceptance_app install_workflow installer_device installer_transaction '
                 'memory_io native_templates persistence planning private_backup '
                 'runtime_deployment runtime_inputs runtime_package settings_transaction '
                 'ui_templates'.split())
@@ -38,7 +40,8 @@ VENDOR = ('__init__.py', 'read_session.py', 'pmca/__init__.py', 'pmca/util/__ini
           'SOURCE_FILES.json', 'LICENSE.txt')
 DOCUMENTS = ('README.md', 'LICENSE', 'ACKNOWLEDGEMENTS.md', 'THIRD_PARTY_NOTICES.md',
              'DEPENDENCIES.md', 'DEVELOPMENT.md', 'docs/FITTING.md', 'docs/INSTALLER.md',
-             'docs/RUNTIME_DEPLOYMENT.md', 'docs/VALIDATION.md', 'docs/WINDOWS_DEVICE_CHECK.md')
+             'docs/RUNTIME_DEPLOYMENT.md', 'docs/VALIDATION.md', 'docs/WINDOWS_DEVICE_CHECK.md',
+             'docs/WINDOWS_INSTALLER_ACCEPTANCE.md')
 PROJECT_LICENSES = (
     'THIRD_PARTY_LICENSES/look-package-3.0.3/LICENSE',
     'THIRD_PARTY_LICENSES/look-package-3.0.3/NOTICE.txt',
@@ -125,9 +128,10 @@ def dependency_licenses(distribution=importlib.metadata.distribution, base_prefi
     return result
 
 
-def build_command(source, out):
+def build_command(source, out, *, acceptance=False):
     cmd = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--windowed',
-           '--name', NAME, '--distpath', str(out / 'app'), '--workpath', str(out / 'work'),
+           '--name', ACCEPTANCE_NAME if acceptance else NAME,
+           '--distpath', str(out / 'app'), '--workpath', str(out / 'work'),
            '--specpath', str(out / 'work'), '--additional-hooks-dir', str(source / 'hooks'),
            '--exclude-module', 'Crypto', '--exclude-module', 'tkinter',
            '--hidden-import', 'usb.backend.libusb0',
@@ -136,7 +140,7 @@ def build_command(source, out):
            '--hidden-import', 'transport_vendor.pmca.usb.driver.generic.libusb']
     for name in resource_names():
         cmd += ['--add-data', str(source / name) + os.pathsep + str(Path(name).parent)]
-    return cmd + [str(source / 'inspect_app.py')]
+    return cmd + [str(source / ('installer_acceptance_app.py' if acceptance else 'inspect_app.py'))]
 
 
 def build_environment():
@@ -154,27 +158,49 @@ def create_destination(path):
     return path
 
 
-def receipt(archive, count):
-    return dict(kind='development-device-check', mode='inspect',
-                camera_accessed_by_build=False, real_installation_enabled=False,
+def receipt(archive, count, *, acceptance=False):
+    return dict(kind='development-installer-acceptance' if acceptance else 'development-device-check',
+                mode='installer-acceptance' if acceptance else 'inspect',
+                camera_accessed_by_build=False, real_installation_enabled=acceptance,
                 device_acceptance_complete=False, public_release=False,
-                executable=NAME + '.exe', zip_sha256=sha(archive), files=count)
+                executable=(ACCEPTANCE_NAME if acceptance else NAME) + '.exe',
+                zip_sha256=sha(archive), files=count)
 
 
-def run_frozen_smoke(executable, report):
+def run_frozen_smoke(executable, report, *, acceptance=False):
     """Execute the real frozen entry point, without any camera read action."""
     subprocess.run([str(executable), '--startup-smoke', str(report)], check=True,
                    timeout=30, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     result = json.loads(report.read_text('utf-8'))
     if not result.get('ok') or not result.get('frozen') or result.get('usb_calls') != 0:
         raise RuntimeError('Frozen startup smoke failed; package not finalized')
+    if result.get('real_installation_enabled') is not acceptance:
+        raise RuntimeError('Frozen executable mode differs from requested build')
     return result
+
+
+def write_archive(app, archive, app_name):
+    if app_name not in (NAME, ACCEPTANCE_NAME) or not (app / (app_name + '.exe')).is_file():
+        raise RuntimeError('Archive application name or executable differs')
+    with zipfile.ZipFile(archive, 'x', zipfile.ZIP_DEFLATED) as z:
+        for path in sorted(app.rglob('*')):
+            if path.is_file():
+                z.write(path, app_name + '/' + path.relative_to(app).as_posix())
+    with zipfile.ZipFile(archive, 'r') as z:
+        names = z.namelist()
+        if (not names or {name.split('/', 1)[0] for name in names} != {app_name}
+                or app_name + '/' + app_name + '.exe' not in names
+                or app_name + '/SHA256SUMS.json' not in names):
+            raise RuntimeError('Archive root or required files differ')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--acceptance', action='store_true',
+                        help='Explicit development installer acceptance build; never changes the default read-only build')
     args = parser.parse_args()
+    app_name = ACCEPTANCE_NAME if args.acceptance else NAME
     if sys.platform != 'win32' or platform.machine().lower() not in ('amd64', 'x86_64'):
         raise RuntimeError('Build requires Windows x64 Python')
     inputs = checked_inputs()
@@ -186,17 +212,18 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
     provenance = dict(schema='native-looks-device-check-build/1',
-        mode='inspect', real_installation_enabled=False, public_release=False,
+        mode='installer-acceptance' if args.acceptance else 'inspect',
+        real_installation_enabled=args.acceptance, public_release=False,
         python=sys.version, dependencies=DEPENDENCIES,
         source_sha256={name: sha(source / name) for name in sorted(inputs)},
         transport_provenance=json.loads((source / 'transport_vendor/SOURCE_FILES.json').read_text('utf-8')),
         note='Exact local source snapshot; unknown upstream commit is not inferred. No Sony firmware or device backups bundled.')
     (source / 'BUILD_PROVENANCE.json').write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8')
-    subprocess.run(build_command(source, out), cwd=source, env=build_environment(), check=True)
-    app = out / 'app' / NAME
-    if not (app / (NAME + '.exe')).is_file():
+    subprocess.run(build_command(source, out, acceptance=args.acceptance), cwd=source, env=build_environment(), check=True)
+    app = out / 'app' / app_name
+    if not (app / (app_name + '.exe')).is_file():
         raise RuntimeError('Expected executable missing')
-    smoke = run_frozen_smoke(app / (NAME + '.exe'), out / 'frozen-startup-smoke.json')
+    smoke = run_frozen_smoke(app / (app_name + '.exe'), out / 'frozen-startup-smoke.json', acceptance=args.acceptance)
     # USB backend must come from the user's existing driver installation.
     if any(p.name.lower() in ('libusb0.dll', 'libusb-1.0.dll') for p in app.rglob('*')):
         raise RuntimeError('Unexpected bundled USB driver DLL; package not finalized')
@@ -211,16 +238,15 @@ def main():
         shutil.copyfile(path, target)
     for name in ('LICENSE', 'THIRD_PARTY_NOTICES.md', 'ACKNOWLEDGEMENTS.md'):
         shutil.copyfile(source / name, app / name)
-    shutil.copyfile(source / 'docs/WINDOWS_DEVICE_CHECK.md', app / 'START-HERE.md')
+    guide = 'docs/WINDOWS_INSTALLER_ACCEPTANCE.md' if args.acceptance else 'docs/WINDOWS_DEVICE_CHECK.md'
+    shutil.copyfile(source / guide, app / 'START-HERE.md')
     shutil.copyfile(source / 'BUILD_PROVENANCE.json', app / 'BUILD_PROVENANCE.json')
     sums = {p.relative_to(app).as_posix(): sha(p) for p in sorted(app.rglob('*')) if p.is_file()}
     (app / 'SHA256SUMS.json').write_text(json.dumps(sums, indent=2) + '\n', encoding='utf-8')
-    archive = out / 'NativeLooks-Device-Check-Windows-x64.zip'
-    with zipfile.ZipFile(archive, 'x', zipfile.ZIP_DEFLATED) as z:
-        for path in sorted(app.rglob('*')):
-            if path.is_file():
-                z.write(path, NAME + '/' + path.relative_to(app).as_posix())
-    result = receipt(archive, len(sums))
+    archive = out / ('NativeLooks-Installer-Acceptance-Windows-x64.zip' if args.acceptance
+                     else 'NativeLooks-Device-Check-Windows-x64.zip')
+    write_archive(app, archive, app_name)
+    result = receipt(archive, len(sums), acceptance=args.acceptance)
     result['frozen_startup_smoke'] = smoke
     (out / 'build-result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))

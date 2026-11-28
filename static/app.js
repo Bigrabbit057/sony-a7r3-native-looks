@@ -42,15 +42,15 @@
     buttons.forEach(id => { $(id).disabled = busy; });
     const camera = state && state.camera;
     const compatible = camera && camera.compatible === true;
-    $("install-button").disabled = busy || !compatible;
-    $("uninstall-button").disabled = busy || !compatible || !camera.installation || ["stock", "none", "not-installed"].includes(camera.installation);
+    $("install-button").disabled = busy || !compatible || (state.acceptance && !camera.can_install);
+    $("uninstall-button").disabled = busy || !compatible || (state.acceptance && !camera.can_uninstall) || !camera.installation || ["stock", "none", "not-installed", "factory"].includes(camera.installation);
     $("execute-button").disabled = !canExecute();
     $("preview-ack").disabled = busy;
     $("preview-phrase").disabled = busy;
     $("status-dot").classList.toggle("busy", !stopped && (pending || Boolean(state && state.busy)));
     const demo = Boolean(state && state.demo);
     $("read-button").textContent = demo ? (state && state.camera ? "重新演示检查" : "演示连接检查") : (state && state.camera ? "重新检查" : "连接并检查");
-    $("install-button").textContent = demo ? "演示安装 / 修复" : "安装 / 修复";
+    $("install-button").textContent = demo ? "演示安装 / 修复" : "安装 CC / RVP";
     $("uninstall-button").textContent = demo ? "演示卸载" : "卸载";
   }
 
@@ -91,9 +91,15 @@
 
   function render(value) {
     state = value;
+    text("development-title", value.acceptance ? "安装与恢复 · 开发验收模式" : "Windows 安装功能尚未交付");
+    text("development-description", value.acceptance
+      ? "此入口可真实写入相机，仅用于受控验收，尚未作为公开安装器交付。首次安装仅接受原厂状态；卸载必须使用本机成功安装备份。读回通过不等于冷启动或实拍验收通过。"
+      : "当前模式不开放真实安装与卸载。参考机已验证双槽与冷启动重建；公开版首次安装、旧版迁移和卸载仍待验收。演示模式不会连接相机。");
     $("demo-badge").hidden = !value.demo;
     notice("error", value.error);
     notice("result", value.result && value.result.message);
+    $("result").classList.toggle("error", Boolean(value.result && value.result.ok === false));
+    $("result").classList.toggle("success", !(value.result && value.result.ok === false));
     text("status-message", value.message || "准备就绪。点击“连接并检查”读取相机。");
     const camera = value.camera;
     $("camera-empty").hidden = Boolean(camera);
