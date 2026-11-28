@@ -194,7 +194,7 @@ rc=$?
 echo "exit $rc" >"$W/result" || exit 27
 # Only this run's successful reconstruction can emit feedback. TARGET no-op
 # returns already-complete and stays silent. Sound errors do not change rc.
-if [ "$rc" = 0 ] && file_ok "$W/run/status" 9 c514939fdd61df26b103925a5122b356 && file_ok "$W/run/complete.bin" 9054 42d400832f34fd16798de25ce748127c; then
+if [ "$rc" = 0 ] && file_ok "$W/run/status" 9 c514939fdd61df26b103925a5122b356 && file_ok "$W/run/complete.bin" 9054 c38bce5c285625576f4e6da6bfcf5814; then
  (
 # Stock focus tone, three requests maximum. Called only after verified restore.
 # Respects the user's Audio Signals setting; never changes it.

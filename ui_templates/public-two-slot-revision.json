@@ -6,7 +6,7 @@
   "new_restore34_sha256": "a81b4d12eb4bac37354f6f3c01644ce673545420aa561ddbe8f25afbdd71b7fe",
   "target9054_sha256": "8a5de8e10e7cb2764b7a20ac94a5f627453e1c49f87d2f68ba56393b1a72aad2",
   "target9054_md5": "c38bce5c285625576f4e6da6bfcf5814",
-  "runtime_manifest_sha256": "79a65134d101a8d1bd8330be17eb418bea81401c6067f683cd7a627efe6d4dc5",
+  "runtime_manifest_sha256": "fa9b1ea8b7f90f23c9f5257c7026700de21b0ac3be1f4f4999e6304a97651d70",
   "changed_runtime_files": [
     "apply-34.elf",
     "runner.sh",

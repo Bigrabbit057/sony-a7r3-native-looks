@@ -12,7 +12,7 @@ import native_templates
 import ui_templates
 
 ROOT = Path(__file__).resolve().parent / 'runtime'
-MANIFEST_SHA256 = '79a65134d101a8d1bd8330be17eb418bea81401c6067f683cd7a627efe6d4dc5'
+MANIFEST_SHA256 = 'fa9b1ea8b7f90f23c9f5257c7026700de21b0ac3be1f4f4999e6304a97651d70'
 STATIC = ('worker.sh', 'runner.sh', 'bridge.sh', 'settings.expected', 'enabled.template', 'launch.elf')
 NATIVE = ('apply', 'restore')
 UI = tuple(f'{kind}-{i}' for kind in ('apply', 'read') for i in range(31, 36))

@@ -61,7 +61,7 @@
     },
     "worker.sh": {
       "size": 11058,
-      "sha256": "4d4aea5f2f849ba7da8ff0ecbe50dfa1595160f668e615ad6cfbb4714e904247"
+      "sha256": "677ff9a4370b15fba23d170d5d179987959fc832aeb760d353e2f9a1faba57fa"
     },
     "enabled.template": {
       "size": 32,
@@ -69,7 +69,7 @@
     },
     "bridge.sh": {
       "size": 702,
-      "sha256": "f6018709ec4687acf289896238e70b0bb02b80981d177da77ecf938a7a524597"
+      "sha256": "908ff8c6cf02339b4ad1f3ee577509d5f759b6e328e81c040ff5e718ef8073fa"
     },
     "launch.elf": {
       "size": 764,
