@@ -4,6 +4,8 @@ The enclosing transaction supplies exact ranges and owns the journal and live
 context checks. UI executable bytes are always produced by pinned templates.
 No user-provided address or code is accepted through the desktop interface.
 """
+import hashlib
+import os
 import struct
 import uuid
 
@@ -63,12 +65,14 @@ class UIIO:
         self.path = path
         self.inputs = inputs
         self.record = record
-        self.directory = '/tmp_bt/r3-native-installer-' + uuid.uuid4().hex
+        self.instance_id = uuid.uuid4().hex
+        self.directory = '/tmp_bt/r3-native-installer-' + self.instance_id
         self.created = False
         self.staged = {}
         self.outputs = {}
         self.uncertain = False
         self.seq = 0
+        self.pending_output = None
         self.regions = {}
         for step in range(31, 36):
             spec = ui_templates.template_info('read-' + str(step))
@@ -78,8 +82,43 @@ class UIIO:
         item = self.inputs[name]
         return ui_templates.fill(name, item['before'], item['after'])
 
+    def _mark_uncertain(self, exc, helper):
+        self.uncertain = True
+        try:
+            self.record('ui_uncertain', dict(helper=helper, directory=self.directory,
+                                            output=self.pending_output))
+        except BaseException as journal_error:
+            if hasattr(exc, 'add_note'):
+                exc.add_note('UI uncertainty journal also failed: ' + repr(journal_error))
+
+    def _save_frame(self, raw):
+        require(type(raw) is bytes, 'UI frame is not bytes')
+        path = self.path / f'ui-frame-{self.instance_id}-{self.seq}.bin'
+        # Independent UIIO instances share the session folder. Never overwrite
+        # another instance/earlier frame, and keep the remote receipt until this
+        # exact local copy has been flushed, fsynced and read back.
+        with path.open('xb') as file:
+            require(file.write(raw) == len(raw), 'Short local UI frame write')
+            file.flush()
+            os.fsync(file.fileno())
+        require(path.read_bytes() == raw, 'Local UI frame readback differs')
+        self.record('ui_frame_saved', dict(output=self.pending_output, local_file=path.name,
+                                          bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
+
+    def _release_frame(self, raw):
+        output = self.pending_output
+        require(output is not None and self.outputs.get(output) == raw, 'UI receipt ownership differs')
+        self.record('ui_frame_cleanup_intent', dict(output=output))
+        # Terminal.delete verifies exact contents and confirms absence. Release
+        # only after _decode succeeded; failed/malformed receipts stay in place.
+        self.t.delete(output, raw)
+        del self.outputs[output]
+        self.pending_output = None
+        self.record('ui_frame_released', dict(output=output))
+
     def _run(self, name):
         require(not self.uncertain, 'Earlier UI result uncertain; preserve the session')
+        require(self.pending_output is None, 'Previous UI receipt has not been decoded and released')
         body = self._body(name)
         filename = self.directory + '/' + name + '.elf'
         try:
@@ -94,15 +133,15 @@ class UIIO:
             require(self.staged[filename] == body, 'Staged helper changed')
             self.seq += 1
             output = self.directory + '/result-' + str(self.seq) + '.bin'
+            self.pending_output = output
             self.record('ui_run_intent', dict(helper=name, output=output))
             self.t.command('ui-run', f'{filename} >{output} && echo R3_UI_RETURNED', 'R3_UI_RETURNED')
             raw = self.t.read(output)
             self.outputs[output] = raw
-            (self.path / ('ui-frame-' + str(self.seq) + '.bin')).write_bytes(raw)
+            self._save_frame(raw)
             return raw
-        except BaseException:
-            self.uncertain = True
-            self.record('ui_uncertain', dict(helper=name, directory=self.directory))
+        except BaseException as exc:
+            self._mark_uncertain(exc, name)
             raise
 
     @staticmethod
@@ -123,9 +162,11 @@ class UIIO:
         require((address, size) in self.regions, 'UI range outside reviewed template set')
         raw = self._run('read-' + str(self.regions[(address, size)]))
         try:
-            return self._decode(raw, address, size)
-        except BaseException:
-            self.uncertain = True
+            result = self._decode(raw, address, size)
+            self._release_frame(raw)
+            return result
+        except BaseException as exc:
+            self._mark_uncertain(exc, 'read-' + str(self.regions[(address, size)]))
             raise
 
     def write(self, address, before, after):
@@ -140,8 +181,9 @@ class UIIO:
         raw = self._run(matches[0])
         try:
             self._decode(raw, address, len(before), before, after)
-        except BaseException:
-            self.uncertain = True
+            self._release_frame(raw)
+        except BaseException as exc:
+            self._mark_uncertain(exc, matches[0])
             raise
         self.record('ui_write_verified', dict(helper=matches[0]))
 
@@ -149,9 +191,15 @@ class UIIO:
         require(not self.uncertain, 'Uncertain helper state; keep owned temporary files for inspection')
         if not self.created:
             return
-        for path, raw in self.outputs.items():
-            self.t.delete(path, raw)
-        for path, body in self.staged.items():
-            self.t.delete(path, body)
-        self.t.command('ui-clean', f'/bin/busybox rmdir {self.directory} && echo R3_UI_CLEAN', 'R3_UI_CLEAN')
-        self.record('ui_cleaned', dict(directory=self.directory))
+        try:
+            require(not self.outputs and self.pending_output is None,
+                    'Uncollected UI receipts must be preserved')
+            for path, body in list(self.staged.items()):
+                self.t.delete(path, body)
+                del self.staged[path]
+            self.t.command('ui-clean', f'/bin/busybox rmdir {self.directory} && echo R3_UI_CLEAN', 'R3_UI_CLEAN')
+            self.created = False
+            self.record('ui_cleaned', dict(directory=self.directory))
+        except BaseException as exc:
+            self._mark_uncertain(exc, 'cleanup')
+            raise
