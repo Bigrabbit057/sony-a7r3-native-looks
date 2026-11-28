@@ -2,7 +2,7 @@
 
 为 Sony A7R III 的创意风格自定义槽装入固定 CC、RVP 配方，并在冷启动后重建配方运行状态。
 
-**当前是发布准备中的源码，Windows 安装功能尚未交付。请不要把界面演示当成可用安装器。** 本仓库不会附带整份相机固件或研究机备份。参考机上的双槽、冷启动重建、完成提示已经实测；公开版首次安装、旧版迁移和卸载仍需独立验收。
+**当前是发布准备中的源码，Windows 安装器尚未完成公开交付验收。** 界面演示、只读检查和可写的开发验收入口是不同用途；请不要把启动测试通过当成安装成功。本仓库不会附带整份相机固件或研究机备份。参考机上的研究版双槽、冷启动重建、完成提示已经实测；公开事务首次安装和卸载仍待验收，首版不提供旧版迁移。
 
 ## 首版范围
 
@@ -28,6 +28,8 @@
 - [拟合方法与新增配方流程](docs/FITTING.md)
 - [来源与鸣谢](ACKNOWLEDGEMENTS.md)
 - [Windows 安装器实现状态](docs/INSTALLER.md)
+- [Windows 只读检查](docs/WINDOWS_DEVICE_CHECK.md)
+- [开发者受控安装验收入口](docs/WINDOWS_INSTALLER_ACCEPTANCE.md)
 
 离线界面演示：
 
@@ -35,11 +37,11 @@
 python app.py --demo
 ```
 
-演示不会导入 USB 驱动或访问相机。真实写入流程在公开安装事务验证完成前保持禁用。
+演示不会导入 USB 驱动或访问相机。默认源码入口与 `--inspect` 保持只读；独立的 `--installer-acceptance` 入口明确启用开发验收写入，不是对外可用性的承诺。
 
-源码模式不带 `--demo` 时可以显式点击读取机身身份；这一路径尚待实机验证，也不代表配方状态核对通过。构建出的 Preview.exe 仍固定为纯演示。
+源码模式不带模式参数时可以显式点击读取机身身份；单纯身份读取不代表配方状态核对通过。`NativeLooksPreview.exe` 固定为纯演示。
 
-开发用 `NativeLooksDeviceCheck.exe` 已通过参考机完整只读检查（[说明](docs/WINDOWS_DEVICE_CHECK.md)），但写入仍禁用；它不是对外发布的安装器。安装与卸载代码正在独立验收。
+开发用 `NativeLooksDeviceCheck.exe` 已通过参考机完整只读检查，但写入仍禁用；它不是对外发布的安装器。另行构建的 `NativeLooksInstallerAcceptance.exe` 已接通严格原厂首装与同机记录卸载，v2 包通过无设备启动检查，实机安装与卸载仍待完成。版本和范围见 [验证记录](docs/VALIDATION.md)。
 
 ## 许可
 

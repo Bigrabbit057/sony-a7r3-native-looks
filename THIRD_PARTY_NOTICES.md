@@ -12,7 +12,7 @@ The newer A7C II simulator used during research is separately licensed PolyForm 
 
 The previous Sony A7R III Creative Studio application is GPL-3.0-only. Modules reused from it must retain source and attribution. Recipe Lab is GPLv3; its old recipe database and AWB follower are not part of this project's fixed CC/RVP product.
 
-The identity-only USB source in `transport_vendor/` uses ma1co's Sony-PMCA-RE under its MIT license. Its license and per-file provenance are included there; [DEPENDENCIES.md](DEPENDENCIES.md) records the local changes. The Windows UI preview excludes this adapter. A future real-device binary release must also include notices for its actual runtime dependencies.
+The bounded USB identity/session source in `transport_vendor/` uses ma1co's Sony-PMCA-RE under its MIT license. Its license and per-file provenance are included there; [DEPENDENCIES.md](DEPENDENCIES.md) records the local changes. The Windows UI preview excludes this adapter. Device-check and installer-acceptance builds include full notices for their actual runtime dependencies; those notices must be retained in any later release.
 
 The SHA-1 implementation in `transport_vendor/pmca/usb/crypto.py` also identifies AJ Alt's python-sha1 as its source. Its complete MIT license and upstream attribution are retained in `THIRD_PARTY_LICENSES/python-sha1/`.
 
