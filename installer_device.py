@@ -49,7 +49,22 @@ class Device:
             from installer_transaction import rebind_for_restore
             self._backup = self._find_backup(self._snapshot['fingerprint'])
             saved, _, _ = load(self._backup, self._snapshot['fingerprint'])
-            rebind_for_restore(saved, self._snapshot, self._snapshot)
+            try:
+                rebind_for_restore(saved, self._snapshot, self._snapshot)
+            except first_install_plan.InstallPlanError as exc:
+                preparation_errors = {
+                    'requires direct Standard zero, sRGB and PP off',
+                    'first install requires photo M',
+                    'source is not native Standard/sRGB/zero',
+                }
+                if str(exc) not in preparation_errors:
+                    raise
+                raise RuntimeError(
+                    '尚未开始卸载。请先拔掉 USB，将相机切到上方原厂“标准”'
+                    '（不是自定义槽 CC/RVP），对比度、饱和度、锐度均为 0；'
+                    '使用照片 M 挡、sRGB，关闭 PP。重新接回海量存储后，'
+                    '先点“重新检查”，再点“卸载”。'
+                ) from exc
             return dict(title='卸载 CC 与 RVP', changes=[
                 '停用本版本自动重建', '按本机备份恢复原厂颜色数据、路由和槽 1/2 设置',
                 '恢复安装前启动文件，保留当前曝光、白平衡等其他设置'],

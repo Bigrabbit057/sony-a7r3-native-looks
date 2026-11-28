@@ -80,6 +80,10 @@
       <div class="dialog-actions"><button id="cancel-preview" class="button subtle" type="button">暂不操作</button><button id="execute-button" class="button primary" type="submit" disabled>确认并开始</button></div>
     </form>
   </dialog>
+  <dialog id="action-error-dialog" aria-labelledby="action-error-title" aria-describedby="action-error-message">
+    <div class="dialog-header"><h2 id="action-error-title">暂时无法继续</h2><p id="action-error-message"></p></div>
+    <div class="dialog-actions"><button id="dismiss-action-error" class="button primary" type="button">知道了</button></div>
+  </dialog>
   <script src="/app.js" defer></script>
 </body>
 </html>

@@ -164,6 +164,12 @@
       }
     } catch (error) {
       notice($("preview-dialog").open ? "preview-error" : "error", error.message || "操作未完成，请查看本机记录。");
+      if (action === "preview") {
+        text("action-error-title", payload.operation === "uninstall" ? "暂时无法卸载" : "暂时无法安装");
+        text("action-error-message", error.message || "无法完成操作预检，请查看本机记录。");
+        if (!$("action-error-dialog").open) $("action-error-dialog").showModal();
+        $("dismiss-action-error").focus();
+      }
     } finally { pending = false; updateButtons(); }
   }
 
@@ -173,6 +179,7 @@
   $("logs-button").addEventListener("click", () => act("open_logs"));
   $("exit-button").addEventListener("click", () => act("shutdown"));
   $("cancel-preview").addEventListener("click", () => $("preview-dialog").close());
+  $("dismiss-action-error").addEventListener("click", () => $("action-error-dialog").close());
   $("preview-dialog").addEventListener("cancel", event => { if (pending || (state && state.busy)) event.preventDefault(); });
   $("preview-ack").addEventListener("change", updateButtons);
   $("preview-phrase").addEventListener("input", updateButtons);
