@@ -8,6 +8,8 @@
 
 首次连接前必须设置：**USB 海量存储、照片 M 挡、上方原厂 Standard / 标准、对比度/饱和度/锐度均为 0、sRGB、PP 关闭**。设置不符不能部署。解压整个 ZIP 后运行 `NativeLooksInstallerAcceptance.exe`；需要现有可用的 libusb-win32/libusb0 驱动。本包不自动安装驱动。
 
+**USB 驱动注意：两个设备身份都需要使用 libusb-win32。** 海量存储时通常为 `054C:0BEF`（A7R3），程序进入诊断模式后为 `054C:0336`（SonyUSB）。只给前一个安装驱动不代表后一个也已就绪；当前版本不使用 WinUSB。[查看双设备身份驱动说明](docs/USB_DRIVER.md)。
+
 安装涉及同机备份和逐项核对，参考机整轮约 25 分钟。请保留 `%LOCALAPPDATA%\SonyA7R3NativeLooks\installer-acceptance` 下的完整记录；不要公开上传其中的机身备份。首版不支持旧 Recipe Lab 或研究版覆盖迁移，也不附带整份相机固件或个人备份。
 
 ## 首版范围
