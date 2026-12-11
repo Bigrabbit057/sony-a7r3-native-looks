@@ -12,3 +12,7 @@ runtime_inputs_manifest.json -text
 support/property-sizes.json -text
 *.template binary
 *.elf binary
+c3-menu/src/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+c3-menu/recipes/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+c3-menu/reference/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+c3-menu/src/backend/gamma_hooks.c whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

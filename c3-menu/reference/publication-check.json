@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "camera_accessed": false,
+  "rebuild_matches_accepted_loadable_sections": {
+    "backend.ko": true,
+    "control.elf": true,
+    "ui.so": true,
+    "load.elf": true,
+    "launch.elf": true,
+    "recipes.bin": true
+  },
+  "public_unit_tests_passed": 5,
+  "regenerated_startup_flow_cases_passed": 15,
+  "compiler": "arm-none-eabi-gcc.exe (GNU Tools for ARM Embedded Processors) 4.8.3 20140228 (release) [ARM/embedded-4_8-branch revision 208322]",
+  "note": "This is an offline publication check; original camera acceptance is recorded separately."
+}

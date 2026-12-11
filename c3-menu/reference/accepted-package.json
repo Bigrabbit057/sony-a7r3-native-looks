@@ -1,0 +1,57 @@
+{
+  "files": {
+    "ui.so": {
+      "size": 17802,
+      "sha256": "9b91a880bf63031ef1874ec219849b329d2936991a2557f26d9329f0bc2c082a",
+      "md5": "c4ba7c9708492b2001af8a25cdabfd8e"
+    },
+    "load.elf": {
+      "size": 17800,
+      "sha256": "ba376db62e31264640d4767d8546f82bad1e6d933abfce81885ba20cecaed3b4",
+      "md5": "75f76e4da10059b095e274e75b1896e6"
+    },
+    "legacy-cs.sh": {
+      "size": 702,
+      "sha256": "908ff8c6cf02339b4ad1f3ee577509d5f759b6e328e81c040ff5e718ef8073fa",
+      "md5": "3fec12e816a93584d3bacc5c6894da4a"
+    },
+    "enabled.template": {
+      "size": 23,
+      "sha256": "1182507379d389714e9c661dc516e7a90e5b06a5fdbbbc908b5e4569db378804",
+      "md5": "7c06ecd530f398251ac8aa3a512c99e3"
+    },
+    "launch.elf": {
+      "size": 1120,
+      "sha256": "06368201ed2fdf5a43414563888de97a038d0df921c80c476358071be0f877e6",
+      "md5": "04aa6f7addd5bba176106456c0c100a5"
+    },
+    "worker.sh": {
+      "size": 5218,
+      "sha256": "0a10532e5d673dc5b13831b2fae2e713983daec82dc0261ac580d606f036eb9e",
+      "md5": "9078914e735fe060177cd934ec3df71b"
+    },
+    "bridge.sh": {
+      "size": 845,
+      "sha256": "9a1d114224aed2a0cfcca388d5b7c727db67b8dab7c389771994a57bb962ffe6",
+      "md5": "55fa4b642a17289566468a43ac086fd8"
+    },
+    "backend.ko": {
+      "size": 14072,
+      "sha256": "d18d28c52db5646d8ea7dce3bd502b8580e8bd8bcd009eb63c2c1b5d82e601a0",
+      "md5": "9fccc9ee261d8d1dd71a5df06b5f6ff2"
+    },
+    "control.elf": {
+      "size": 2139,
+      "sha256": "7682f1b3a23ba3d25b71fb517f72cfd28e258b77f59a4e73c263dd409b536a8b",
+      "md5": "ab35ae2acd0d9a843b1f6d4a8ae99f85"
+    },
+    "recipes.bin": {
+      "size": 12336,
+      "sha256": "0ae1670a9c9327b7436ed006a04917949954b95f0b8e359b72304a4263b99c42",
+      "md5": "279e0ea90cc4b49d43b3d77d661ddf0c"
+    }
+  },
+  "directory": "/setting/r3-five-boot-20261211",
+  "ram": "/tmp_bt/r3ui-five-boot",
+  "activation_path": "/setting/cs"
+}

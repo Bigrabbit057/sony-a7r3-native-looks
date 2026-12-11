@@ -6,6 +6,14 @@ The application source is licensed GPL-3.0-only. File-level provenance and third
 
 The fixed CC/RVP fits use selected targets from `A7C2-Looks-and-DCP-3.0.3.zip`. Its MIT statements, original license and attribution are retained in `THIRD_PARTY_LICENSES/look-package-3.0.3/`. The fitted values and source hashes are recorded in `recipes/`.
 
+The C3 five-look source preview extends these fixed targets with NC, GR Positive Film and GR Vivid from the same archive. The adapted matrix/grid/Gamma records, archive/member hashes and packed camera ordering are under `c3-menu/recipes/`. They are not official camera-manufacturer simulations. The user's private authored recipe and photographs are excluded.
+
+## C3 imaging backend
+
+`c3-menu/src/backend/` is a GPL-3.0 derivative of Kevin2651486613/a7r3-ram-extension-menu, commit `8f75bc120140f178d30312e22bb16bdc159db542`. Its license is retained in `THIRD_PARTY_LICENSES/a7r3-ram-extension-menu/LICENSE`. Changes include the five-look receiver, the Standard/PASM/PP gate, absolute matrix restoration and the existing C3 selection protocol. Boot and UI sources are published alongside this derivative. Complete firmware/configuration pin dumps are excluded; only metadata/hashes are public.
+
+Offline source builds use pyelftools (public domain) and, for the optional loader, Keystone Engine (GPLv2). These Python packages and the GNU ARM compiler are developer-installed dependencies, not bundled binaries. Their licenses do not change the license of the project source.
+
 The newer A7C II simulator used during research is separately licensed PolyForm Noncommercial 1.0.0 and is **not bundled**. See [acknowledgements](ACKNOWLEDGEMENTS.md) for the pinned version. No license on the simulator is silently reassigned to GPL here.
 
 ## Application lineage

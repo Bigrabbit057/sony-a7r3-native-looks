@@ -1,0 +1,349 @@
+{
+  "binding": {
+    "base": 96980992,
+    "tid": 392,
+    "cookie": 638321672,
+    "path": "/tmp_bt/r3ui-five-boot/ui.so",
+    "poll": 70589161,
+    "dlopen": 68058057,
+    "dlsym": 68058209,
+    "callback": 356900485
+  },
+  "definitions": {
+    "BASE": 96980992,
+    "CAVE": 115482328,
+    "GOT": 115965676,
+    "POLL": 70589161,
+    "CALLBACK": 356900485,
+    "NAV_CALLBACK": 356900037,
+    "COOKIE": 638321672,
+    "CONTROL": 18952,
+    "LIFECYCLE": 19080
+  },
+  "maps": [
+    {
+      "start": 68055040,
+      "end": 68067328,
+      "permissions": "r-xp",
+      "offset": 0,
+      "path": "/lib/libdl-2.11.2.so"
+    },
+    {
+      "start": 68067328,
+      "end": 68096000,
+      "permissions": "---p",
+      "offset": 12288,
+      "path": "/lib/libdl-2.11.2.so"
+    },
+    {
+      "start": 68096000,
+      "end": 68100096,
+      "permissions": "r--p",
+      "offset": 8192,
+      "path": "/lib/libdl-2.11.2.so"
+    },
+    {
+      "start": 68100096,
+      "end": 68104192,
+      "permissions": "rw-p",
+      "offset": 12288,
+      "path": "/lib/libdl-2.11.2.so"
+    },
+    {
+      "start": 69959680,
+      "end": 70930432,
+      "permissions": "r-xp",
+      "offset": 0,
+      "path": "/lib/libc-2.11.2.so"
+    },
+    {
+      "start": 70930432,
+      "end": 70959104,
+      "permissions": "---p",
+      "offset": 970752,
+      "path": "/lib/libc-2.11.2.so"
+    },
+    {
+      "start": 70959104,
+      "end": 70967296,
+      "permissions": "r--p",
+      "offset": 966656,
+      "path": "/lib/libc-2.11.2.so"
+    },
+    {
+      "start": 70967296,
+      "end": 70971392,
+      "permissions": "rw-p",
+      "offset": 974848,
+      "path": "/lib/libc-2.11.2.so"
+    },
+    {
+      "start": 96980992,
+      "end": 115482624,
+      "permissions": "r-xp",
+      "offset": 0,
+      "path": "/usr/lib/libObj.so"
+    },
+    {
+      "start": 115482624,
+      "end": 115515392,
+      "permissions": "---p",
+      "offset": 18501632,
+      "path": "/usr/lib/libObj.so"
+    },
+    {
+      "start": 115515392,
+      "end": 116498432,
+      "permissions": "rw-p",
+      "offset": 18501632,
+      "path": "/usr/lib/libObj.so"
+    },
+    {
+      "start": 354246656,
+      "end": 362844160,
+      "permissions": "r-xp",
+      "offset": 0,
+      "path": "/usr/lib/viewUnified2.so"
+    },
+    {
+      "start": 362844160,
+      "end": 362872832,
+      "permissions": "---p",
+      "offset": 8597504,
+      "path": "/usr/lib/viewUnified2.so"
+    },
+    {
+      "start": 362872832,
+      "end": 365031424,
+      "permissions": "rw-p",
+      "offset": 8593408,
+      "path": "/usr/lib/viewUnified2.so"
+    }
+  ],
+  "pins": [
+    {
+      "name": "copy_to_user_page",
+      "address": 1144856,
+      "size": 128,
+      "physical": true,
+      "sha256": "d7dbe76b82146dcc417b85baa4619d29bdd1ddd167a704949c13b0446de3b2fe",
+      "file": "pin-00.bin"
+    },
+    {
+      "name": "v7_coherent_kern_range",
+      "address": 1154372,
+      "size": 112,
+      "physical": true,
+      "sha256": "cc5964b577e315ee15a453bc16959bf1ee250ef81ee79d1c4e67a2ae3ceb5a3d",
+      "file": "pin-01.bin"
+    },
+    {
+      "name": "cache-function",
+      "address": 4928116,
+      "size": 4,
+      "physical": true,
+      "sha256": "23806ea718cd8a1a257e3dddfe3f76acd96aaf68d95cadbe0de756b8a2c61250",
+      "file": "pin-02.bin"
+    },
+    {
+      "name": "config",
+      "address": 73550238,
+      "size": 4608,
+      "physical": true,
+      "sha256": "1442d495ec7344d5085bd48de23ac8e748e6bcfdbf1d7d2e8205a24194c258d3",
+      "file": "pin-03.bin"
+    },
+    {
+      "name": "table0",
+      "address": 73783983,
+      "size": 1215,
+      "physical": true,
+      "sha256": "0c4fe4b018e3c406b9647adbb4f4d5e53f76cde1de55876382f94095a8211127",
+      "file": "pin-04.bin"
+    },
+    {
+      "name": "table1",
+      "address": 73785315,
+      "size": 1215,
+      "physical": true,
+      "sha256": "036bffdf3bc64a224d3da6a9d3bd271b44924234929b4fec3ab4db9b046142ed",
+      "file": "pin-05.bin"
+    },
+    {
+      "name": "table2",
+      "address": 73787011,
+      "size": 1215,
+      "physical": true,
+      "sha256": "18972fb496dba656df85555a6ed4be8d73699d21b6f501686a8d690a4dcd9e27",
+      "file": "pin-06.bin"
+    },
+    {
+      "name": "gamma-normal-map-pointer",
+      "address": 74639816,
+      "size": 4,
+      "physical": true,
+      "sha256": "fa6d6802b5ed07ee9430ab293be39c4a507c9c495dce96bbcfaee600511ddb1a",
+      "file": "pin-07.bin"
+    },
+    {
+      "name": "gamma-normal-map",
+      "address": 66514624,
+      "size": 6,
+      "physical": true,
+      "sha256": "9c72cf23f21f5e78952ce21c73af24b88202c52334e3cf92e28dae090675609f",
+      "file": "pin-08.bin"
+    },
+    {
+      "name": "gamma-creative-map-pointer",
+      "address": 74645700,
+      "size": 4,
+      "physical": true,
+      "sha256": "f0f59b69d72d8b27e55fbe6ddecfc6ed25188fd605ff987c3471b5531364996e",
+      "file": "pin-09.bin"
+    },
+    {
+      "name": "gamma-creative-map",
+      "address": 66514578,
+      "size": 30,
+      "physical": true,
+      "sha256": "16bc4c3812c6b4833f83b38fb53bf5a12a4d92e710d1928b7daaea9371aee85b",
+      "file": "pin-10.bin"
+    },
+    {
+      "name": "restore-fixed-selector-helper",
+      "address": 61647160,
+      "size": 76,
+      "physical": true,
+      "sha256": "a699ae1a90e716f0ba3dff1cf5d5967aa76f1c9efe4299580b7680419e2c34e4",
+      "file": "pin-11.bin"
+    },
+    {
+      "name": "land-auxiliary-helper",
+      "address": 61650180,
+      "size": 188,
+      "physical": true,
+      "sha256": "a5cfb211b09ea3981934115a647cd2c52bef0656bd20f2c0a7656aea0349a544",
+      "file": "pin-12.bin"
+    },
+    {
+      "name": "selector-branches",
+      "address": 61652518,
+      "size": 90,
+      "physical": true,
+      "sha256": "53788f1659342cd516d7a1693481d193353d7889b11a5789d80765c6a7e3adc3",
+      "file": "pin-13.bin"
+    },
+    {
+      "name": "style-dispatch-table",
+      "address": 61652396,
+      "size": 54,
+      "physical": true,
+      "sha256": "02a4c42b2b3f8412a0c01af8ba5fb2bd5cb46e14b80bcf9531a7eabf86ef434b",
+      "file": "pin-14.bin"
+    },
+    {
+      "name": "style-multi",
+      "address": 358510904,
+      "size": 664,
+      "physical": false,
+      "sha256": "2a1cd3f57be6be7a5f284d3b767aa7b08cfd36e73e46572b9fcd49025e906267",
+      "file": "pin-15.bin"
+    },
+    {
+      "name": "style-helper",
+      "address": 358520680,
+      "size": 102,
+      "physical": false,
+      "sha256": "2f91625573589b4c55ba7673cb39751a62b88656a28e269c1145209cc98a254e",
+      "file": "pin-16.bin"
+    },
+    {
+      "name": "navigation-callback",
+      "address": 356900036,
+      "size": 448,
+      "physical": false,
+      "sha256": "a6091161595601ecc08ab0d86cdc3f7d7115df6c499f460309dd0dbd5efc50f9",
+      "file": "pin-17.bin"
+    },
+    {
+      "name": "style-properties",
+      "address": 361828716,
+      "size": 256,
+      "physical": false,
+      "sha256": "3541399e2aff3724e5d3738dbafc9dc75371d22464f3ecf6b3b467f3dde3b7bb",
+      "file": "pin-18.bin"
+    },
+    {
+      "name": "slot-properties",
+      "address": 361829384,
+      "size": 28,
+      "physical": false,
+      "sha256": "be160a73d47d9f499afcc511d0cac30c459c1b8e4041191a84db43d094a20254",
+      "file": "pin-19.bin"
+    },
+    {
+      "name": "backup-0x4062d0",
+      "address": 101200592,
+      "size": 124,
+      "physical": false,
+      "sha256": "77d40e8fd7009b21992377c7d2beb858c3ebdb244bc4192e8df3b38b724fc4ec",
+      "file": "pin-20.bin"
+    },
+    {
+      "name": "backup-0x405c80",
+      "address": 101198976,
+      "size": 28,
+      "physical": false,
+      "sha256": "5def80b497d8d041586a9481fb2469213443a3c1bdc84abf0740b273358a0084",
+      "file": "pin-21.bin"
+    },
+    {
+      "name": "backup-0xddc694",
+      "address": 111515284,
+      "size": 16,
+      "physical": false,
+      "sha256": "63760768c8cbc4e348b2562890be7a3f3449afde0b938232d8df6afe75fbda2d",
+      "file": "pin-22.bin"
+    },
+    {
+      "name": "input-callback",
+      "address": 356900484,
+      "size": 64,
+      "physical": false,
+      "sha256": "9eea1ab0d64da851ae8858751f2ee6a8941d77644bb4b47a48b91823820bfa80",
+      "file": "pin-23.bin"
+    },
+    {
+      "name": "poll-18984684",
+      "address": 115965676,
+      "size": 4,
+      "physical": false,
+      "sha256": "386ce20c7bd30ff95be3636d092155032b0298ed7419a1bec2ca778f4218c047",
+      "file": "pin-24.bin"
+    },
+    {
+      "name": "poll-18999948",
+      "address": 115980940,
+      "size": 4,
+      "physical": false,
+      "sha256": "386ce20c7bd30ff95be3636d092155032b0298ed7419a1bec2ca778f4218c047",
+      "file": "pin-25.bin"
+    },
+    {
+      "name": "dlopen-18989328",
+      "address": 115970320,
+      "size": 4,
+      "physical": false,
+      "sha256": "951d6ca71f819861600a0ced9d655bc39ab51495ddabdd167af30385ed484e06",
+      "file": "pin-26.bin"
+    },
+    {
+      "name": "dlsym-18988132",
+      "address": 115969124,
+      "size": 4,
+      "physical": false,
+      "sha256": "3df89bfbb634b3057d53b96b4c612d02b14e484a56430813265cb53d213e6cc3",
+      "file": "pin-27.bin"
+    }
+  ]
+}

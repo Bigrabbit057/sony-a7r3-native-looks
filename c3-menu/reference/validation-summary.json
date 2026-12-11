@@ -1,0 +1,429 @@
+{
+  "date": "2026-12-11",
+  "scope": "One ILCE-7RM3, firmware 3.10, CX62001_CN2; historical acceptance of this exact source version.",
+  "offline": {
+    "recipes_and_ui": {
+      "passed": true,
+      "cases": [
+        "initial-OFF-preserves-original-matrix-grid-and-Gamma",
+        "CC-real-firmware-grid-packing-and-compiled-full-look-outputs",
+        "RVP-real-firmware-grid-packing-and-compiled-full-look-outputs",
+        "NC-real-firmware-grid-packing-and-compiled-full-look-outputs",
+        "GRP-real-firmware-grid-packing-and-compiled-full-look-outputs",
+        "GRV-real-firmware-grid-packing-and-compiled-full-look-outputs",
+        "five-successive-absolute-matrices-OFF-restores-original-pair",
+        "native-regenerated-matrix-is-not-overwritten-by-old-cache",
+        "reject-bad-size-without-publication",
+        "reject-bad-id-without-publication",
+        "reject-bad-mask-without-publication",
+        "reject-bad-grid-without-publication",
+        "reject-bad-curve-without-publication",
+        "native-photo-PASM-PP-and-Standard-carrier-gates",
+        "C3-all-six-choices-and-wrap-mode-0",
+        "C3-all-six-choices-and-wrap-mode-1",
+        "C3-all-six-choices-and-wrap-mode-2",
+        "C3-all-six-choices-and-wrap-mode-3",
+        "missing-or-truncated-file-leaves-Standard-without-look"
+      ]
+    },
+    "controller": {
+      "passed": true,
+      "cases": [
+        "status",
+        "apply-1",
+        "apply-2",
+        "apply-3",
+        "apply-4",
+        "apply-5",
+        "off",
+        "missing-or-short-file",
+        "missing-backend"
+      ]
+    },
+    "warm_resume": {
+      "passed": true,
+      "cases": [
+        {
+          "revision": "old",
+          "case": "observed",
+          "rebinds": 0,
+          "waiting": 1
+        },
+        {
+          "revision": "fixed",
+          "case": "observed",
+          "rebinds": 1,
+          "waiting": 0
+        },
+        {
+          "revision": "fixed",
+          "case": "held-key",
+          "rebinds": 0,
+          "waiting": 1
+        },
+        {
+          "revision": "fixed",
+          "case": "foreign-callback",
+          "rebinds": 0,
+          "waiting": 1
+        },
+        {
+          "revision": "fixed",
+          "case": "wrong-key",
+          "rebinds": 0,
+          "waiting": 1
+        },
+        {
+          "revision": "fixed",
+          "case": "duplicate-group",
+          "rebinds": 0,
+          "waiting": 1
+        },
+        {
+          "revision": "fixed",
+          "case": "repeated",
+          "rebinds": 3,
+          "waiting": 0
+        }
+      ]
+    },
+    "boot_loader": {
+      "passed": true,
+      "cases": [
+        {
+          "scenario": "cold-ok",
+          "exit": 0,
+          "writes": [
+            [
+              115482328,
+              "2de9ff50e02700df40f28811884224d1144e1549154a042456e8003f8b4205d146e80023002b04d0013cf5d1bff32f8f13e0bff35b8f13a002210d4ca04700280bd018a10b4ca047002806d004460a4840f28811094a0a4ba047bde8ff50dff80cf000bfec7ee906d91ee206e91a3504c97b0e04617c0e0400d0c70508040c2685de45152f746d705f62742f723375692d666976652d626f6f742f75692e736f0000bf0072335f75695f6174746163685f763100"
+            ],
+            [
+              115965676,
+              "d91ee206"
+            ]
+          ]
+        },
+        {
+          "scenario": "procfs-paged-reads",
+          "exit": 0,
+          "writes": [
+            [
+              115482328,
+              "2de9ff50e02700df40f28811884224d1144e1549154a042456e8003f8b4205d146e80023002b04d0013cf5d1bff32f8f13e0bff35b8f13a002210d4ca04700280bd018a10b4ca047002806d004460a4840f28811094a0a4ba047bde8ff50dff80cf000bfec7ee906d91ee206e91a3504c97b0e04617c0e0400d0c70508040c2685de45152f746d705f62742f723375692d666976652d626f6f742f75692e736f0000bf0072335f75695f6174746163685f763100"
+            ],
+            [
+              115965676,
+              "d91ee206"
+            ]
+          ]
+        },
+        {
+          "scenario": "already-loaded",
+          "exit": 10,
+          "writes": []
+        },
+        {
+          "scenario": "stopped-module",
+          "exit": 33,
+          "writes": []
+        },
+        {
+          "scenario": "foreign-ui",
+          "exit": 31,
+          "writes": []
+        },
+        {
+          "scenario": "wrong-pid",
+          "exit": 31,
+          "writes": []
+        },
+        {
+          "scenario": "wrong-thread",
+          "exit": 31,
+          "writes": []
+        },
+        {
+          "scenario": "wrong-map",
+          "exit": 31,
+          "writes": []
+        },
+        {
+          "scenario": "proc-denied",
+          "exit": 32,
+          "writes": []
+        },
+        {
+          "scenario": "physical-denied",
+          "exit": 34,
+          "writes": []
+        },
+        {
+          "scenario": "pin-mismatch",
+          "exit": 35,
+          "writes": []
+        },
+        {
+          "scenario": "nonempty-cave",
+          "exit": 36,
+          "writes": []
+        },
+        {
+          "scenario": "foreign-poll",
+          "exit": 35,
+          "writes": []
+        },
+        {
+          "scenario": "held-c3",
+          "exit": 37,
+          "writes": []
+        },
+        {
+          "scenario": "incomplete-list",
+          "exit": 37,
+          "writes": []
+        },
+        {
+          "scenario": "cycle",
+          "exit": 37,
+          "writes": []
+        },
+        {
+          "scenario": "cave-short-write",
+          "exit": 39,
+          "writes": [
+            [
+              115482328,
+              "2de9ff50e02700df40f28811884224d1144e1549154a042456e8003f8b4205d146e80023002b04d0013cf5d1bff32f8f13e0bff35b8f13a002210d4ca04700280bd018a10b4ca047002806d004460a4840f28811094a0a4ba047bde8ff50dff80cf000bfec7ee906d91ee206e91a3504c97b0e04617c0e0400d0c70508040c2685de45152f746d705f62742f723375692d666976652d626f6f742f75692e736f0000bf0072335f75695f6174746163685f763100"
+            ]
+          ]
+        },
+        {
+          "scenario": "poll-short-write",
+          "exit": 41,
+          "writes": [
+            [
+              115482328,
+              "2de9ff50e02700df40f28811884224d1144e1549154a042456e8003f8b4205d146e80023002b04d0013cf5d1bff32f8f13e0bff35b8f13a002210d4ca04700280bd018a10b4ca047002806d004460a4840f28811094a0a4ba047bde8ff50dff80cf000bfec7ee906d91ee206e91a3504c97b0e04617c0e0400d0c70508040c2685de45152f746d705f62742f723375692d666976652d626f6f742f75692e736f0000bf0072335f75695f6174746163685f763100"
+            ],
+            [
+              115965676,
+              "d91ee206"
+            ],
+            [
+              115965676,
+              "e91a3504"
+            ]
+          ]
+        },
+        {
+          "scenario": "poll-write-denied",
+          "exit": 41,
+          "writes": [
+            [
+              115482328,
+              "2de9ff50e02700df40f28811884224d1144e1549154a042456e8003f8b4205d146e80023002b04d0013cf5d1bff32f8f13e0bff35b8f13a002210d4ca04700280bd018a10b4ca047002806d004460a4840f28811094a0a4ba047bde8ff50dff80cf000bfec7ee906d91ee206e91a3504c97b0e04617c0e0400d0c70508040c2685de45152f746d705f62742f723375692d666976652d626f6f742f75692e736f0000bf0072335f75695f6174746163685f763100"
+            ],
+            [
+              115965676,
+              "d91ee206"
+            ]
+          ]
+        },
+        {
+          "scenario": "no-dispatch",
+          "exit": 43,
+          "writes": [
+            [
+              115482328,
+              "2de9ff50e02700df40f28811884224d1144e1549154a042456e8003f8b4205d146e80023002b04d0013cf5d1bff32f8f13e0bff35b8f13a002210d4ca04700280bd018a10b4ca047002806d004460a4840f28811094a0a4ba047bde8ff50dff80cf000bfec7ee906d91ee206e91a3504c97b0e04617c0e0400d0c70508040c2685de45152f746d705f62742f723375692d666976652d626f6f742f75692e736f0000bf0072335f75695f6174746163685f763100"
+            ],
+            [
+              115965676,
+              "d91ee206"
+            ],
+            [
+              115965676,
+              "e91a3504"
+            ]
+          ]
+        },
+        {
+          "scenario": "foreign-after-publish",
+          "exit": 42,
+          "writes": [
+            [
+              115482328,
+              "2de9ff50e02700df40f28811884224d1144e1549154a042456e8003f8b4205d146e80023002b04d0013cf5d1bff32f8f13e0bff35b8f13a002210d4ca04700280bd018a10b4ca047002806d004460a4840f28811094a0a4ba047bde8ff50dff80cf000bfec7ee906d91ee206e91a3504c97b0e04617c0e0400d0c70508040c2685de45152f746d705f62742f723375692d666976652d626f6f742f75692e736f0000bf0072335f75695f6174746163685f763100"
+            ],
+            [
+              115965676,
+              "d91ee206"
+            ]
+          ]
+        },
+        {
+          "scenario": "attach-failed",
+          "exit": 44,
+          "writes": [
+            [
+              115482328,
+              "2de9ff50e02700df40f28811884224d1144e1549154a042456e8003f8b4205d146e80023002b04d0013cf5d1bff32f8f13e0bff35b8f13a002210d4ca04700280bd018a10b4ca047002806d004460a4840f28811094a0a4ba047bde8ff50dff80cf000bfec7ee906d91ee206e91a3504c97b0e04617c0e0400d0c70508040c2685de45152f746d705f62742f723375692d666976652d626f6f742f75692e736f0000bf0072335f75695f6174746163685f763100"
+            ],
+            [
+              115965676,
+              "d91ee206"
+            ]
+          ]
+        },
+        {
+          "scenario": "short-read",
+          "exit": 35,
+          "writes": []
+        }
+      ]
+    },
+    "startup_flow": {
+      "passed": true,
+      "cases": [
+        {
+          "case": "cold",
+          "exit": 0,
+          "calls": [
+            "legacy",
+            "ui",
+            "backend",
+            "status"
+          ]
+        },
+        {
+          "case": "repeat",
+          "exit": 0,
+          "calls": [
+            "legacy",
+            "ui",
+            "backend",
+            "status",
+            "legacy"
+          ]
+        },
+        {
+          "case": "legacy-failed",
+          "exit": 7,
+          "calls": [
+            "legacy"
+          ]
+        },
+        {
+          "case": "disabled",
+          "exit": 0,
+          "calls": [
+            "legacy"
+          ]
+        },
+        {
+          "case": "bad-worker",
+          "exit": 21,
+          "calls": [
+            "legacy"
+          ]
+        },
+        {
+          "case": "bad-module",
+          "exit": 27,
+          "calls": [
+            "legacy"
+          ]
+        },
+        {
+          "case": "bad-backend",
+          "exit": 27,
+          "calls": [
+            "legacy"
+          ]
+        },
+        {
+          "case": "bad-recipes",
+          "exit": 27,
+          "calls": [
+            "legacy"
+          ]
+        },
+        {
+          "case": "foreign-ram",
+          "exit": 26,
+          "calls": [
+            "legacy"
+          ]
+        },
+        {
+          "case": "target-missing",
+          "exit": 24,
+          "calls": [
+            "legacy"
+          ]
+        },
+        {
+          "case": "ui-failed",
+          "exit": 35,
+          "calls": [
+            "legacy",
+            "ui"
+          ]
+        },
+        {
+          "case": "backend-failed",
+          "exit": 1,
+          "calls": [
+            "legacy",
+            "ui",
+            "backend"
+          ]
+        },
+        {
+          "case": "status-failed",
+          "exit": 30,
+          "calls": [
+            "legacy",
+            "ui",
+            "backend",
+            "status"
+          ]
+        },
+        {
+          "case": "uncertain-repeat",
+          "exit": 29,
+          "calls": [
+            "legacy"
+          ]
+        },
+        {
+          "case": "resident-backend",
+          "exit": 29,
+          "calls": [
+            "legacy"
+          ]
+        }
+      ]
+    }
+  },
+  "user_verified": [
+    "All five looks: visible change, single-shot capture, playback, exit, return to Standard.",
+    "Cold battery restart and one ordinary OFF/ON recovery cycle."
+  ],
+  "host_verified": {
+    "selection_requests": 8,
+    "selection_confirmed": 8,
+    "recipe_submissions": 7,
+    "recipe_submission_failures": 0,
+    "preview_gamma_function_calls": 5967,
+    "photo_gamma_function_calls": 12,
+    "warm_rebinds": 1
+  },
+  "limitations": [
+    "Function-call counters are not photograph counts or per-look photo traces.",
+    "The five-look photo acceptance round was in M; PASM gating is tested offline and earlier UI versions were exercised in PASM.",
+    "No claim of safe filter switching during capture, burst processing or card writes.",
+    "No general installer or cross-body cold-start acceptance."
+  ]
+}

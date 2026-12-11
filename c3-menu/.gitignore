@@ -1,0 +1,6 @@
+build/
+pins/
+boot_pins.h
+pin-*.bin
+__pycache__/
+*.pyc
