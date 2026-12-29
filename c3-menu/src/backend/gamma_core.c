@@ -175,7 +175,7 @@ static long write_bank_packet(const void *buf, unsigned long count)
         fn_copy_from_user(&bank_rx, buf, sizeof(bank_rx)))
         return -14;
 
-    if (bank_rx.sel > 5u || bank_rx.mask != 13u || bank_rx.flags != 0u ||
+    if (bank_rx.sel > 7u || bank_rx.mask != 13u || bank_rx.flags != 0u ||
         bank_rx.grid_enabled != 1u || bank_rx.pad0 != 0u)
         return -22;
     for (i = 0u; i < 9u; i++)

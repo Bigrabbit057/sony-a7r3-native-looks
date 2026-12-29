@@ -6,10 +6,11 @@ import shutil
 import struct
 import subprocess
 from pathlib import Path
-from elftools.elf.elffile import ELFFile
 
 ROOT=Path(__file__).resolve().parent
-CODES=('cc','rvp','nc','grp','grv')
+CODES=('cc','rvp','nc','grp','grv','user','gold200')
+SIZE=2056
+USER_SLOT=6
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 def md5(b):return hashlib.md5(b).hexdigest()
@@ -18,19 +19,46 @@ def save(p,d):p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
 def require(ok,message):
     if not ok:raise ValueError(message)
 
-def recipe_packet(doc,slot):
-    require(doc['schema']=='r3-c3-fixed-recipe/1' and doc['slot']==slot,'Recipe schema/slot mismatch')
+def pack_grid(grid):
+    """9 x 9 x 5, first axis fastest. Even/odd cells form eight storage groups."""
+    require(len(grid)==405 and all(len(row)==3 for row in grid),'Expected 405 x 3 color table')
+    require(all(type(v)==int and -64<=v<=63 for row in grid for v in row),'Invalid color coefficient')
+    def group(i):
+        return (i%9 & 1) + 2*(i//9%9 & 1) + 4*(i//81 & 1)
+    packed=bytearray()
+    for i in sorted(range(405), key=group):
+        lightness,a,b=grid[i]
+        packed.extend((b & 127, a & 127, lightness & 127, 0))
+    return bytes(packed)
+
+def recipe_packet(doc,slot,*,user=False):
+    require(type(slot)==int and 1<=slot<=len(CODES),'Invalid slot')
+    require(isinstance(doc,dict),'Expected JSON object')
+    if user:
+        require(slot==USER_SLOT,'Only USER COLOR can be replaced')
+        require(doc.get('schema') in ('r3-c3-fixed-recipe/1','r3-recipe-lab-hsl-draft/2'),'Unsupported local recipe')
+    else:
+        require(doc['schema']=='r3-c3-fixed-recipe/1' and doc['slot']==slot and
+                doc['code']==CODES[slot-1].upper(),'Recipe schema/slot/code mismatch')
     matrix=doc['native_matrix'];grid=doc['grid_absolute'];nodes=doc['gamma_u10']
     require(len(matrix)==3 and all(len(row)==3 for row in matrix),'Expected 3 x 3 matrix')
     require(all(type(v)==int and -4096<=v<=4096 for row in matrix for v in row),'Invalid matrix coefficient')
-    require(len(grid)==405 and all(len(row)==3 for row in grid),'Expected 405 x 3 color table')
-    require(all(type(v)==int and -64<=v<=63 for row in grid for v in row),'Invalid color coefficient')
     require(len(nodes)==96 and all(type(v)==int and 0<=v<=1023 for v in nodes) and nodes==sorted(nodes),'Invalid Gamma curve')
-    packed=bytes.fromhex(doc['packed_grid_hex'])
-    require(len(packed)==1620 and all(not (v&~0x007f7f7f) for v in struct.unpack('<405I',packed)),'Invalid packed color table')
-    # packed_grid_hex is the reviewed Sony entry ordering, not a .cube LUT.
-    # grid_absolute is retained for analysis; edit/repack both together.
+    packed=pack_grid(grid)
+    if not user or 'packed_grid_hex' in doc:
+        require(bytes.fromhex(doc['packed_grid_hex'])==packed,'Packed table does not match grid_absolute')
     return struct.pack('<4I9h8hH96I',slot,13,0,1,*(v for row in matrix for v in row),*([0]*4+[128]*4),0,*nodes)+packed
+
+def recipe_bank(user_recipe=None):
+    packets=[bytes(SIZE)]
+    for i,code in enumerate(CODES,1):
+        packets.append(recipe_packet(read(ROOT/'recipes'/(code+'.json')),i))
+    expected=read(ROOT/'reference/accepted-artifacts.json')['recipe_sha256']
+    require(sha(b''.join(packets))==expected,'Bundled recipe bank differs from the public reference')
+    if user_recipe is not None:
+        doc=json.loads(user_recipe.read_text(encoding='utf-8-sig'))
+        packets[USER_SLOT]=recipe_packet(doc,USER_SLOT,user=True)
+    return b''.join(packets)
 
 def tool(prefix,name):
     p=prefix/('arm-none-eabi-'+name)
@@ -43,12 +71,24 @@ def run(args):
     if p.stderr.strip():print(p.stderr.strip())
 
 def allocated_sections(p):
+    from elftools.elf.elffile import ELFFile
     with p.open('rb') as f:
         e=ELFFile(f)
         return {s.name:dict(size=s['sh_size'],address=s['sh_addr'],type=s['sh_type'],sha256=sha(s.data())) for s in e.iter_sections() if s['sh_flags']&2 or s['sh_type'] in ('SHT_REL','SHT_RELA')}
 
-def build(prefix,out,pins_dir=None):
+def build(prefix,out,pins_dir=None,user_recipe=None):
     out.mkdir(parents=True,exist_ok=True)
+    bank=recipe_bank(user_recipe)
+    (out/'recipes.bin').write_bytes(bank)
+    notices=ROOT.parent/'THIRD_PARTY_LICENSES'/'spektrafilm'
+    for name in ('SPEKTRAFILM_LICENSE.txt','CHANGELOG.txt'):
+        shutil.copyfile(notices/name,out/name)
+    if prefix is None:
+        report=dict(camera_accessed=False,recipes_only=True,boot_built=False,
+                    user_override=user_recipe is not None,bytes=len(bank),sha256=sha(bank))
+        save(out/'recipe-report.json',report)
+        print(json.dumps(report,indent=2))
+        return report
     cc=tool(prefix,'gcc');ld=tool(prefix,'ld');objcopy=tool(prefix,'objcopy')
     src=ROOT/'src/backend'
     flags=['-std=gnu99','-march=armv5te','-marm','-mfloat-abi=soft','-Os','-ffreestanding','-fno-builtin','-fno-common','-fno-pic','-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables','-Wall','-Wextra','-Werror','-I'+str(src)]
@@ -60,7 +100,6 @@ def build(prefix,out,pins_dir=None):
     run([cc,*flags,'-nostdlib','-static','-Wl,--build-id=none','-Wl,-z,max-page-size=4096','-Wl,-Ttext=0x10100','-Wl,-e,_start',src/'control.c','-o',out/'control.elf'])
     ui=ROOT/'src/ui'
     run([cc,'-std=gnu99','-mcpu=cortex-a9','-mthumb','-mfloat-abi=soft','-fPIC','-fvisibility=hidden','-ffreestanding','-fno-builtin','-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables','-Os','-Wall','-Wextra','-Werror','-nostdlib','-shared','-Wl,--build-id=none','-Wl,--no-undefined','-Wl,-Bsymbolic','-Wl,-z,max-page-size=4096',ui/'overlay_module.c',ui/'overlay_core.c','-lgcc','-o',out/'ui.so'])
-    (out/'recipes.bin').write_bytes(bytes(2056)+b''.join(recipe_packet(read(ROOT/'recipes'/(code+'.json')),i) for i,code in enumerate(CODES,1)))
     outputs=['backend.ko','control.elf','ui.so','recipes.bin']
     if pins_dir is not None:
         build_boot(cc,out,pins_dir)
@@ -68,14 +107,18 @@ def build(prefix,out,pins_dir=None):
     reference=read(ROOT/'reference/accepted-artifacts.json')
     comparison={name:allocated_sections(out/name)==reference['artifacts'][name]['sections'] for name in outputs if name in reference['artifacts']}
     comparison['recipes.bin']=sha((out/'recipes.bin').read_bytes())==reference['recipe_sha256']
-    report=dict(camera_accessed=False,compiler=subprocess.check_output([str(cc),'--version'],text=True).splitlines()[0],
+    report=dict(camera_accessed=False,recipes_only=False,user_override=user_recipe is not None,
+                compiler=subprocess.check_output([str(cc),'--version'],text=True).splitlines()[0],
                 matches_accepted_runtime=comparison,boot_built=pins_dir is not None,
                 files={n:dict(size=(out/n).stat().st_size,sha256=sha((out/n).read_bytes())) for n in outputs})
     save(out/'build-report.json',report)
     print(json.dumps(report,indent=2))
+    require(all(ok or (name=='recipes.bin' and user_recipe is not None) for name,ok in comparison.items()),
+            'Build differs from public reference. See build-report.json.')
     return report
 
 def build_boot(cc,out,pins_dir):
+    from elftools.elf.elffile import ELFFile
     layout=read(ROOT/'reference/boot-layout.json');boot=ROOT/'src/boot'
     # Full firmware/configuration snapshots are deliberately local inputs.
     blobs=[]
@@ -118,7 +161,19 @@ def build_boot(cc,out,pins_dir):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--toolchain-bin',type=Path,required=True,help='Directory containing arm-none-eabi-gcc, ld and objcopy (accepted: GCC 4.8.3 2014q1)')
-    p.add_argument('--out',type=Path,default=ROOT/'build')
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--toolchain-bin',type=Path,help='Directory containing arm-none-eabi-gcc, ld and objcopy (reference: GCC 4.8.3 2014q1)')
+    mode.add_argument('--recipes-only',action='store_true',help='Check and pack recipes using Python alone')
+    p.add_argument('--user-recipe',type=Path,help='Local fixed recipe or HSL draft for USER COLOR only')
+    p.add_argument('--out',type=Path)
     p.add_argument('--pins-dir',type=Path,help='Optional local, hash-matched pin-00.bin ... pin-27.bin; never commit these')
-    a=p.parse_args();build(a.toolchain_bin.resolve(),a.out.resolve(),a.pins_dir.resolve() if a.pins_dir else None)
+    a=p.parse_args()
+    if a.recipes_only and a.pins_dir:p.error('--pins-dir needs --toolchain-bin')
+    out=ROOT/'build'
+    if a.recipes_only:out=out/'recipes-only'
+    if a.user_recipe:out=out/'user'
+    try:
+        build(a.toolchain_bin.resolve() if a.toolchain_bin else None,(a.out or out).resolve(),
+              a.pins_dir.resolve() if a.pins_dir else None,a.user_recipe)
+    except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
+        p.error(str(exc))

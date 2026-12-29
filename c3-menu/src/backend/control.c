@@ -15,7 +15,7 @@ int main(int argc,char **argv){
  if(report[1]!=0x4c35){report[2]=(u32)-19;goto output;}
  if(argc==2 && eq(argv[1],"status"))rc=0;
  else if(argc==2 && eq(argv[1],"off"))rc=sys(4,0x7e64,0,1);
- else if(argc==4 && eq(argv[1],"apply") && argv[3][0]>='1' && argv[3][0]<='5' && !argv[3][1]){
+ else if(argc==4 && eq(argv[1],"apply") && argv[3][0]>='1' && argv[3][0]<='7' && !argv[3][1]){
   u32 slot=argv[3][0]-'0';fd=sys(5,(u32)argv[2],0,0);
   if(fd<0){rc=fd;goto done;}
   n=-1;

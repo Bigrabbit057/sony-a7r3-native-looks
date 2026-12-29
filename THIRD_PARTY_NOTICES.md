@@ -6,11 +6,17 @@ The application source is licensed GPL-3.0-only. File-level provenance and third
 
 The fixed CC/RVP fits use selected targets from `A7C2-Looks-and-DCP-3.0.3.zip`. Its MIT statements, original license and attribution are retained in `THIRD_PARTY_LICENSES/look-package-3.0.3/`. The fitted values and source hashes are recorded in `recipes/`.
 
-The C3 five-look source preview extends these fixed targets with NC, GR Positive Film and GR Vivid from the same archive. The adapted matrix/grid/Gamma records, archive/member hashes and packed camera ordering are under `c3-menu/recipes/`. They are not official camera-manufacturer simulations. The user's private authored recipe and photographs are excluded.
+The C3 menu extends these fixed targets with NC, GR Positive Film and GR Vivid from the same archive. The adapted matrix/grid/Gamma records, archive/member hashes and packed camera ordering are under `c3-menu/recipes/`. They are not official camera-manufacturer simulations. The user's private authored recipe and photographs are excluded.
+
+The public USER COLOR example uses the CC matrix and grid with the GR Positive Film curve. The same upstream notices apply to these components.
+
+## GOLD 200 V3 color data
+
+The fitted color data in `c3-menu/recipes/gold200.json` and record 7 of `recipes.bin` are derived from [spektrafilm 0.3.4 by Andrea Volpato](https://github.com/andreavolpato/spektrafilm). Bigrabbit057 / Sony A7R III Native Looks contributors fitted the simulated film and print response to a matrix, grid and tone curve for this camera. The adapted data are shared under **CC BY-SA 4.0**. Keep the [original license](THIRD_PARTY_LICENSES/spektrafilm/SPEKTRAFILM_LICENSE.txt), [modification history](THIRD_PARTY_LICENSES/spektrafilm/CHANGELOG.txt) and credit with redistributions. No upstream profile files or simulator code are included.
 
 ## C3 imaging backend
 
-`c3-menu/src/backend/` is a GPL-3.0 derivative of Kevin2651486613/a7r3-ram-extension-menu, commit `8f75bc120140f178d30312e22bb16bdc159db542`. Its license is retained in `THIRD_PARTY_LICENSES/a7r3-ram-extension-menu/LICENSE`. Changes include the five-look receiver, the Standard/PASM/PP gate, absolute matrix restoration and the existing C3 selection protocol. Boot and UI sources are published alongside this derivative. Complete firmware/configuration pin dumps are excluded; only metadata/hashes are public.
+`c3-menu/src/backend/` is a GPL-3.0 derivative of Kevin2651486613/a7r3-ram-extension-menu, commit `8f75bc120140f178d30312e22bb16bdc159db542`. Its license is retained in `THIRD_PARTY_LICENSES/a7r3-ram-extension-menu/LICENSE`. Changes include the seven-slot receiver, the Standard/PASM/PP gate, absolute matrix restoration and the existing C3 selection protocol. Boot and UI sources are published alongside this derivative. Complete firmware/configuration pin dumps are excluded; only metadata/hashes are public.
 
 Offline source builds use pyelftools (public domain) and, for the optional loader, Keystone Engine (GPLv2). These Python packages and the GNU ARM compiler are developer-installed dependencies, not bundled binaries. Their licenses do not change the license of the project source.
 

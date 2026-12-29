@@ -60,23 +60,23 @@ fi
 for name in r3_five_mvp r3_gamma_mvp r3_nc_backend; do
  [ ! -d /sys/module/$name ] || exit 29
 done
-file_ok "$P/ui.so" 17802 c4ba7c9708492b2001af8a25cdabfd8e || exit 27
+file_ok "$P/ui.so" 17958 a450ef2305b42893b6e7593a57a5c413 || exit 27
 if [ ! -e "$R/ui.so" ]; then "$BB" cp "$P/ui.so" "$R/ui.so" || exit 27; fi
-file_ok "$R/ui.so" 17802 c4ba7c9708492b2001af8a25cdabfd8e || exit 27
-file_ok "$P/load.elf" 17800 75f76e4da10059b095e274e75b1896e6 || exit 27
+file_ok "$R/ui.so" 17958 a450ef2305b42893b6e7593a57a5c413 || exit 27
+file_ok "$P/load.elf" 17800 1ea231ca57b2f98956bfb6399b1279f7 || exit 27
 if [ ! -e "$R/load.elf" ]; then "$BB" cp "$P/load.elf" "$R/load.elf" || exit 27; fi
-file_ok "$R/load.elf" 17800 75f76e4da10059b095e274e75b1896e6 || exit 27
-file_ok "$P/backend.ko" 14072 9fccc9ee261d8d1dd71a5df06b5f6ff2 || exit 27
+file_ok "$R/load.elf" 17800 1ea231ca57b2f98956bfb6399b1279f7 || exit 27
+file_ok "$P/backend.ko" 14080 a52f054810875e6cb3fd6239e5b43f10 || exit 27
 if [ ! -e "$R/backend.ko" ]; then "$BB" cp "$P/backend.ko" "$R/backend.ko" || exit 27; fi
-file_ok "$R/backend.ko" 14072 9fccc9ee261d8d1dd71a5df06b5f6ff2 || exit 27
-file_ok "$P/control.elf" 2139 ab35ae2acd0d9a843b1f6d4a8ae99f85 || exit 27
+file_ok "$R/backend.ko" 14080 a52f054810875e6cb3fd6239e5b43f10 || exit 27
+file_ok "$P/control.elf" 2139 7076f2c8b4b3fd111969d4b9da11df45 || exit 27
 if [ ! -e "$R/control.elf" ]; then "$BB" cp "$P/control.elf" "$R/control.elf" || exit 27; fi
-file_ok "$R/control.elf" 2139 ab35ae2acd0d9a843b1f6d4a8ae99f85 || exit 27
-file_ok "$P/recipes.bin" 12336 279e0ea90cc4b49d43b3d77d661ddf0c || exit 27
+file_ok "$R/control.elf" 2139 7076f2c8b4b3fd111969d4b9da11df45 || exit 27
+file_ok "$P/recipes.bin" 16448 cba13f1afd8f2ec67b75cc13a39d0d88 || exit 27
 if [ ! -e /tmp_bt/r3-five-looks.bin ] && [ ! -L /tmp_bt/r3-five-looks.bin ]; then
  "$BB" cp "$P/recipes.bin" /tmp_bt/r3-five-looks.bin || exit 27
 fi
-file_ok /tmp_bt/r3-five-looks.bin 12336 279e0ea90cc4b49d43b3d77d661ddf0c || exit 27
+file_ok /tmp_bt/r3-five-looks.bin 16448 cba13f1afd8f2ec67b75cc13a39d0d88 || exit 27
 "$BB" chmod 700 "$R/load.elf" "$R/control.elf" || exit 28
 echo attempt >"$R/started" || exit 28
 echo checking >"$R/status" || exit 28

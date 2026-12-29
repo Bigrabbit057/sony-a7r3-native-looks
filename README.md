@@ -1,45 +1,55 @@
 # Sony A7R III Native Looks
 
-给 A7R III 加一个 **C3 呼出的机内菜单**，在 **CC、RVP、NC、GR Positive Film、GR Vivid** 之间选择直出颜色，并可切回 **Standard**。五款配方均接入颜色矩阵、色表和 Gamma；参考机已完成单张拍摄、回放、拔电池重建及普通关机后的菜单恢复测试。
+在 Sony A7R III 上按 **C3** 打开菜单，选用直出风格，或切回 **Standard**。本版加入 **GOLD 200 V3**，并把第六格留给使用者自己的配方。取景和照片处理都使用颜色矩阵、三维色表和 Gamma 曲线。
 
-**当前发布：C3 五款滤镜源码预览版，2026-12-11。**
+**当前为七槽源码预览。** 六款固定风格来自两条拟合路线，另有一个可替换的示例槽。已有单台参考机实拍记录。公开仓库可以离线构建、核对配方并在 Windows 上读取机身身份，暂未提供适用于另一台机身的完整安装和回退工具。
 
-→ **[进入 C3 菜单项目：源码、配方、编译与验证说明](c3-menu/README.md)**
+| 你想做什么 | 从这里开始 |
+| --- | --- |
+| 让 Agent 在你的电脑上逐步检查 | [部署说明与可复制的任务提示](DEPLOY_FOR_AGENT.md) |
+| 了解社区风格、手动调色和胶片模拟如何给 R3 使用 | [滤镜拟合过程与实测边界](docs/C3_FITTING.md) |
+| 编译代码、导入个人配方、核对已有文件 | [C3 菜单源码与构建说明](c3-menu/README.md) |
 
-→ **[给 AI 的分步部署说明](DEPLOY_FOR_AGENT.md)**：包含可执行的离线准备、身份读取、后续部署顺序和当前工具缺口。当前公开版尚不能仅凭这份说明在另一台机身完成全部安装。
+## 菜单里有什么
 
-## 已完成的功能
+| 位置 | 名称 | 目标或用途 |
+| --- | --- | --- |
+| 0 | Standard | 关闭自定义处理，保留菜单 |
+| 1 | CC | Classic Chrome |
+| 2 | RVP | Velvia |
+| 3 | NC | Classic Neg. |
+| 4 | GR Positive Film | GR 正片 |
+| 5 | GR Vivid | GR 鲜艳 |
+| 6 | USER COLOR | 可导入自己的调色结果。公开示例使用 CC 的颜色和 GR Positive Film 的曲线 |
+| 7 | GOLD 200 | 用 Spektrafilm 模拟 Kodak Gold 200 与 Portra Endura 相纸，再拟合到 R3 |
 
-- **C3 菜单**：按键开关，上下选择、中央键确认；MENU／半按快门退出。C3 需在原厂自定义按键中设为“未设定”。
-- **五款颜色配方**：CC / Classic Chrome、RVP / Velvia、NC / Classic Neg.、GR Positive Film、GR Vivid，另有 Standard 恢复入口。
-- **颜色与影调**：矩阵、色表、取景和照片 Gamma 一起接入；配方是社区目标在 R3 上的近似适配。
-- **开机恢复**：沿用已有 CC/RVP 冷启动重建，再加载菜单和后端；普通关机再开机时重新识别按键组，修复 C3 失效问题。
-- **照片 P/A/S/M 路由**：已接入；具体实机与离线验证边界见 [项目说明](c3-menu/README.md#已验证到哪里)。
+前五款参考固定版本的 A7C II 社区配方。Gold 200 拟合颜色与影调，不含颗粒或光晕。各款均为近似效果，未获相机或胶片厂商认证。
 
-## 当前怎么获得和使用
+## 先在电脑上试试
 
-本仓库现在提供**项目源码和固定配方**，可离线编译与研究。参考机上的功能已可用，但尚未整理为适用于其他机身的新版一键部署工具。
+在仓库根目录使用 Python 3.10 或更新版本运行下列命令。无需接相机、下载固件或安装 ARM 编译器。
 
-**旧 `v0.1.0-preview.1` Windows 安装器已撤下。** 它只对应早期 CC/RVP 双槽，不支持当前 C3 五款版本，请勿拿旧安装器覆盖新的研究环境。历史源码、标签和验证记录保留作参考；GitHub 的 “Source code” ZIP 是源码快照，不是相机安装包。
+```powershell
+python c3-menu/build.py --recipes-only
+python c3-menu/verify_bank.py c3-menu/build/recipes-only/recipes.bin
+```
 
-源代码从 [c3-menu/](c3-menu/) 开始；根目录原有 Windows 程序属于历史双槽工具，本次没有将它升级为五款安装器。
+输出应为 `16448` 字节、`matches: true`、`camera_accessed: false`。配方文件只包含颜色数据，不能单独装机。需要完整源码构建时，按 [C3 指南](c3-menu/README.md) 准备工具链。
 
-## 使用范围
+## 已经部署的参考机
 
-参考环境为 **Sony ILCE-7RM3、固件 3.10、CX62001_CN2**，照片、sRGB、PP 关闭。仅一台参考机的经验，不代表 A7R IIIA、其他固件或区域的兼容承诺。
+测试机为 **ILCE-7RM3，固件 3.10，区域 CX62001_CN2**。照片模式 P/A/S/M，sRGB，PP 关，原厂 Standard 的对比度、饱和度、锐度均为 0。其他机型、区域、固件和视频未验证。
 
-**等拍摄、连拍处理和写卡全部结束后再换滤镜。** 当前没有承诺在处理中的照片与随后切换的配方之间进行完整隔离。取景和 JPEG 效果已做定性检查，尚未做多场景、逐款的精确色彩匹配。
+- 拍摄模式下把原厂 C3 功能设为“未设定”。按 C3 打开面板，上下移动，中键确认。看到 `SELECTED` 后再拍摄。C3、MENU 或半按快门可退出。
+- **等拍摄、连拍处理和写卡都结束再换滤镜。** 按 C3 选回 Standard 可以关闭自定义效果。
+- 前五款及 Gold 200 已在参考机确认颜色变化、拍摄、回放与切回。参考机第六格使用机主自己的配方，公开示例只做了离线验证。七槽版本有一次冷启动未载入菜单，第二次成功。普通关机再开机的独立实机验证来自此前五款版。详见 [验证记录](c3-menu/README.md#验证记录)。
 
-运行钩子在 RAM 中，冷启动组件保存在设置分区；部署仍涉及持久化文件，不能称为完全不写闪存。公开源码不附个人照片、机身备份、完整固件或私人手调配方。开机加载依赖的本机校验数据只公开哈希，不提供可直接套用到未知机身的写入流程。
+## 发布范围与许可
 
-## 来源与许可
+[旧版双槽 Windows 安装器](docs/EARLY_PREVIEW.md)已撤下，根目录的旧应用不支持这套 C3 菜单。GitHub 源码 ZIP 无法直接用于 SD 卡安装。菜单程序运行在 RAM，自动加载依赖设置分区里的文件和原有的 CC/RVP 重建环境。请勿用旧安装器覆盖已有菜单。
 
-应用与菜单代码采用 **GPL-3.0-only**。成像后端适配自 [Kevin2651486613/a7r3-ram-extension-menu](https://github.com/Kevin2651486613/a7r3-ram-extension-menu)，保留 GPL 来源说明；配方目标的 MIT 许可单独保留。感谢 A7C II、Sony-PMCA-RE 和相关 Sony 社区项目的公开研究。
+- 项目代码采用 GPL-3.0-only。成像后端源自 [Kevin2651486613 的 A7R III 项目](https://github.com/Kevin2651486613/a7r3-ram-extension-menu)，社区风格目标保留原 MIT 许可。
+- Gold 200 配方数据由 Bigrabbit057 项目组根据 [Andrea Volpato 的 spektrafilm](https://github.com/andreavolpato/spektrafilm) 模拟输出拟合，以 [CC BY-SA 4.0](THIRD_PARTY_LICENSES/spektrafilm/SPEKTRAFILM_LICENSE.txt) 分享。分发配方时请保留署名、许可和[改动说明](THIRD_PARTY_LICENSES/spektrafilm/CHANGELOG.txt)。
+- [鸣谢与版本来源](ACKNOWLEDGEMENTS.md) · [第三方说明](THIRD_PARTY_NOTICES.md) · [早期双槽项目](docs/LEGACY_CC_RVP.md)
 
-- [来源与鸣谢](ACKNOWLEDGEMENTS.md)
-- [第三方许可说明](THIRD_PARTY_NOTICES.md)
-- [C3 编译与验证说明](c3-menu/README.md)
-- [早期 CC/RVP 双槽项目说明（历史）](docs/LEGACY_CC_RVP.md)
-- [早期安装器说明（已撤下）](docs/EARLY_PREVIEW.md)
-
-本项目与 Sony、Fujifilm、Ricoh 无隶属关系。
+公开仓库不附私人调色参数、照片、序列号、机身备份或完整固件。本项目与 Sony、Fujifilm、Ricoh、Kodak 无隶属关系。

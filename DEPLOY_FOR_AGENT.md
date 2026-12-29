@@ -1,137 +1,122 @@
-# 给 AI 的分步部署说明：A7R III C3 五款菜单
+# 给 Agent 的 A7R III C3 部署说明
 
-目标：由 AI 在用户电脑上协助检查、备份、编译、分阶段部署和试拍，不要求用户使用一键安装器。只处理 Standard、CC、RVP、NC、GR Positive Film、GR Vivid；不顺带增加 SD 加载、其他滤镜或修改成像算法。
+面向协助机主操作的 Agent。使用仓库根目录和 PowerShell，一次只执行一个阶段，先核对结果，再继续。当前版本提供 **Standard、五款社区风格、USER COLOR、GOLD 200**。
 
-## 先读这段：当前哪些步骤能执行
+> **机主可以把这段话和仓库地址一起发给 Agent**
+>
+> 请阅读 DEPLOY_FOR_AGENT.md，先在电脑上验证七槽配方和源码。告诉我哪些步骤不需要相机，哪些需要我操作。接线后只读取身份，说明本机是否满足参考条件。涉及写入前要有这台相机自己的备份、已验证的适配工具和恢复方案，并先告诉我具体改动。工具缺失时停在对应阶段，保留核对结果，不要用历史双槽安装器替代。
 
-**本说明对应 2026-12-11 的源码预览。当前公开仓库还不能仅凭本文在另一台相机上完成全部安装。** 菜单和配方已经在参考机上运行，但本机数据采集、C3 分步写入／回退、安装后完整读回工具尚未从研究脚本整理到公开仓库。
+## 先判断能走到哪一步
 
-| 阶段 | 当前可执行程度 |
-| --- | --- |
-| A. 阅读、确认目标与环境 | 可以 |
-| B. 离线编译菜单、后端和五款配方 | 可以，不接相机 |
-| C. USB 身份读取 | 可以，Windows；不改配方或启动文件 |
-| D. 本机完整检查、备份和基础环境准备 | 有底层及历史双槽实现，缺少新版公开操作入口 |
-| E. 本机校验数据采集、C3 临时加载 | 缺少公开入口；已有校验数据者可以离线编译完整引导 |
-| F. 启用开机加载、读回与回退 | 缺少新版公开入口 |
-| G. 用户拍摄验证 | 流程见下文，必须在 E/F 实际完成后进行 |
+| 手上有什么 | 能做什么 | 到哪里停 |
+| --- | --- | --- |
+| 公开源码和 Python 3.10+ | A，打包、验证六款固定风格及一个示例槽 | 可独立完成，无需 USB |
+| 另有 ARM 工具链 | B，编译菜单、控制器和成像后端 | 编译成功只证明与公开版的构建参考一致 |
+| Windows、可用的驱动和机主接好的相机 | C，读取型号、固件和区域 | **只拿到公开仓库的新机，到此停止** |
+| 已有本机读回的配方文件 | D，断开相机后比较本地副本 | 可判断文件是否相同，无法判断菜单是否运行 |
+| 已在其他受控流程中完成部署的参考机 | E，检查日常使用和恢复 | 仅记录实际完成的项目 |
 
-**执行到缺少工具的阶段就说明缺口并停止写入。不要把下面的操作顺序当作已经存在的命令，不要声称只靠身份匹配或编译通过就能部署。** 后续补齐工具时沿用本流程，更新本表与验证记录。
+本仓库没有面向其他机身的完整备份采集、C3 首装、升级、回退或运行状态读回入口。根目录应用、`install_first`、旧 Windows 安装器和历史标签只覆盖早期双槽工作。源码 ZIP、编译目录和配方数据都不能直接放入 SD 卡完成安装。**不要为了继续而删除校验、借用另一台相机的备份或自行尝试未知写入。**
 
-## 给用户复制的开场话
+## A · 在电脑上验证配方
 
-> 请先阅读这个仓库的 DEPLOY_FOR_AGENT.md，帮我检查能否分步骤部署 A7R III 的 C3 五款菜单。我不需要一键安装器。先做离线准备，再在我接好相机后读取身份；说明实际会修改什么，保留我的机身备份。不要绕过校验，也不要用别人的机身数据。公开工具缺失或状态不匹配时请明确停在哪一步，不要猜测安装成功。
+先读 [项目范围](README.md)、[C3 构建说明](c3-menu/README.md) 和[配方来源](docs/C3_FITTING.md)。记录当前提交。若已有工作区存在修改，保留原件并说明实际测试的版本。
 
-## A. 确认范围，不接相机也能做
+```powershell
+git rev-parse HEAD
+git status --short
+python --version
+python -B c3-menu/build.py --recipes-only
+if ($LASTEXITCODE -ne 0) { throw 'Recipe build failed' }
+python -B c3-menu/verify_bank.py c3-menu/build/recipes-only/recipes.bin
+if ($LASTEXITCODE -ne 0) { throw 'Recipe verification failed' }
+```
 
-依次阅读 [README](README.md)、[C3 项目说明](c3-menu/README.md)、[USB 驱动说明](docs/USB_DRIVER.md)、[来源与许可](THIRD_PARTY_NOTICES.md)。记录当前 Git 提交和本次使用的配方版本。
+期望 `matches` 为 true，`different_slots` 为空，长度 16,448 字节，SHA-256 与 [公开构建参考](c3-menu/reference/accepted-artifacts.json) 的 `recipe_sha256` 一致。不要复用执行失败前留下的报告。
 
-支持环境为 **ILCE-7RM3 / 固件 3.10 / CX62001_CN2**，照片 P/A/S/M、sRGB、PP 关闭。部署前用照片 M 档、原厂 Standard，对比度／饱和度／锐度全部为 0。C3 在原厂自定义按键中设为“未设定”。区域应由工具读取，不能仅凭菜单语言判断。
+如需更换第六格，先单独生成本地副本。以下用公开 RVP 演示，实际使用时把变量换成机主提供的已拟合 JSON。不要把私人文件提交到仓库。
 
-向用户了解相机是否已经安装过本项目、Recipe Lab、其他菜单或启动脚本，是否保留本机安装记录。说明本次会访问 USB 服务；后续完整安装涉及相机设置分区及既有基础环境，不是“只复制文件到 SD 卡”或“完全不写闪存”。
+```powershell
+$recipe = 'c3-menu/recipes/rvp.json'
+python -B c3-menu/build.py --recipes-only --user-recipe $recipe
+if ($LASTEXITCODE -ne 0) { throw 'Local recipe build failed' }
+python -B c3-menu/verify_bank.py c3-menu/build/recipes-only/user/recipes.bin --user-recipe $recipe
+if ($LASTEXITCODE -ne 0) { throw 'Local recipe verification failed' }
+```
 
-对用户已经授权的范围继续执行，不为每个读取或编译步骤重复索要许可。遇到未授权的新范围、未知安装状态或缺失的部署工具，说明具体原因，不自行扩展为新的底层研究。
+输入需有 `native_matrix`、`grid_absolute` 和 `gamma_u10`。只接受 [C3 构建说明](c3-menu/README.md) 列出的两种结构。使用 `--user-recipe` 只替换第六格，不能覆盖 Standard 或 Gold 200。只接到“检查配方”的任务时，在这里收工即可。
 
-在被 Git 忽略的 `local-data/agent-deployment/` 或仓库外目录保存进度。记录阶段、提交、构建哈希、是否已访问相机、是否发生写入、备份位置、最后一次确认结果和下一步。原始序列号、指纹、配置、备份与照片不提交到 GitHub。
+## B · 可选的 ARM 编译
 
-## B. 离线编译，不访问 USB
-
-以下命令在仓库根目录的 PowerShell 执行。已有合适虚拟环境可复用，不覆盖用户正在使用的环境。
+参考环境为 GNU ARM Embedded 4.8.3 2014q1。先定位机主现有的 `arm-none-eabi-gcc`、`ld` 和 `objcopy`，示例路径按本机修改。在干净的工作目录使用独立虚拟环境，已有合适环境时可直接使用。
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r c3-menu/requirements.txt
-.\.venv\Scripts\python.exe c3-menu/build.py --toolchain-bin "C:/tools/gcc-arm-none-eabi-4.8.3-2014q1/bin"
-.\.venv\Scripts\python.exe -m unittest discover -s c3-menu/tests -v
+$py = '.\.venv\Scripts\python.exe'
+$arm = 'C:/tools/gcc-arm-none-eabi-4.8.3-2014q1/bin'
+& $py -m pip install -r c3-menu/requirements.txt
+if ($LASTEXITCODE -ne 0) { throw 'Build dependencies missing' }
+& $py -B c3-menu/build.py --toolchain-bin $arm
+if ($LASTEXITCODE -ne 0) { throw 'ARM build failed' }
+& $py -B c3-menu/verify_bank.py c3-menu/build/recipes.bin
+if ($LASTEXITCODE -ne 0) { throw 'Unexpected recipe bank' }
+& $py -B -m unittest discover -s c3-menu/tests -v
+if ($LASTEXITCODE -ne 0) { throw 'C3 tests failed' }
 ```
 
-工具链路径是示例，须定位实际的 GNU ARM Embedded **4.8.3 2014q1**。找不到时报告依赖缺失，不改掉源代码中的入口地址或机型限制来换取编译成功。
+检查这一次的 `c3-menu/build/build-report.json`。未自定义时，`camera_accessed`、`user_override`、`boot_built` 均为 false。`matches_accepted_runtime` 中的 `ui.so`、`backend.ko`、`control.elf` 和 `recipes.bin` 都应为 true。若产物比较测试显示 skipped，记录原因，不能算通过。默认构建通过后，才另用 `--user-recipe` 和相同工具链生成 `build/user/`，再对该目录下的配方文件执行同输入核对。
 
-检查 `c3-menu/build/build-report.json`：本次编译实际成功，`camera_accessed` 为 false，所有 `matches_accepted_runtime` 为 true。普通构建的 `boot_built` 应为 false；此时只有 `ui.so`、`backend.ko`、`control.elf`、`recipes.bin`，不是完整部署包。配方文件应为 12,336 字节，包含一个空记录及五款配方。
+完整引导编译另需与本机资料匹配的 28 块校验数据。只有已经合法持有本机校验文件的维护者才具备该条件，参阅[引导构建的边界](c3-menu/README.md#引导构建的边界)。哈希清单无法还原文件。构建中间文件可能包含机身数据，留在本地。
 
-测试里若因没有构建报告而跳过产物比较，不能说“编译一致性已经通过”。构建报告或历史验证摘要也不能代替实机安装记录。
+## C · 机主在场时读取身份
 
-## C. 用户接线后，只读取身份
+此阶段可独立于 ARM 编译执行。先确认机主希望访问 USB。相机保持供电，使用海量存储模式和数据线，只接一台，退出会占用 USB 的软件。先核对已有 [Windows USB 驱动](docs/USB_DRIVER.md)。普通模式已有 `054C:0BEF`、`054C:0BFF` 的项目记录，诊断模式可见 `054C:0336`。设备编号只能辅助排查，不要自动改驱动、改其他 USB 设备或关闭系统保护。
 
-先请用户开启相机、保持供电、设置 USB 海量存储并连接数据线，退出其他相机控制工具。一次只运行一个 USB 会话。
-
-驱动必须覆盖 `054C:0BEF` 与 `054C:0336` 两种身份，使用本项目已有的 libusb-win32/libusb0 路线。不要改其他设备驱动，也不要自动关闭系统安全功能。USB 设备切换期间可能显示“请检查所连接的设备”；该画面本身不能判定成功或失败。
-
-本阶段使用公开的 `hardware.Device`，不调用安装器的写入接口。依赖版本来自仓库现有设备构建清单，无需安装 PyInstaller：
+先准备 Python 依赖并跑模拟测试。若未执行 B，先创建虚拟环境。
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install pyusb==1.3.1 pycryptodomex==3.24.1
-.\.venv\Scripts\python.exe -c "import json; from hardware import Device; print(json.dumps(Device().read(), ensure_ascii=False, indent=2))"
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install pyusb==1.3.1 pycryptodomex==3.24.1
+if ($LASTEXITCODE -ne 0) { throw 'USB dependencies missing' }
+& $py -B -m unittest discover -s tests -p test_hardware.py -v
+if ($LASTEXITCODE -ne 0) { throw 'Mock identity tests failed' }
 ```
 
-该命令明确访问 USB 并短暂进入／退出诊断服务，但不上传 ELF、不改配方或启动文件，也不输出原始序列号。输出的 `compatible=False`、`installation=unverified` 是此身份工具的设计：**表示配方和安装状态尚未核对，不能改成 true 后继续。**
-
-只在实际读到的机型／固件／区域全部匹配时记录“身份已确认”。连接失败时先保留结果、核对驱动与设备状态，不同时启动第二个脚本或反复安装驱动。
-
-**按当前公开版本，到这里应汇报：离线准备和身份读取是否完成；D/E/F 的新版工具尚缺，尚未开始安装。** 不要求用户为了一个不存在的下一步取电池或不断插拔。
-
-## D. 本机备份与基础环境——待补齐公开入口
-
-可复用的源码包括 `camera_io.Session`、`capture.CaptureIO`、`private_backup.py`、`persistence.py`、`color_sources.py` 和 `install_workflow.py`。它们是代码基础，不构成可直接套用的 C3 部署命令。
-
-后续分步工具应完成：
-
-1. 串行读取本机身份、启动状态、已安装组件、原生颜色与配置源，保存本机指纹和本次启动标识。
-2. 区分原厂、已识别的双槽基础环境、已识别的 C3 版本及未知改装状态。未知或中断状态不按原厂处理。
-3. 在首次持久写入前保存并复核同机备份：安装前配置与颜色源、将修改的启动文件、所需完整分区备份和原值记录。备份必须能与本机和此次操作对应。
-4. 若已有匹配基础环境，复用并验证；若为原厂，先准备明确的基础安装方案。现有 `install_first` 只安装历史双槽及重建环境，**不等于安装五款 C3 菜单**，不得为赶进度直接调用后宣布完成。
-
-不要重新启用已撤下的旧安装器来充当缺失的新流程。也不要承诺“旧版卸载功能已经足够恢复所有新版状态”。
-
-## E. 本机校验与临时加载——待补齐公开入口
-
-`c3-menu/reference/boot-layout.json` 是参考环境约束，不是本机检测结果。里面的 28 块校验数据必须从目标机受控读取、复读核对，并在本地与预期哈希比较；仅相同型号不能代替这些检查。当前仓库不含自动采集命令。
-
-引导源码还固定了参考环境的进程／线程条件：`im.elf` PID 158、启动 ticks 125，Appframework TID 392、启动 ticks 262，以及相应库映射。须分别核对；复制 `boot-layout.json`、修改 PID 或删掉校验都不能证明兼容另一台相机。
-
-只有已具备匹配且有来源记录的本机校验数据时，才能执行完整引导的**离线**编译：
+**只有以下命令实际访问相机**，会短暂切换诊断服务。它使用 [hardware.Device.read](hardware.py) 读取身份，不上传程序或写入配方。一次只开一个会话。
 
 ```powershell
-.\.venv\Scripts\python.exe c3-menu/build.py --toolchain-bin "C:/tools/gcc-arm-none-eabi-4.8.3-2014q1/bin" --pins-dir "C:/private/r3-pins"
+& $py -B -X utf8 -c "from hardware import Device; import json; print(json.dumps(Device().read(), ensure_ascii=False, indent=2))"
+if ($LASTEXITCODE -ne 0) { throw 'Identity read failed' }
 ```
 
-`pin-00.bin` 至 `pin-27.bin` 必须来自本机检查；不要向维护者索要另一台相机的整块配置快照。构建输出仍不是自动安装结果。
+仅当型号 `ILCE-7RM3`、固件 `3.10`、区域 `CX62001_CN2` 全匹配时，记录“身份符合参考条件”。即使成功，仍应保留 `compatible=false` 和 `installation=unverified`。A7R IIIA、其他固件或区域不在本次范围内。没有回应、服务退出不确定或机型不匹配时，记录失败阶段并停止，不并行重试。不要公开序列号、设备指纹或原始日志。
 
-临时试用工具需要核对当前启动、旧模块是否驻留、钩子前像及原有重建环境，再按已验证顺序加载 UI 与后端。加载后逐项读回实际钩子、菜单绑定、完整配方与 OFF 状态。重复 `insmod`、强行卸载仍被原厂引用的 UI、把“控制器返回 0”当作全部验证，均不能替代这一步。
+**执行到这里，只有公开工具的 Agent 应向机主报告“身份已核对，未改机身，尚缺同机备份、受控部署和回退入口”。** 若身份读取也未完成，明确写出失败原因。
 
-不在本文提供裸 `insmod`、`dd`、任意地址写入或复制启动文件的快捷命令：缺少的是带检查与读回的操作入口，而不是一句 shell 命令。
+## D · 已有部署资料时的核对和回退条件
 
-## F. 开机加载与恢复——待补齐公开入口
+这部分供维护已有环境的人使用，不提供写入命令。缺少任一必要条件就保留当前机身状态。
 
-临时试用通过后，再启用持久加载。应保留原有 `/setting/cs` 与受影响文件的确切原值，暂存时保持禁用，校验上传内容及脚本语法，最后更新激活入口。每个写入必须有事前记录和事后读回。
+1. **核对原状。** 区分原厂、旧双槽、已有 C3 和中断状态。用当前机身的记录核对原生颜色、启动组件、进程与当前加载版本。设备断开或重启后，旧状态不再证明当前运行情况。
+2. **备份。** 保存本机原始配置、颜色源、所需分区和所有将变更文件的原始内容。确认能读回、校验并恢复到这一次更新前的版本。旧五款或六款的恢复工具不能代替七槽版的回退。
+3. **判定变更范围。** 首装需要已验证的 CC/RVP 重建基础、机型校验和临时试用流程。已有相同七槽程序时，单独换配方也要同步核对持久配方、启动校验和当前菜单读取的副本。只换一个文件可能导致下次开机加载失败。
+4. **独立验收。** 由适配本机的工具完成操作并读回，再用本仓库核对已保存的文件。不要把相机文件名、电脑构建结果或拍摄调用计数当作加载成功的证据。
 
-当前五款版本使用 `/setting/r3-five-boot-20261211`、`/tmp_bt/r3ui-five-boot` 和 `/tmp_bt/r3-five-looks.bin`，依赖旧 CC/RVP 重建环境。它不是独立于基础环境的安装包。旧 C3 自启动不能和新版同时加载。
+```powershell
+python -B c3-menu/verify_bank.py "D:/camera-backup/persistent/recipes.bin" --user-recipe $recipe
+python -B c3-menu/verify_bank.py "D:/camera-backup/running/recipes.bin" --user-recipe $recipe
+```
 
-回退工具应针对**本次记录的同机旧状态**恢复激活入口和受影响文件，不从 GitHub 下载别人备份来恢复，也不递归删除未知目录。Standard 只关闭自定义效果，**不是卸载**；取电池只会清 RAM，**不会自动撤销持久启动文件**。
+用实际保存路径和本人输入，保持默认公开示例时去掉 `--user-recipe $recipe`。两份均应返回 0。若写入过程中断，保留供电、现场和日志，先确定哪些步骤已执行，禁止盲目重试。回退只恢复本次同机备份中已核实的内容。Standard 只关闭效果，取电池不会撤销持久文件。
 
-USB 写入异常时先核对本次日志和实际状态，不能假定“报错就是没有写进去”而重复执行。未知中间状态先保留供电和现场，说明已知的最后成功步骤；不要随意让用户断电。只有确认会话关闭且确实需要清除旧 RAM 时，才安排冷启动。
+## E · 有运行中的 C3 时怎样试拍
 
-## G. 由用户完成的实机验证
+确认 USB 会话结束，再请机主拔线。只在已经部署的机身上进行。拍摄模式下原厂 C3 设为“未设定”，照片 M 档、sRGB、PP 关、DRO 关，Standard 的对比度、饱和度、锐度为 0，固定曝光和白平衡。
 
-每次只给当前阶段的操作。先结束 USB 会话，再请用户拔线；用户接回后重新读取，旧启动的地址、计数或状态不自动沿用。
+1. 按 C3，确认 Standard 向上可到 GOLD 200。中键选择，等到 `GOLD 200 SELECTED` 后拍一张，回放，再试 USER COLOR 和 Standard。每次等处理及写卡结束。若出现 `UNCONFIRMED - CHECK`，不要假定选择已生效。
+2. 普通关机再开，单独确认 C3 和方向键。若需检查冷启动，先正常关机，等写卡灯灭且机身完全停下，再取下电池约 10 秒。开机先不操作，听到三声后再多等约 15 秒试 C3。参考机重建曾用约 47 秒，时间仅供参考。
+3. 三声只对应底层重建。C3 无响应时先保留这次启动记录，区分“菜单没有加载”和“已加载但按键没有恢复”。参考机曾有一次 `ui-failed-38`，第二次冷启动成功，具体原因未确定。不要直接重置自定义按键或连续断电。
 
-| 顺序 | 请用户操作 | AI 需要记录／核对 |
-| --- | --- | --- |
-| 1 | C3 打开／关闭面板，上下选择、确认 | 面板可见、选择确认、按键无异常 |
-| 2 | 五款逐一试拍和回放，每次等写卡结束 | 用户的可见效果与实际配方提交；不把函数次数当照片数 |
-| 3 | 切回 Standard；测试 MENU／半按快门退出 | 自定义处理关闭、退出正常；仅“对焦了”不等于测试过面板退出 |
-| 4 | 面板关闭后普通关机再开机 | C3 恢复、绑定成功、没有重复加载 |
-| 5 | 启用持久加载后，关机等停止，再取电池 10 秒重开 | 等重建完成，再检查菜单／配方／拍照；接回后读实际加载记录 |
-| 6 | 后续在 P/A/S/M 与多个场景使用 | 分别记录已测和未测，不用一次 M 档测试替代所有组合 |
+## 结束时交给机主的记录
 
-日常限制只需清楚告诉用户：**拍摄、连拍处理或写卡期间不要换滤镜。** 不为了这个个人项目自动扩展成完整任务隔离研发。
-
-最终汇报分清：离线编译通过、文件写入并读回、冷启动实际加载、用户拍照确认。哪个还没做就写待验证。留下备份位置、当前版本、回退所需记录及下一步，方便另一位 AI 接手。
-
-## 维护者下一步需要补齐的三件事
-
-1. 从现有研究脚本提取本机检查／备份／校验数据采集入口，去掉本地目录依赖；保留本机来源与匹配要求。
-2. 提取分步临时加载、持久化启用和回退入口，沿用已有检查与记录，不做一键安装器、不修改成像算法。
-3. 提取安装后读回入口，完成一次“只拿公开仓库”的流程核对，再更新本文的阶段可执行状态。
-
-这些步骤尚未公开完成；本说明不会授权 AI 自行研究兼容其他固件、修改相机底层或绕过现有检查。
+按实际完成的阶段简短说明。记录代码提交、默认或本地配方、配方文件校验值、离线测试及跳过项、是否访问 USB、是否写入、备份与恢复范围。分开写清持久文件、运行副本、普通开关机、冷启动和机主实拍结果。没有做的项目标为未验证。

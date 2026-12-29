@@ -6,6 +6,7 @@ runtime/** -text
 recipes/** -text
 transport_vendor/** -text
 THIRD_PARTY_LICENSES/** -text
+THIRD_PARTY_LICENSES/spektrafilm/SPEKTRAFILM_LICENSE.txt whitespace=cr-at-eol,blank-at-eol,space-before-tab
 persistence_templates/** -text
 first_install_patches.json -text
 runtime_inputs_manifest.json -text

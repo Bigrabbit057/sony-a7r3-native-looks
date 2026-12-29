@@ -17,6 +17,6 @@ file_ok "$P/legacy-cs.sh" 702 3fec12e816a93584d3bacc5c6894da4a || exit 20
 rc=$?
 [ "$rc" = 0 ] || exit "$rc"
 file_ok "$P/enabled" 23 7c06ecd530f398251ac8aa3a512c99e3 || exit 0
-file_ok "$P/worker.sh" 5218 9078914e735fe060177cd934ec3df71b || exit 21
-file_ok "$P/launch.elf" 1120 04aa6f7addd5bba176106456c0c100a5 || exit 21
+file_ok "$P/worker.sh" 5218 60a70d2d05cc4dd8f35deefc1b5c3aaa || exit 21
+file_ok "$P/launch.elf" 1122 ca563735a3e051c38229c662e98c9fab || exit 21
 exec "$P/launch.elf" 3<&- 8<&- 9<&- </dev/null >/dev/null 2>&1

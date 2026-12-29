@@ -1,0 +1,11 @@
+2026-12-12  Sony A7R III Native Looks (Bigrabbit057)
+
+GOLD 200 V3 (c3-menu/recipes/gold200.json and slot 7 of recipes.bin)
+Derived from spektrafilm 0.3.4 by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+Licensed CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Modified by Bigrabbit057 / Sony A7R III Native Looks contributors.
+Fitted simulated Kodak Gold 200 and Kodak Portra Endura (+1.5 EV)
+to a Sony A7R III matrix, a 405-node table and a 96-node curve.
+No grain, halation, upstream software or profile files are bundled.
+See SPEKTRAFILM_LICENSE.txt for the original notice and full terms.

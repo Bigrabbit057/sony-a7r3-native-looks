@@ -1,6 +1,11 @@
 {
-  "date": "2026-12-11",
   "camera_accessed": false,
+  "build": "c3-seven-public-user-example-v1",
+  "compiler": "arm-none-eabi-gcc.exe (GNU Tools for ARM Embedded Processors) 4.8.3 20140228 (release) [ARM/embedded-4_8-branch revision 208322]",
+  "recipe_bank_bytes": 16448,
+  "recipe_bank_sha256": "e585f708a19c3a4c0655a4e3e5341fbb2fd735d0e5f737a92539278e4b94fcc1",
+  "public_unit_tests_passed": 9,
+  "mock_identity_tests_passed": 10,
   "rebuild_matches_accepted_loadable_sections": {
     "backend.ko": true,
     "control.elf": true,
@@ -9,8 +14,5 @@
     "launch.elf": true,
     "recipes.bin": true
   },
-  "public_unit_tests_passed": 5,
-  "regenerated_startup_flow_cases_passed": 15,
-  "compiler": "arm-none-eabi-gcc.exe (GNU Tools for ARM Embedded Processors) 4.8.3 20140228 (release) [ARM/embedded-4_8-branch revision 208322]",
-  "note": "This is an offline publication check; original camera acceptance is recorded separately."
+  "note": "Offline public build. The local seven-slot reference was compared separately. No private data or camera images included."
 }

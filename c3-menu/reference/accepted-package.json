@@ -1,14 +1,14 @@
 {
   "files": {
     "ui.so": {
-      "size": 17802,
-      "sha256": "9b91a880bf63031ef1874ec219849b329d2936991a2557f26d9329f0bc2c082a",
-      "md5": "c4ba7c9708492b2001af8a25cdabfd8e"
+      "size": 17958,
+      "sha256": "b1efecdd00a22c6139c64a39237d9f10a0eba9b0677825fdfacc4e87a0688084",
+      "md5": "a450ef2305b42893b6e7593a57a5c413"
     },
     "load.elf": {
       "size": 17800,
-      "sha256": "ba376db62e31264640d4767d8546f82bad1e6d933abfce81885ba20cecaed3b4",
-      "md5": "75f76e4da10059b095e274e75b1896e6"
+      "sha256": "1f8bc4de597c51ad385d0bb3d0b33c1e1897392730eb5d63b6afb25d35dcb6cc",
+      "md5": "1ea231ca57b2f98956bfb6399b1279f7"
     },
     "legacy-cs.sh": {
       "size": 702,
@@ -21,34 +21,34 @@
       "md5": "7c06ecd530f398251ac8aa3a512c99e3"
     },
     "launch.elf": {
-      "size": 1120,
-      "sha256": "06368201ed2fdf5a43414563888de97a038d0df921c80c476358071be0f877e6",
-      "md5": "04aa6f7addd5bba176106456c0c100a5"
+      "size": 1122,
+      "sha256": "ea43c52d671f8f2b81c807426b484eb82efa35c33de8bdc4c0556883adb968d8",
+      "md5": "ca563735a3e051c38229c662e98c9fab"
     },
     "worker.sh": {
       "size": 5218,
-      "sha256": "0a10532e5d673dc5b13831b2fae2e713983daec82dc0261ac580d606f036eb9e",
-      "md5": "9078914e735fe060177cd934ec3df71b"
+      "sha256": "94310e44c5f6d1ff06091c23af0e760c1d87a04f3bc33f95ae0003563086f2ca",
+      "md5": "60a70d2d05cc4dd8f35deefc1b5c3aaa"
     },
     "bridge.sh": {
       "size": 845,
-      "sha256": "9a1d114224aed2a0cfcca388d5b7c727db67b8dab7c389771994a57bb962ffe6",
-      "md5": "55fa4b642a17289566468a43ac086fd8"
+      "sha256": "da7e8a1f2e6b58dc3f4dedb21acdddd08b8cb90bddd73aab12230e049e5428ee",
+      "md5": "a9b0845c9abd997b45da80a947334a80"
     },
     "backend.ko": {
-      "size": 14072,
-      "sha256": "d18d28c52db5646d8ea7dce3bd502b8580e8bd8bcd009eb63c2c1b5d82e601a0",
-      "md5": "9fccc9ee261d8d1dd71a5df06b5f6ff2"
+      "size": 14080,
+      "sha256": "d1dd04a98fa34c31d15e875b603fe15c4851d472aa809472437778a29cc075c3",
+      "md5": "a52f054810875e6cb3fd6239e5b43f10"
     },
     "control.elf": {
       "size": 2139,
-      "sha256": "7682f1b3a23ba3d25b71fb517f72cfd28e258b77f59a4e73c263dd409b536a8b",
-      "md5": "ab35ae2acd0d9a843b1f6d4a8ae99f85"
+      "sha256": "2cbaad682af555c331812654ea5e1a81466e0745d5468336e6091e69a465134c",
+      "md5": "7076f2c8b4b3fd111969d4b9da11df45"
     },
     "recipes.bin": {
-      "size": 12336,
-      "sha256": "0ae1670a9c9327b7436ed006a04917949954b95f0b8e359b72304a4263b99c42",
-      "md5": "279e0ea90cc4b49d43b3d77d661ddf0c"
+      "size": 16448,
+      "sha256": "e585f708a19c3a4c0655a4e3e5341fbb2fd735d0e5f737a92539278e4b94fcc1",
+      "md5": "cba13f1afd8f2ec67b75cc13a39d0d88"
     }
   },
   "directory": "/setting/r3-five-boot-20261211",

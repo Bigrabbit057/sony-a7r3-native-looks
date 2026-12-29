@@ -1,4 +1,10 @@
 build/
+local-recipes/
+*.bin
+*.ko
+*.elf
+*.so
+*.o
 pins/
 boot_pins.h
 pin-*.bin

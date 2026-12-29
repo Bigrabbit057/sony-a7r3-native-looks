@@ -55,7 +55,7 @@ static int gamma_apply(u32 slot)
 {
     int fd,got,rc;u32 *p=(u32 *)gamma_packet;
     if(!slot)return gamma_off();
-    if(slot>5 || !gamma_probe())goto failed;
+    if(slot>7 || !gamma_probe())goto failed;
     fd=life_sys(5,(u32)"/tmp_bt/r3-five-looks.bin",0,0);
     if(fd<0)goto failed;
     got=-1;
@@ -73,14 +73,16 @@ failed:
 
 static void selection_render(const char *title)
 {
-    static const char *const text[6][2] = {
+    static const char *const text[8][2] = {
         {"  Standard", "> Standard"},
         {"  CC   Classic Chrome", "> CC   Classic Chrome"},
         {"  RVP  Velvia", "> RVP  Velvia"},
         {"  NC   Classic Neg.", "> NC   Classic Neg."},
         {"  GR Positive Film", "> GR Positive Film"},
-        {"  GR Vivid", "> GR Vivid"}};
-    u32 i,start=selection_cursor<4?0:2;
+        {"  GR Vivid", "> GR Vivid"},
+        {"  USER COLOR", "> USER COLOR"},
+        {"  GOLD 200", "> GOLD 200"}};
+    u32 i,start=selection_cursor<4?0:selection_cursor-3;
     if (!r3_ui_text_v1[2]) return;
     set_text(labels[0], title);
     for (i=0;i<4;i++) set_text(labels[i+1],text[start+i][start+i==selection_cursor]);
@@ -140,7 +142,7 @@ static void selection_begin(void)
     }
     selection_mode=r3_ui_selection_v1[20];mode_poll=0;
     slot=gamma_probe()?(u32)life_sys(4,0x7e64,0,2):0;
-    selection_cursor=slot<=5?slot:0;
+    selection_cursor=slot<=7?slot:0;
     selection_render("R3 LOOKS  C3:CLOSE");
     barrier();input_visible=1;
 }
@@ -233,7 +235,7 @@ reject:
 
 static void selection_tick(u32 now)
 {
-    static const char *const names[6]={"STANDARD SELECTED","CC SELECTED","RVP SELECTED","NC SELECTED","GR POSITIVE SELECTED","GR VIVID SELECTED"};
+    static const char *const names[8]={"STANDARD SELECTED","CC SELECTED","RVP SELECTED","NC SELECTED","GR POSITIVE SELECTED","GR VIVID SELECTED","USER COLOR SELECTED","GOLD 200 SELECTED"};
     u32 r,w,action,epoch,style,slot,desired,mode,rc;
     if((input_visible || selection_pending) &&
        (now-mode_poll>=100u || navigation_read!=navigation_write)) {
@@ -275,8 +277,8 @@ static void selection_tick(u32 now)
         action=navigation_queue[r&15u];epoch=navigation_epoch[r&15u];
         r++;barrier();navigation_read=r;
         if (state.phase!=R3_VISIBLE || !input_visible || epoch!=selection_epoch || selection_pending)continue;
-        if(action==1)selection_cursor=(selection_cursor+5)%6;
-        else if(action==2)selection_cursor=(selection_cursor+1)%6;
+        if(action==1)selection_cursor=(selection_cursor+7)%8;
+        else if(action==2)selection_cursor=(selection_cursor+1)%8;
         if(action==3)selection_apply(now);
         else selection_render("R3 LOOKS  C3:CLOSE");
         state.shown_at_ms=now;
